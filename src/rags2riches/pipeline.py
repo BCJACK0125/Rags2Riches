@@ -164,7 +164,7 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
                 targets = cio_targets(out["cio"], out["debates"], ai, close, sectors, fund_cfg)
                 targets.update(_forced_exits(ai))
                 ai.set_targets(session, targets, ref)
-            changes = apply_updates(out, watch, todos, session)
+            changes = apply_updates(out, watch, todos, session, close)
             ctx["memory_changes"] = changes
             (report_dir(session.isoformat()) / "llm.json").write_text(json.dumps(
                 {k: out.get(k) for k in ("backend", "usage", "errors", "cio", "lessons")}

@@ -86,9 +86,21 @@ def check_triggers(items: list[dict], close: pd.Series, session: date) -> list[d
     return fired
 
 
+def _plausible(trigger: dict, last: float | None) -> bool:
+    """Drop price triggers far from the current price (a model quoting a stale or wrong price)."""
+    if trigger.get("type") not in ("price_below", "price_above", "date") or not trigger.get("value"):
+        return False
+    if trigger["type"] == "date" or last is None or math.isnan(last):
+        return True
+    try:
+        return 0.7 * last <= float(trigger["value"]) <= 1.3 * last
+    except (TypeError, ValueError):
+        return False
+
+
 def add_watch(items: list[dict], ticker: str, reason: str, triggers: list[dict], expires: str | None,
-              session: date, source: str) -> None:
-    clean = [t for t in triggers if t.get("type") in ("price_below", "price_above", "date") and t.get("value")]
+              session: date, source: str, last: float | None = None) -> None:
+    clean = [t for t in triggers if _plausible(t, last)]
     if not clean:
         return
     for w in items:   # one active entry per ticker: replace it

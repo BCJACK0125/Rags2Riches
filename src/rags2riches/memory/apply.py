@@ -5,7 +5,7 @@ from datetime import date
 from rags2riches.memory import store
 
 
-def apply_updates(out: dict, watch: list[dict], todos: list[dict], session: date) -> dict:
+def apply_updates(out: dict, watch: list[dict], todos: list[dict], session: date, close=None) -> dict:
     """Mutates watch / todos in place; returns what changed, for the report."""
     changes = {"watch_added": [], "watch_removed": [], "todos_added": [], "todos_done": []}
     cio = out.get("cio") or {}
@@ -18,7 +18,8 @@ def apply_updates(out: dict, watch: list[dict], todos: list[dict], session: date
             continue
         triggers = [{"type": k, "value": w[k]} for k in ("price_below", "price_above", "date") if w.get(k)]
         before = len(watch)
-        store.add_watch(watch, t, w["reason"], triggers, None, session, source="研究主管")
+        store.add_watch(watch, t, w["reason"], triggers, None, session, source="研究主管",
+                        last=None if close is None else close.get(t))
         if len(watch) > before:
             changes["watch_added"].append(watch[-1])
 
@@ -27,7 +28,8 @@ def apply_updates(out: dict, watch: list[dict], todos: list[dict], session: date
         if not t:
             continue
         before = len(watch)
-        store.add_watch(watch, t, w.get("reason", ""), w.get("triggers") or [], w.get("expires"), session, source="CIO")
+        store.add_watch(watch, t, w.get("reason", ""), w.get("triggers") or [], w.get("expires"), session,
+                        source="CIO", last=None if close is None else close.get(t))
         if len(watch) > before:
             changes["watch_added"].append(watch[-1])
 

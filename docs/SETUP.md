@@ -25,7 +25,7 @@ repo → **Settings → Secrets and variables → Actions → New repository sec
 
 1. **Kaggle Model Proxy**：每次執行時用 `kaggle benchmarks auth` 取得 1 小時效期的金鑰。實測 10 檔辯論 + CIO ≈ $0.46。
 2. **Gemini API**：有設 `GEMINI_API_KEY` 才會用。
-3. **Kaggle GPU kernel**：前兩層都不能用時，把整個 LLM 階段打包成 kernel（Ollama + `qwen2.5:7b`），在 Kaggle T4 上跑完再取回結果。
+3. **Kaggle GPU kernel**：前兩層都不能用時，把整個 LLM 階段打包成 kernel（Ollama + `qwen2.5:7b`），先用 P100、再用 T4 跑完取回結果（實測 P100 約 5 分鐘）。排隊超過 20 分鐘還沒開始就刪掉，換下一個選項；T4 的隊伍在週末曾經卡住 2 小時以上。本地 7B 模型的判斷品質明顯較差，報告的「LLM 用量」會標示後端。
 4. **Colab 免費 T4**：同上，透過 `google-colab-cli`。
 5. 全部失敗：只發布量化結果，AI 基金當天不調倉。
 

@@ -47,16 +47,24 @@ def _runner(model: str, payload_b64: str | None) -> str:
 
 # ------------------------------------------------------------------ Kaggle
 def _kaggle(bundle: dict, cfg: dict) -> dict | None:
+    """Try each accelerator pool in turn; a kernel stuck in the queue is deleted so it cannot run later."""
     off = cfg["offload"]
     code = _runner(off["model"], base64.b64encode(_payload(bundle, cfg)).decode())
-    kid = kaggle_kernels.push(CACHE / "kaggle_llm", off["kaggle_kernel"], code, gpu=True, internet=True)
-    st = kaggle_kernels.wait(kid, off["timeout_minutes"])
-    if st != "complete":
-        raise RuntimeError(f"kernel {kid} ended as {st}")
-    dest = CACHE / "kaggle_llm_out"
-    shutil.rmtree(dest, ignore_errors=True)
-    kaggle_kernels.output(kid, dest)
-    return json.loads((dest / "llm_out.json").read_text(encoding="utf-8"))
+    slug_base = f"{off['kaggle_kernel']}-{bundle['session']}"
+    for accel in off.get("kaggle_accelerators", ["NvidiaTeslaT4"]):
+        slug = f"{slug_base}-{accel[-4:].lower()}"
+        kid = kaggle_kernels.push(CACHE / "kaggle_llm" / slug, slug, code, gpu=True, internet=True,
+                                  accelerator=accel)
+        st = kaggle_kernels.wait(kid, off["timeout_minutes"], queue_minutes=off.get("queue_minutes", 20))
+        if st == "complete":
+            dest = CACHE / "kaggle_llm_out" / slug
+            shutil.rmtree(dest, ignore_errors=True)
+            kaggle_kernels.output(kid, dest)
+            return json.loads((dest / "llm_out.json").read_text(encoding="utf-8"))
+        log.warning("kernel %s ended as %s", kid, st)
+        if st in ("queue-timeout", "queued", "running", "unknown"):
+            kaggle_kernels.delete(kid)
+    raise RuntimeError("no Kaggle GPU kernel completed")
 
 
 # ------------------------------------------------------------------ Colab

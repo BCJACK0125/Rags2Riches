@@ -41,5 +41,7 @@ debate:
 offload:
   order: [kaggle, colab]
   model: qwen2.5:7b
-  kaggle_kernel: rags2riches-llm
-  timeout_minutes: 110
+  kaggle_kernel: rags2riches-llm          # one kernel per session and accelerator: <name>-<date>-<gpu>
+  kaggle_accelerators: [NvidiaTeslaP100, NvidiaTeslaT4]   # separate queues; the T4 queue can stall for hours
+  queue_minutes: 20                        # give up on a kernel that has not started by then
+  timeout_minutes: 90

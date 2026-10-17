@@ -25,7 +25,8 @@ def _cli(*args: str, timeout: int = 300) -> subprocess.CompletedProcess:
                           timeout=timeout, encoding="utf-8", errors="replace", env=env)
 
 
-def push(folder: Path, slug: str, code: str, gpu: bool = True, internet: bool = True) -> str:
+def push(folder: Path, slug: str, code: str, gpu: bool = True, internet: bool = True,
+         accelerator: str = "NvidiaTeslaT4") -> str:
     """Write kernel.py + metadata into `folder` and push it; returns 'user/slug'."""
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "kernel.py").write_text(code, encoding="utf-8", newline="\n")
@@ -34,11 +35,11 @@ def push(folder: Path, slug: str, code: str, gpu: bool = True, internet: bool = 
             "is_private": True, "enable_gpu": gpu, "enable_internet": internet, "enable_tpu": False,
             "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []}
     if gpu:
-        meta["machine_shape"] = "NvidiaTeslaT4"
+        meta["machine_shape"] = accelerator
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     args = ["kernels", "push", "-p", str(folder)]
     if gpu:
-        args += ["--accelerator", "NvidiaTeslaT4"]
+        args += ["--accelerator", accelerator]
     r = _cli(*args)
     log.info("kaggle push %s: %s %s", kid, r.stdout.strip()[-300:], r.stderr.strip()[-300:])
     if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():
@@ -59,16 +60,25 @@ def status(kid: str) -> str:
     return "unknown"
 
 
-def wait(kid: str, timeout_minutes: float, poll_seconds: int = 60) -> str:
-    deadline = time.time() + timeout_minutes * 60
+def wait(kid: str, timeout_minutes: float, queue_minutes: float | None = None, poll_seconds: int = 60) -> str:
+    """Poll until a terminal status. Returns 'queue-timeout' if it never left the queue in time."""
+    start = time.time()
+    deadline = start + timeout_minutes * 60
     st = "unknown"
     while time.time() < deadline:
         st = status(kid)
         log.info("%s: %s", kid, st)
         if st in ("complete", "error", "cancelled"):
             return st
+        if st == "queued" and queue_minutes and time.time() - start > queue_minutes * 60:
+            return "queue-timeout"
         time.sleep(poll_seconds)
     return st
+
+
+def delete(kid: str) -> None:
+    r = _cli("kernels", "delete", kid, "-y", timeout=120)
+    log.info("deleted %s: %s", kid, (r.stdout + r.stderr).strip()[-200:])
 
 
 def output(kid: str, dest: Path, attempts: int = 3) -> list[Path]:
