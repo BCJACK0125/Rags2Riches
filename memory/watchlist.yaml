@@ -1,0 +1,3 @@
+# 觀察名單：triggers 的 type 可為 price_below / price_above / date。
+# 可以手動新增；id 留空會自動產生。
+[]

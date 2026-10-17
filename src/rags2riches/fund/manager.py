@@ -14,10 +14,11 @@ log = logging.getLogger(__name__)
 
 def apply_limits(targets: dict[str, dict], sectors: dict[str, str], cfg: dict) -> dict[str, dict]:
     """Cap single-name weight, sector weight, position count and gross exposure."""
-    items = sorted(((t, dict(s)) for t, s in targets.items() if s.get("weight", 0) > 0),
+    core = set(cfg.get("core_etfs", []))
+    items = sorted(((t, dict(s)) for t, s in targets.items() if s.get("weight", 0) > 0 and t not in core),
                    key=lambda kv: -kv[1]["weight"])[:cfg["max_positions"]]
     sector_used: dict[str, float] = {}
-    out = {}
+    out = {t: dict(s) for t, s in targets.items() if t in core and s.get("weight", 0) > 0}
     for t, spec in items:
         w = min(spec["weight"], cfg["max_weight"])
         sec = sectors.get(t, "Unknown")

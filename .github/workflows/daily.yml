@@ -17,6 +17,10 @@ on:
         description: "Send the email summary"
         type: boolean
         default: true
+      llm:
+        description: "Run the LLM stage (debates + CIO)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -44,6 +48,10 @@ jobs:
       - name: Run daily pipeline
         id: run
         env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
@@ -52,6 +60,7 @@ jobs:
           [ -n "${{ inputs.date }}" ] && args+=(--date "${{ inputs.date }}")
           [ "${{ inputs.force }}" = "true" ] && args+=(--force)
           [ "${{ inputs.email }}" = "false" ] && args+=(--no-email)
+          [ "${{ inputs.llm }}" = "false" ] && args+=(--no-llm)
           python -m rags2riches daily "${args[@]}"
 
       - name: Commit results

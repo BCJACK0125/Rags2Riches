@@ -1,0 +1,45 @@
+# LLM providers, tried in order. A provider whose credentials are missing is
+# skipped; one that keeps failing is dropped for the rest of the run.
+providers: [kaggle, gemini, local]
+
+# Hard cap per daily run. Kaggle's AI quota is $10/day and $100/month, so
+# ~22 sessions x $3 stays inside the monthly allowance.
+daily_budget_usd: 3.0
+
+# Models per tier and provider. quick = analysts, debaters, risk;
+# deep = research manager, CIO, reflection, monthly letter.
+tiers:
+  quick:
+    kaggle: google/gemini-3-flash-preview
+    gemini: gemini-flash-latest
+    local: ${LLM_MODEL}
+  deep:
+    kaggle: anthropic/claude-sonnet-5@default
+    gemini: gemini-pro-latest
+    local: ${LLM_MODEL}
+
+max_tokens:
+  quick: 3000      # includes hidden reasoning tokens on Gemini 3
+  deep: 6000
+
+# USD per million tokens, used only when a provider does not report cost
+# (the Kaggle proxy reports the real cost of every call).
+prices:
+  default: {input: 0.0, output: 0.0}
+
+output_language: 繁體中文
+
+debate:
+  top_screen: 10       # top quant names debated each day
+  max_tickers: 16      # cap including AI holdings and triggered watchlist names
+  rounds: 1            # bull/bear rounds
+  parallel: 4          # tickers debated concurrently
+  news_days: 14
+
+# Offload when no API provider works: run the whole LLM stage on a GPU with a
+# local model served by Ollama (OpenAI-compatible).
+offload:
+  order: [kaggle, colab]
+  model: qwen2.5:7b
+  kaggle_kernel: rags2riches-llm
+  timeout_minutes: 110

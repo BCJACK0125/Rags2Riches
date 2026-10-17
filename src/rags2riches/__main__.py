@@ -31,7 +31,7 @@ def cmd_daily(args: argparse.Namespace) -> int:
         _set_output("skipped", "true")
         return 0
     _set_output("session", session.isoformat())
-    run_daily(session, send_email=not args.no_email)
+    run_daily(session, send_email=not args.no_email, use_llm=not args.no_llm)
     return 0
 
 
@@ -52,6 +52,7 @@ def main() -> int:
     p.add_argument("--date", help="NYSE session to analyse (default: last closed session)")
     p.add_argument("--force", action="store_true", help="rebuild an existing report")
     p.add_argument("--no-email", action="store_true")
+    p.add_argument("--no-llm", action="store_true", help="skip the LLM stage (AI fund holds)")
     p.set_defaults(func=cmd_daily)
 
     p = sub.add_parser("notify-failure", help="email a failure notice")

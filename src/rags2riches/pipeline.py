@@ -1,17 +1,28 @@
-"""The daily pipeline: data -> quant screen -> funds -> report -> email."""
+"""The daily pipeline.
+
+data -> quant screen -> roll funds forward -> memory (triggers, to-dos, scoring)
+-> LLM stage (debates, CIO, reflection, letter) -> AI/quant targets -> report -> email
+"""
 
 import json
 import logging
 import os
 from datetime import date
 
+import pandas as pd
+
+from rags2riches.agents.context import build_packs
 from rags2riches.data.prices import load_prices
 from rags2riches.data.universe import load_universe
+from rags2riches.fund.ai_policy import cio_targets
 from rags2riches.fund.manager import quant_targets, roll_forward, summarize
 from rags2riches.fund.portfolio import Portfolio
+from rags2riches.letter import letter_data, month_to_report, write_letter
+from rags2riches.memory import store
+from rags2riches.memory.apply import apply_updates
 from rags2riches.notify.email import send_markdown
 from rags2riches.paths import load_config, report_dir
-from rags2riches.report import write_report
+from rags2riches.report import write_debates, write_report
 from rags2riches.screen.factors import compute_factors, score
 
 log = logging.getLogger(__name__)
@@ -28,14 +39,55 @@ def _forced_exits(port: Portfolio) -> dict:
     return {t: s for t, s in port.pending["targets"].items() if s.get("force")}
 
 
-def run_daily(session: date, send_email: bool = True) -> dict:
-    strategy, universe_cfg, fund_cfg = load_config("strategy"), load_config("universe"), load_config("fund")
+def _debate_list(ranked: pd.DataFrame, ai: Portfolio, fired: list[dict], cfg: dict, benchmarks: list[str]) -> list[str]:
+    ordered = [w["ticker"] for w in fired] + list(ai.shares()) + list(ranked.index[:cfg["top_screen"]])
+    seen, out = set(), []
+    for t in ordered:
+        if t not in seen and t not in benchmarks:
+            seen.add(t)
+            out.append(t)
+    return out[:cfg["max_tickers"]]
+
+
+def _cio_context(session, ports, close, sectors, perf, fired, watch, due, lessons, pred_stats, ranked, fund_cfg):
+    ai = ports["ai"]
+    weights = ai.weights(close)
+    positions = []
+    for _, r in ai.positions.iterrows():
+        last = float(close.get(r.ticker, float("nan")))
+        positions.append({"ticker": r.ticker, "sector": sectors.get(r.ticker), "weight": round(weights.get(r.ticker, 0), 4),
+                          "avg_cost": round(float(r.avg_cost), 2), "last": round(last, 2),
+                          "pnl_pct": round(last / float(r.avg_cost) - 1, 4), "entry_date": r.entry_date,
+                          "stop": None if pd.isna(r.stop) else r.stop, "target": None if pd.isna(r.target) else r.target})
+    keep = ("nav", "total_return", "bench_return", "excess_return", "max_drawdown", "sharpe")
+    return {
+        "date": session.isoformat(),
+        "rules": {k: fund_cfg[k] for k in ("max_weight", "max_sector", "max_positions", "cost_bps")},
+        "positions": positions,
+        "cash_weight": round(ai.cash / ai.last_nav, 4) if ai.last_nav else 1.0,
+        "performance": {name: {k: perf[name].get(k) for k in keep} for name in perf},
+        "prediction_stats": pred_stats,
+        "watchlist_triggered": [{k: w.get(k) for k in ("id", "ticker", "reason", "trigger_note", "added")}
+                                for w in watch if w.get("status") == "triggered"],
+        "watchlist_active": [{k: w.get(k) for k in ("id", "ticker", "reason", "triggers", "expires")}
+                             for w in watch if w.get("status") == "active"][-30:],
+        "todos_due": [{k: t.get(k) for k in ("id", "due", "task", "source")} for t in due],
+        "lessons": lessons,
+        "quant_top15": [{"ticker": t, "rank": int(r["rank"])} for t, r in ranked.head(15).iterrows()],
+    }
+
+
+def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> dict:
+    strategy, universe_cfg = load_config("strategy"), load_config("universe")
+    fund_cfg, llm_cfg = load_config("fund"), load_config("llm")
     universe = load_universe()
     benchmarks = universe_cfg["benchmarks"]
+    bench = fund_cfg["benchmark"]
     tickers = sorted(set(universe["ticker"]) | set(benchmarks))
     sectors = dict(zip(universe["ticker"], universe["sector"]))
     log.info("session %s, %d tickers", session, len(tickers))
 
+    # --- Stage 0/1: data and quant screen ---
     prices = load_prices(tickers, session, strategy["history_days"])
     factors = compute_factors(prices)
     ranked = score(factors, strategy, exclude=benchmarks)
@@ -43,9 +95,13 @@ def run_daily(session: date, send_email: bool = True) -> dict:
 
     # --- funds: roll forward to today's close ---
     ports = {name: Portfolio.load(name, fund_cfg["initial_cash"]) for name in fund_cfg["portfolios"]}
-    rolled = {name: roll_forward(p, prices, session, fund_cfg) for name, p in ports.items()}
-    fresh = all(rolled.values())   # False when today's session was already processed
+    fresh = all([roll_forward(p, prices, session, fund_cfg) for p in ports.values()])
     ref = f"reports/{session.isoformat()}/summary.md"
+    ctx = {"session": session, "ranked": ranked, "factors": factors, "universe": universe,
+           "strategy": strategy, "benchmarks": benchmarks, "n_requested": len(tickers),
+           "fund_cfg": fund_cfg, "llm": None, "llm_enabled": use_llm}
+    if not fresh:
+        log.warning("session %s was already processed; rebuilding the report only", session)
 
     if fresh:
         q = ports["quant"]
@@ -55,19 +111,72 @@ def run_daily(session: date, send_email: bool = True) -> dict:
             targets.update(exits)
             q.set_targets(session, targets, ref)
 
-    ctx = {"session": session, "ranked": ranked, "factors": factors, "universe": universe,
-           "strategy": strategy, "benchmarks": benchmarks, "n_requested": len(tickers),
-           "fund_cfg": fund_cfg, "llm": None}
+    # --- memory ---
+    watch, todos = store.load_watchlist(), store.load_todos()
+    preds, lessons = store.load_predictions(), store.recent_lessons()
+    fired, newly = [], None
+    if fresh:
+        fired = store.check_triggers(watch, close, session)
+        preds, newly = store.resolve_predictions(preds, prices["Close"], bench)
+    due = store.due_todos(todos, session)
+    perf = {name: summarize(p, fund_cfg, close)["perf"] for name, p in ports.items()}
 
+    # --- Stage 2/3: LLM ---
+    if fresh and use_llm:
+        from rags2riches.llm.runner import run_llm_stage
+        ai = ports["ai"]
+        names = _debate_list(ranked, ai, fired, llm_cfg["debate"], benchmarks)
+        packs = build_packs(names, prices, ranked, llm_cfg["debate"]["news_days"], session)
+        month = month_to_report(ai, session)
+        bundle = {
+            "session": session.isoformat(), "lang": llm_cfg["output_language"],
+            "debate": {k: llm_cfg["debate"][k] for k in ("rounds", "parallel")},
+            "packs": packs,
+            "memory": {t: m for t in packs if (m := store.ticker_memory(t, preds, watch, lessons))},
+            "cio": _cio_context(session, ports, close, sectors, perf, fired, watch, due, lessons,
+                                store.prediction_stats(preds), ranked, fund_cfg),
+            "reflect": (newly[["date", "ticker", "rating", "conviction", "horizon_days", "thesis", "return",
+                               "bench_return", "excess_return", "hit"]].to_dict("records")
+                        if newly is not None and len(newly) else []),
+            "letter": letter_data(ports, month, preds) if month else None,
+        }
+        out = run_llm_stage(bundle, llm_cfg)
+        ctx["llm"] = out
+        if out:
+            write_debates(session.isoformat(), out["debates"])
+            preds = store.add_predictions(preds, out["debates"], session)
+            ai = ports["ai"]
+            if out.get("cio"):
+                targets = cio_targets(out["cio"], out["debates"], ai, close, sectors, fund_cfg)
+                targets.update(_forced_exits(ai))
+                ai.set_targets(session, targets, ref)
+            changes = apply_updates(out, watch, todos, session)
+            ctx["memory_changes"] = changes
+            (report_dir(session.isoformat()) / "llm.json").write_text(json.dumps(
+                {k: out.get(k) for k in ("backend", "usage", "errors", "cio", "lessons")}
+                | {"verdicts": {t: {"verdict": d["verdict"], "risk": d["risk"]} for t, d in out["debates"].items()}},
+                indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+            (report_dir(session.isoformat()) / "usage.json").write_text(json.dumps(
+                {"summary": out["usage"], "calls": out.get("usage_detail", [])}, indent=2, default=str),
+                encoding="utf-8")
+        if month:
+            labels = {n: c["label"] for n, c in fund_cfg["portfolios"].items()}
+            write_letter(month, bundle["letter"], (out or {}).get("letter"), labels)
+
+    ctx["memory_view"] = {"fired": fired, "due": due, "changes": ctx.get("memory_changes"),
+                          "pred_stats": store.prediction_stats(preds), "resolved": newly}
     if fresh:
         for p in ports.values():
             p.save()
+        store.save_watchlist(watch)
+        store.save_todos(todos)
+        store.save_predictions(preds)
     ctx["funds"] = [summarize(p, fund_cfg, close) for p in ports.values()]
 
     md = write_report(ctx)
+    (report_dir(session.isoformat()) / "funds.json").write_text(
+        json.dumps(ctx["funds"], indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     log.info("report written: %s", ref)
     if send_email:
         send_markdown(f"[Rags2Riches] 美股每日報告 {session}", md, _report_url(session.isoformat()))
-    (report_dir(session.isoformat()) / "funds.json").write_text(
-        json.dumps(ctx["funds"], indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     return ctx

@@ -90,7 +90,7 @@ def quality_section(ctx: dict) -> str:
 
 
 # ---------------------------------------------------------------- writer
-def write_report(ctx: dict, extra_sections: list[str] | None = None) -> str:
+def write_report(ctx: dict) -> str:
     session = ctx["session"]
     out = report_dir(session.isoformat())
     out.mkdir(parents=True, exist_ok=True)
@@ -101,8 +101,10 @@ def write_report(ctx: dict, extra_sections: list[str] | None = None) -> str:
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     sections = [f"# 美股每日報告 {session.isoformat()}", DISCLAIMER]
-    sections += [s for s in (extra_sections or []) if s]
-    sections += [fund_section(ctx), market_section(ctx), screen_section(ctx), quality_section(ctx)]
+    if ctx.get("llm_enabled"):
+        sections.append(cio_section(ctx))
+    sections += [fund_section(ctx), debate_section(ctx), memory_section(ctx), prediction_section(ctx),
+                 market_section(ctx), screen_section(ctx), usage_section(ctx), quality_section(ctx)]
     md = "\n\n".join(s for s in sections if s) + f"\n\n---\n產生時間：{generated}\n"
     (out / "summary.md").write_text(md, encoding="utf-8")
 
@@ -116,3 +118,108 @@ def write_report(ctx: dict, extra_sections: list[str] | None = None) -> str:
                   for t, r in picks.iterrows()],
     }, indent=2), encoding="utf-8")
     return md
+
+
+# ---------------------------------------------------------------- LLM stage
+RATING_ZH = {"strong_buy": "強力買進", "buy": "買進", "hold": "持有/觀望", "sell": "賣出", "avoid": "避開"}
+
+
+def write_debates(session: str, debates: dict) -> None:
+    out = report_dir(session) / "debate"
+    out.mkdir(parents=True, exist_ok=True)
+    for t, d in debates.items():
+        v, r, s = d["verdict"], d["risk"], d["sections"]
+        md = [f"# {t} 研究紀錄 {session}", DISCLAIMER,
+              "## 結論\n\n" + table(["項目", "內容"], [
+                  ["評等", f"{RATING_ZH.get(v['rating'], v['rating'])}（信心 {v['conviction']}/5）"],
+                  ["收盤 / 目標 / 停損", f"{num(d['close'])} / {num(v.get('target_price'))} / {num(r.get('stop_price'))}"],
+                  ["時間範圍", f"{v['horizon_days']} 個交易日"],
+                  ["核心論點", v.get("thesis", "")],
+                  ["風控", f"{'核准' if r['approved'] else '不核准'}，上限 {pct(r['max_weight'], False)}；{r.get('notes', '')}"],
+              ], "---|---"),
+              "### 要點\n\n" + "\n".join(f"- {x}" for x in v.get("key_points") or []),
+              "### 風險\n\n" + "\n".join(f"- {x}" for x in v.get("key_risks") or []),
+              "### 催化劑\n\n" + ("\n".join(f"- {c.get('date') or '日期未定'}：{c.get('event')}"
+                                          for c in v.get("catalysts") or []) or "—"),
+              "## 技術分析師\n\n" + s["technical"],
+              "## 基本面分析師\n\n" + s["fundamental"],
+              "## 新聞分析師\n\n" + s["news"],
+              "## 多空辯論\n\n" + s["debate"]]
+        (out / f"{t}.md").write_text("\n\n".join(md) + "\n", encoding="utf-8")
+
+
+def cio_section(ctx: dict) -> str:
+    llm = ctx.get("llm")
+    if llm is None:
+        return "## CIO 每日評論\n\n今日 LLM 階段沒有執行（所有 LLM 來源都無法使用），AI 基金維持原持倉。"
+    cio = llm.get("cio") or {}
+    if not cio:
+        return "## CIO 每日評論\n\nCIO 今日沒有產出決策（見下方錯誤紀錄），AI 基金維持原持倉。"
+    return f"## CIO 每日評論\n\n**市場觀點**：{cio.get('market_view', '')}\n\n{cio.get('commentary', '')}"
+
+
+def debate_section(ctx: dict) -> str:
+    llm = ctx.get("llm")
+    if not llm or not llm.get("debates"):
+        return ""
+    rows = []
+    order = sorted(llm["debates"].values(), key=lambda d: (list(RATING_ZH).index(d["verdict"]["rating"]), -d["verdict"]["conviction"]))
+    for d in order:
+        v, r = d["verdict"], d["risk"]
+        rows.append([f"[{d['ticker']}](debate/{d['ticker']}.md)", RATING_ZH.get(v["rating"], v["rating"]),
+                     v["conviction"], num(d["close"]), num(v.get("target_price")), num(r.get("stop_price")),
+                     v["horizon_days"], pct(r["max_weight"], False) if r["approved"] else "不核准",
+                     (v.get("thesis") or "").replace("|", "／")])
+    md = ("## 個股研究結論\n\n點代號可看完整辯論紀錄。\n\n"
+          + table(["代號", "評等", "信心", "收盤", "目標", "停損", "天數", "風控上限", "核心論點"], rows,
+                  "---|---|---:|---:|---:|---:|---:|---:|---"))
+    if llm.get("errors"):
+        md += "\n\n**未完成**：" + "；".join(f"{k}（{v[:80]}）" for k, v in llm["errors"].items())
+    return md
+
+
+def memory_section(ctx: dict) -> str:
+    mem = ctx.get("memory_view") or {}
+    parts = []
+    if mem.get("fired"):
+        parts.append("**觀察名單觸發**\n\n" + "\n".join(
+            f"- {w['ticker']}：{w.get('trigger_note')}（原因：{w.get('reason')}）" for w in mem["fired"]))
+    if mem.get("due"):
+        parts.append("**今日到期待辦**\n\n" + "\n".join(f"- {t.get('due')} {t['task']}（`{t['id']}`）" for t in mem["due"]))
+    ch = mem.get("changes") or {}
+    if ch.get("todos_done"):
+        parts.append("**完成的待辦**\n\n" + "\n".join(f"- {t['task']} → {t.get('done_note', '')}" for t in ch["todos_done"]))
+    if ch.get("watch_added"):
+        parts.append("**新增觀察**\n\n" + "\n".join(
+            f"- {w['ticker']}：{w['reason']}（" + "、".join(f"{x['type']} {x['value']}" for x in w["triggers"])
+            + f"；{w.get('source')}）" for w in ch["watch_added"]))
+    if ch.get("todos_added"):
+        parts.append("**新增待辦**\n\n" + "\n".join(f"- {t['due']} {t['task']}" for t in ch["todos_added"]))
+    if not parts:
+        return ""
+    return "## 記憶與待辦\n\n" + "\n\n".join(parts) + "\n\n完整清單：`memory/watchlist.yaml`、`memory/todo.md`。"
+
+
+def prediction_section(ctx: dict) -> str:
+    mem = ctx.get("memory_view") or {}
+    stats, newly = mem.get("pred_stats") or {}, mem.get("resolved")
+    if not stats or (not stats.get("resolved") and not stats.get("open")):
+        return ""
+    md = (f"## 預測檢驗\n\n累積到期 {stats.get('resolved', 0)} 筆、進行中 {stats.get('open', 0)} 筆；"
+          f"命中率 {pct(stats.get('hit_rate'), False)}，平均超額報酬 {pct(stats.get('avg_excess'))}。"
+          "（命中＝看多且跑贏 SPY，或看空且跑輸 SPY）")
+    if newly is not None and len(newly):
+        md += "\n\n今日到期：\n\n" + table(["日期", "代號", "評等", "信心", "報酬", "SPY", "超額", "命中"], [
+            [r["date"], r["ticker"], RATING_ZH.get(r["rating"], r["rating"]), r["conviction"], pct(r["return"]),
+             pct(r["bench_return"]), pct(r["excess_return"]), "✅" if str(r["hit"]).lower() == "true" else "❌"]
+            for _, r in newly.iterrows()], "---|---|---|---:|---:|---:|---:|---")
+    return md
+
+
+def usage_section(ctx: dict) -> str:
+    llm = ctx.get("llm")
+    if not llm:
+        return ""
+    u = llm["usage"]
+    return (f"## LLM 用量\n\n後端：{llm.get('backend')}；呼叫 {u['calls']} 次；花費 ${u['spent_usd']:.2f}"
+            f"（每日上限 ${u['budget_usd']:.2f}）。")

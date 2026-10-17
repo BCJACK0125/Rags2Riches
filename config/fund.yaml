@@ -15,6 +15,10 @@ max_sector: 0.30
 max_positions: 20
 max_gross: 1.00            # long-only, no leverage
 
+# Index ETFs the AI fund may hold as its core position instead of idle cash.
+# They are exempt from the single-name and sector caps.
+core_etfs: [SPY, QQQ]
+
 portfolios:
   ai:
     label: AI 基金
