@@ -1,0 +1,143 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-16",
+      "days": 1,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.0,
+      "excess_return": 0.0
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-16",
+      "days": 1,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.0,
+      "excess_return": 0.0
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [
+      {
+        "ticker": "DELL",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #1"
+      },
+      {
+        "ticker": "VLO",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #2"
+      },
+      {
+        "ticker": "PSX",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #3"
+      },
+      {
+        "ticker": "ILMN",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #4"
+      },
+      {
+        "ticker": "MPC",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #5"
+      },
+      {
+        "ticker": "HPE",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #6"
+      },
+      {
+        "ticker": "MRNA",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #7"
+      },
+      {
+        "ticker": "MU",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #8"
+      },
+      {
+        "ticker": "RVTY",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #10"
+      },
+      {
+        "ticker": "TGT",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #20"
+      }
+    ],
+    "inception": "2026-10-16"
+  }
+]
