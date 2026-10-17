@@ -1,0 +1,13 @@
+# Stock universe: union of the index constituents below.
+# The list is refreshed from Wikipedia at most once every `refresh_days`
+# and saved to data/universe.csv; if the refresh fails, the saved list is used.
+indexes:
+  - sp500
+  - nasdaq100
+refresh_days: 7
+
+# Always include these (benchmarks / reference instruments), even though
+# they are excluded from stock picks.
+benchmarks:
+  - SPY
+  - QQQ

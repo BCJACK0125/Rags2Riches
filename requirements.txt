@@ -1,0 +1,8 @@
+pandas>=2.2,<3
+numpy>=2.0,<3
+yfinance>=1.0
+pandas_market_calendars>=5.0
+pyyaml>=6.0
+markdown>=3.6
+lxml>=5.0
+requests>=2.32

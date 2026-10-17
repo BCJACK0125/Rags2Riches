@@ -1,0 +1,16 @@
+# Stage 1 quant screen.
+history_days: 400          # calendar days of daily bars to load
+min_price: 5.0             # skip penny stocks
+min_dollar_volume: 20000000  # 20-day average dollar volume floor
+top_n: 15                  # tickers passed to the next stage
+report_top: 30             # rows shown in the daily report
+
+# Factor weights for the composite score. Each factor is a cross-sectional
+# z-score (winsorized at ±3); the sign is already "higher is better".
+factors:
+  mom_12_1: 0.30           # 12-month return excluding the last month
+  mom_3m: 0.20             # 3-month return
+  rev_1m: 0.10             # negative 1-month return (short-term reversal)
+  low_vol: 0.15            # negative 60-day volatility
+  trend: 0.15              # distance above 200-day moving average
+  volume_surge: 0.10       # 5-day vs 60-day average volume
