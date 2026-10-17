@@ -2,8 +2,9 @@ name: daily
 
 on:
   schedule:
-    # 22:30 UTC Tue-Sat = 06:30 Taiwan, after the US close (Mon-Fri sessions).
-    - cron: "30 22 * * 2-6"
+    # 22:30 UTC Mon-Fri = 06:30 Taiwan Tue-Sat. The US close is 20:00 UTC (21:00 in winter),
+    # so each run analyses that same UTC day's session.
+    - cron: "30 22 * * 1-5"
   workflow_dispatch:
     inputs:
       date:

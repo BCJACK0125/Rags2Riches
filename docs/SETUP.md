@@ -16,7 +16,7 @@ repo → **Settings → Secrets and variables → Actions → New repository sec
 
 | Workflow | 時間（UTC） | 台灣時間 | 內容 |
 |---|---|---|---|
-| `daily` | 週二至週六 22:30 | 早上 06:30 | 分析前一個美股交易日，更新基金、記憶、報告，寄 Email |
+| `daily` | 週一至週五 22:30 | 週二至週六早上 06:30 | 分析剛收盤的美股交易日（台灣時間的前一天），更新基金、記憶、報告，寄 Email |
 | `weekly` | 週六 06:00 | 下午 14:00 | 推送 Kaggle ML kernel（LightGBM + Kronos）、LLM 因子挖掘 |
 
 兩個都能在 **Actions → 選 workflow → Run workflow** 手動執行。`daily` 可以指定日期、強制重做、關閉 Email 或 LLM。
