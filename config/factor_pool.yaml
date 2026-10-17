@@ -1,0 +1,3 @@
+# 由每週因子挖掘自動維護（python -m rags2riches factor-mine）。
+# sign：1 表示值越高越好，-1 表示反向使用。可手動刪除不想要的因子。
+[]

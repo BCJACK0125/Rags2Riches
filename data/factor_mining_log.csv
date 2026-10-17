@@ -1,0 +1,9 @@
+date,name,expr,accepted,reason,ic_is,ic_oos,t_is,t_full,max_corr,rationale
+2026-10-16,amihud_illiquidity,"ts_mean(abs(ret) / dollar_volume, 21)",False,"樣本內不顯著（IC +0.0157, t 0.66）",0.0157,0.0131,0.66,0.77,0.177,高非流動性(單位成交額對價格衝擊大)股票通常要求更高預期報酬，捕捉流動性溢酬
+2026-10-16,overnight_intraday_spread,"ts_mean((open - shift(close, 1)) / shift(close, 1), 21) - ts_mean((close - open) / open, 21)",False,"樣本內不顯著（IC -0.0175, t -0.50）",-0.0175,-0.0125,-0.5,-0.58,0.363,隔夜跳空報酬與日內報酬的差異反映資訊不對稱與機構/散戶交易結構差異
+2026-10-16,turnover_volatility,"ts_std(volume, 21) / ts_mean(volume, 21)",False,"樣本內不顯著（IC +0.0150, t 0.84）",0.015,0.0034,0.84,0.84,0.209,成交量波動度高代表交易不確定性大，與未來報酬存在風險溢酬關係
+2026-10-16,stochastic_reversal,"-(close - ts_min(low, 21)) / (ts_max(high, 21) - ts_min(low, 21))",False,"樣本內不顯著（IC -0.0103, t -0.31）",-0.0103,-0.0005,-0.31,-0.27,0.789,價格處於近期區間高位時容易回落，捕捉短中期均值回歸結構
+2026-10-16,risk_adj_momentum,"ts_mean(ret, 21) / ts_std(ret, 21)",False,"樣本內不顯著（IC +0.0122, t 0.37）",0.0122,0.012,0.37,0.47,0.952,以波動調整後的動能(類Sharpe)比單純價格動能更能反映持續趨勢品質
+2026-10-16,vwap_deviation,"ts_mean((close - vwap) / vwap, 10)",False,"樣本內不顯著（IC +0.0241, t 0.77）",0.0241,0.0025,0.77,0.71,0.476,收盤價持續偏離成交量加權均價反映短期買賣壓力失衡，具均值回歸或動能延續訊號
+2026-10-16,volume_price_corr,"ts_corr(volume, close, 21)",False,"樣本內不顯著（IC -0.0067, t -0.31）",-0.0067,-0.0075,-0.31,-0.41,0.33,成交量與價格同步上升代表趨勢被資金確認，背離則預示趨勢減弱
+2026-10-16,momentum_acceleration,"ts_delta(ts_pct(close, 21), 21)",False,"樣本內不顯著（IC +0.0177, t 0.59）",0.0177,0.0053,0.59,0.56,0.66,動能的變化率(加速或減速)比靜態動能更能提前捕捉趨勢轉折
