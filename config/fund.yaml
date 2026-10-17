@@ -1,0 +1,27 @@
+# Paper fund rules. Changing these changes how the track record is produced,
+# so record every change in the commit message.
+initial_cash: 100000
+benchmark: SPY
+inception_note: "Forward paper trading only; no backfilled history."
+
+# Execution: decisions use information up to the session close and are filled
+# at the NEXT session's open, with this cost per side (slippage + fees).
+cost_bps: 5
+min_trade_pct: 0.01        # skip rebalancing trades smaller than 1% of NAV
+
+# Risk limits applied to every portfolio's target weights.
+max_weight: 0.10
+max_sector: 0.30
+max_positions: 20
+max_gross: 1.00            # long-only, no leverage
+
+portfolios:
+  ai:
+    label: AI 基金
+    description: 量化初篩 + 多 agent 辯論 + CIO 決策
+  quant:
+    label: 純量化基金
+    description: 量化初篩 Top N 等權重，不經 LLM（對照組）
+    n_holdings: 10
+    keep_rank: 30          # hold an existing position while its rank stays within this
+    rebalance_every: 5     # sessions between rebalances

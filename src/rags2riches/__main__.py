@@ -6,7 +6,7 @@ import os
 import sys
 from datetime import date
 
-from rags2riches.paths import load_config, report_dir
+from rags2riches.paths import report_dir
 
 
 def _set_output(key: str, value: str) -> None:
@@ -17,20 +17,9 @@ def _set_output(key: str, value: str) -> None:
             f.write(f"{key}={value}\n")
 
 
-def _report_url(session: str) -> str | None:
-    server, repo = os.getenv("GITHUB_SERVER_URL"), os.getenv("GITHUB_REPOSITORY")
-    if not (server and repo):
-        return None
-    return f"{server}/{repo}/blob/main/reports/{session}/summary.md"
-
-
 def cmd_daily(args: argparse.Namespace) -> int:
     from rags2riches.data.calendar import is_session, last_closed_session
-    from rags2riches.data.prices import load_prices
-    from rags2riches.data.universe import load_universe
-    from rags2riches.notify.email import send_markdown
-    from rags2riches.report import write_report
-    from rags2riches.screen.factors import compute_factors, score
+    from rags2riches.pipeline import run_daily
 
     session = date.fromisoformat(args.date) if args.date else last_closed_session()
     if not is_session(session):
@@ -42,21 +31,7 @@ def cmd_daily(args: argparse.Namespace) -> int:
         _set_output("skipped", "true")
         return 0
     _set_output("session", session.isoformat())
-
-    strategy, universe_cfg = load_config("strategy"), load_config("universe")
-    universe = load_universe()
-    benchmarks = universe_cfg["benchmarks"]
-    tickers = sorted(set(universe["ticker"]) | set(benchmarks))
-    logging.info("session %s, %d tickers", session, len(tickers))
-
-    prices = load_prices(tickers, session, strategy["history_days"])
-    factors = compute_factors(prices)
-    ranked = score(factors, strategy, exclude=benchmarks)
-    md = write_report(session, ranked, factors, universe, strategy, benchmarks, len(tickers))
-    logging.info("report written: reports/%s", session)
-
-    if not args.no_email:
-        send_markdown(f"[Rags2Riches] 美股每日報告 {session}", md, _report_url(session.isoformat()))
+    run_daily(session, send_email=not args.no_email)
     return 0
 
 

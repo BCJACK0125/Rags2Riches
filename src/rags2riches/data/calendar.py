@@ -24,6 +24,13 @@ def is_session(day: date) -> bool:
     return not _schedule(day, day).empty
 
 
+def sessions_between(after: date, until: date) -> list[date]:
+    """Sessions d with after < d <= until."""
+    if until <= after:
+        return []
+    return [ts.date() for ts in _schedule(after + timedelta(days=1), until).index]
+
+
 def next_session(day: date) -> date:
     sched = _schedule(day + timedelta(days=1), day + timedelta(days=10))
     return sched.index[0].date()

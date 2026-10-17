@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name "rags2riches-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports data
+          git add reports data fund memory config
           if git diff --cached --quiet; then
             echo "nothing to commit"; exit 0
           fi
