@@ -94,7 +94,7 @@ def _ml_line(info: dict | None) -> str:
     if not info:
         return ""
     if info.get("error"):
-        return "\n- ML 分數：無法取得（本週 Kaggle 輸出尚未產生或下載失敗）"
+        return f"\n- ML 分數：無法取得（{str(info['error'])[:200]}）"
     status = "已過期，未使用" if info.get("stale") else "已納入"
     return (f"\n- ML 分數（Kaggle GPU，資料至 {info.get('as_of')}）：{status}；"
             f"LightGBM 驗證 IC {info.get('lgbm_valid_ic_mean')}，Kronos 上週 IC {info.get('kronos_last_week_ic')}")
@@ -162,7 +162,9 @@ def write_debates(session: str, debates: dict) -> None:
 def cio_section(ctx: dict) -> str:
     llm = ctx.get("llm")
     if llm is None:
-        return "## CIO 每日評論\n\n今日 LLM 階段沒有執行（所有 LLM 來源都無法使用），AI 基金維持原持倉。"
+        why = "\n".join(f"- {d}" for d in ctx.get("llm_diagnostics") or [])
+        return ("## CIO 每日評論\n\n今日 LLM 階段沒有執行（所有 LLM 來源都無法使用），AI 基金維持原持倉。"
+                + (f"\n\n**原因**\n\n{why}" if why else ""))
     cio = llm.get("cio") or {}
     if not cio:
         return "## CIO 每日評論\n\nCIO 今日沒有產出決策（見下方錯誤紀錄），AI 基金維持原持倉。"

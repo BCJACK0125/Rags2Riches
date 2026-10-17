@@ -45,6 +45,21 @@ jobs:
       - name: Install
         run: pip install -e .
 
+      - name: Check Kaggle credentials
+        continue-on-error: true
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          python - <<'PY'
+          import os, re
+          u, k = os.getenv("KAGGLE_USERNAME", ""), os.getenv("KAGGLE_KEY", "")
+          print(f"username set: {bool(u.strip())} | key length: {len(k)} | 32 hex chars: "
+                f"{bool(re.fullmatch(r'[0-9a-f]{32}', k.strip()))} | surrounding whitespace: {k != k.strip()} "
+                f"| looks like JSON: {k.strip().startswith('{')}")
+          PY
+          python -m kaggle quota
+
       - name: Run daily pipeline
         id: run
         env:

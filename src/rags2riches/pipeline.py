@@ -155,6 +155,10 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
             "letter": letter_data(ports, month, preds) if month else None,
         }
         out = run_llm_stage(bundle, llm_cfg)
+        if out.get("failed"):
+            ctx["llm_diagnostics"] = out["diagnostics"]
+            log.warning("LLM stage failed: %s", out["diagnostics"])
+            out = None
         ctx["llm"] = out
         if out:
             write_debates(session.isoformat(), out["debates"])

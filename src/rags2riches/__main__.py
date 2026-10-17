@@ -94,6 +94,8 @@ def main() -> int:
     p.set_defaults(func=cmd_notify_failure)
 
     args = parser.parse_args()
+    from rags2riches.llm.kaggle_proxy import normalize_env
+    normalize_env()
     return args.func(args)
 
 

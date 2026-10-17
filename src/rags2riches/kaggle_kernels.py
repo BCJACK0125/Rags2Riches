@@ -43,7 +43,7 @@ def push(folder: Path, slug: str, code: str, gpu: bool = True, internet: bool = 
     r = _cli(*args)
     log.info("kaggle push %s: %s %s", kid, r.stdout.strip()[-300:], r.stderr.strip()[-300:])
     if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():
-        raise RuntimeError(f"kaggle push failed: {r.stdout[-300:]} {r.stderr[-300:]}")
+        raise RuntimeError(f"kaggle push failed: {' '.join((r.stdout + r.stderr).split())[:200]}")
     return kid
 
 
@@ -83,10 +83,12 @@ def delete(kid: str) -> None:
 
 def output(kid: str, dest: Path, attempts: int = 3) -> list[Path]:
     dest.mkdir(parents=True, exist_ok=True)
+    last = ""
     for attempt in range(attempts):
         r = _cli("kernels", "output", kid, "-p", str(dest), "-o", timeout=600)
         if r.returncode == 0:
             return [p for p in dest.iterdir() if p.is_file()]
-        log.warning("kaggle output attempt %d: %s", attempt + 1, r.stderr[-300:])
+        last = (r.stdout + r.stderr).strip()   # the CLI prints some errors on stdout
+        log.warning("kaggle output attempt %d: %s", attempt + 1, last[-300:])
         time.sleep(20)
-    raise RuntimeError(f"could not download output of {kid}")
+    raise RuntimeError(f"could not download output of {kid}: {' '.join(last.split())[:200]}")
