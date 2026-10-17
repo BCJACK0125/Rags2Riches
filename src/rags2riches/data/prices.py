@@ -31,7 +31,7 @@ def _download(tickers: list[str], start: date, end: date) -> pd.DataFrame:
 
 def load_prices(tickers: list[str], session: date, history_days: int) -> dict[str, pd.DataFrame]:
     """Wide frames (date x ticker) per field, up to and including `session`."""
-    cache = CACHE / f"prices_{session.isoformat()}.pkl"
+    cache = CACHE / f"prices_{session.isoformat()}_{history_days}.pkl"
     if cache.exists():
         wide = pd.read_pickle(cache)
     else:

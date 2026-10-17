@@ -86,7 +86,18 @@ def quality_section(ctx: dict) -> str:
     cfg = ctx["strategy"]
     return (f"## 資料品質\n\n- 股票池：{ctx['n_requested']} 檔；取得完整歷史：{len(ctx['factors'])} 檔；"
             f"通過流動性篩選：{len(ctx['ranked'])} 檔\n"
-            f"- 篩選門檻：股價 ≥ ${cfg['min_price']:.0f}，20 日平均成交金額 ≥ ${cfg['min_dollar_volume'] / 1e6:.0f}M")
+            f"- 篩選門檻：股價 ≥ ${cfg['min_price']:.0f}，20 日平均成交金額 ≥ ${cfg['min_dollar_volume'] / 1e6:.0f}M"
+            + _ml_line(ctx.get("ml_info")))
+
+
+def _ml_line(info: dict | None) -> str:
+    if not info:
+        return ""
+    if info.get("error"):
+        return "\n- ML 分數：無法取得（本週 Kaggle 輸出尚未產生或下載失敗）"
+    status = "已過期，未使用" if info.get("stale") else "已納入"
+    return (f"\n- ML 分數（Kaggle GPU，資料至 {info.get('as_of')}）：{status}；"
+            f"LightGBM 驗證 IC {info.get('lgbm_valid_ic_mean')}，Kronos 上週 IC {info.get('kronos_last_week_ic')}")
 
 
 # ---------------------------------------------------------------- writer

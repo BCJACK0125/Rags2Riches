@@ -35,11 +35,34 @@ def cmd_daily(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_ml_push(args: argparse.Namespace) -> int:
+    from rags2riches import ml
+    from rags2riches.data.calendar import last_closed_session
+    from rags2riches.data.universe import load_universe
+
+    session = date.fromisoformat(args.date) if args.date else last_closed_session()
+    logging.info("pushed %s (data as of %s)", ml.push(list(load_universe()["ticker"]), session), session)
+    return 0
+
+
+def cmd_factor_mine(args: argparse.Namespace) -> int:
+    from rags2riches.data.calendar import last_closed_session
+    from rags2riches.notify.email import send_markdown
+    from rags2riches.research.mining import run_mining
+
+    session = date.fromisoformat(args.date) if args.date else last_closed_session()
+    md = run_mining(session, n_candidates=args.candidates)
+    _set_output("session", session.isoformat())
+    if not args.no_email:
+        send_markdown(f"[Rags2Riches] 每週因子挖掘 {session}", md)
+    return 0
+
+
 def cmd_notify_failure(args: argparse.Namespace) -> int:
     from rags2riches.notify.email import send_markdown
 
-    send_markdown(f"[Rags2Riches] ⚠️ 每日流程失敗 {date.today()}",
-                  f"# 每日流程失敗\n\n請查看 GitHub Actions 執行紀錄：\n\n{args.run_url}\n")
+    send_markdown(f"[Rags2Riches] ⚠️ {args.what}失敗 {date.today()}",
+                  f"# {args.what}失敗\n\n請查看 GitHub Actions 執行紀錄：\n\n{args.run_url}\n")
     return 0
 
 
@@ -55,8 +78,19 @@ def main() -> int:
     p.add_argument("--no-llm", action="store_true", help="skip the LLM stage (AI fund holds)")
     p.set_defaults(func=cmd_daily)
 
+    p = sub.add_parser("ml-push", help="push the weekly ML kernel to Kaggle")
+    p.add_argument("--date", help="data as-of session (default: last closed session)")
+    p.set_defaults(func=cmd_ml_push)
+
+    p = sub.add_parser("factor-mine", help="weekly LLM factor mining")
+    p.add_argument("--date", help="session (default: last closed session)")
+    p.add_argument("--candidates", type=int, default=8)
+    p.add_argument("--no-email", action="store_true")
+    p.set_defaults(func=cmd_factor_mine)
+
     p = sub.add_parser("notify-failure", help="email a failure notice")
     p.add_argument("--run-url", default="")
+    p.add_argument("--what", default="每日流程")
     p.set_defaults(func=cmd_notify_failure)
 
     args = parser.parse_args()

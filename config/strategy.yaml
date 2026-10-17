@@ -14,3 +14,27 @@ factors:
   low_vol: 0.15            # negative 60-day volatility
   trend: 0.15              # distance above 200-day moving average
   volume_surge: 0.10       # 5-day vs 60-day average volume
+
+# Scores from the weekly Kaggle GPU kernel (see kaggle/ml_kernel.py). Used only
+# when the latest output is at most max_age_days old; the base factor weights
+# above are scaled down to make room.
+ml:
+  enabled: true
+  max_age_days: 10
+  weights:
+    ml_lgbm: 0.15          # LightGBM predicted 21-day forward-return percentile
+    ml_kronos: 0.05        # Kronos-small 5-day return forecast
+
+# Factors discovered by the weekly LLM factor-mining loop (config/factor_pool.yaml).
+pool:
+  enabled: true
+  weight_each: 0.05
+  max_total: 0.20
+
+# Weekly factor mining acceptance rules (research/mining.py).
+mining:
+  min_t: 2.0               # in-sample significance (overlap-adjusted t-stat)
+  min_ic: 0.015            # minimum in-sample mean rank IC
+  max_corr: 0.7            # max average rank correlation with an existing factor
+  max_pool: 8
+  max_new_per_week: 2

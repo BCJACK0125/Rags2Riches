@@ -11,6 +11,7 @@ from datetime import date
 
 import pandas as pd
 
+from rags2riches import dashboard, ml
 from rags2riches.agents.context import build_packs
 from rags2riches.data.prices import load_prices
 from rags2riches.data.universe import load_universe
@@ -23,6 +24,7 @@ from rags2riches.memory.apply import apply_updates
 from rags2riches.notify.email import send_markdown
 from rags2riches.paths import load_config, report_dir
 from rags2riches.report import write_debates, write_report
+from rags2riches.research.mining import pool_scores
 from rags2riches.screen.factors import compute_factors, score
 
 log = logging.getLogger(__name__)
@@ -90,7 +92,18 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
     # --- Stage 0/1: data and quant screen ---
     prices = load_prices(tickers, session, strategy["history_days"])
     factors = compute_factors(prices)
-    ranked = score(factors, strategy, exclude=benchmarks)
+    extra, extra_w, ml_info = [], {}, None
+    if strategy["ml"]["enabled"]:
+        ml_scores, ml_info = ml.load_scores(session, strategy["ml"]["max_age_days"])
+        if ml_scores is not None:
+            extra.append(ml_scores.rename(columns={"lgbm_score": "ml_lgbm", "kronos_ret_5d": "ml_kronos"}))
+            extra_w |= strategy["ml"]["weights"]
+    pool_df, pool_w = pool_scores(prices, strategy["pool"])
+    if pool_df is not None:
+        extra.append(pool_df)
+        extra_w |= pool_w
+    ranked = score(factors, strategy, exclude=benchmarks,
+                   extra=pd.concat(extra, axis=1) if extra else None, extra_weights=extra_w)
     close = prices["Close"].iloc[-1]
 
     # --- funds: roll forward to today's close ---
@@ -99,7 +112,8 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
     ref = f"reports/{session.isoformat()}/summary.md"
     ctx = {"session": session, "ranked": ranked, "factors": factors, "universe": universe,
            "strategy": strategy, "benchmarks": benchmarks, "n_requested": len(tickers),
-           "fund_cfg": fund_cfg, "llm": None, "llm_enabled": use_llm}
+           "fund_cfg": fund_cfg, "llm": None, "llm_enabled": use_llm,
+           "factor_weights": ranked.attrs.get("weights"), "ml_info": ml_info}
     if not fresh:
         log.warning("session %s was already processed; rebuilding the report only", session)
 
@@ -174,6 +188,10 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
     ctx["funds"] = [summarize(p, fund_cfg, close) for p in ports.values()]
 
     md = write_report(ctx)
+    try:
+        dashboard.update(ctx, {name: p.nav for name, p in ports.items()})
+    except Exception as e:   # the dashboard must never break the daily run
+        log.warning("dashboard update failed: %s", e)
     (report_dir(session.isoformat()) / "funds.json").write_text(
         json.dumps(ctx["funds"], indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     log.info("report written: %s", ref)

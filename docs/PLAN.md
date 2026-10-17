@@ -6,6 +6,19 @@
 
 最後更新：2026-10-18
 
+## 實作狀態
+
+P0–P5 都已實作完成（2026-10-18）。操作方式見 [SETUP.md](SETUP.md)。與原計畫不同的地方：
+
+| 原計畫 | 實際做法 | 原因 |
+|---|---|---|
+| 直接把 TradingAgents 當套件用 | 自己實作同樣的角色流程（`src/rags2riches/agents/`） | Kaggle proxy 不接受 TradingAgents 會送的部分參數（如 temperature）；自己寫才能控制 token 與預算，而且同一份程式能搬到 Kaggle / Colab 用本地模型跑 |
+| Nasdaq-100 成分股從維基百科抓 | 改用 Nasdaq 官方 API | 維基百科頁面已拿掉成分股表格 |
+| 新聞用 yfinance / Finnhub | yfinance → Finnhub（選用）→ Google News RSS | yfinance 新聞接口目前回傳空的 |
+| AI 基金閒置資金放現金 | 可持有 SPY / QQQ 當核心部位 | 避免現金拖累讓 AI 基金和全額投資的對照組不公平；超額報酬直接反映選股 |
+| GitHub Pages 儀表板 | `README.md` + `reports/dashboard/nav.png` 每日更新 | 私有 repo 的 Pages 需要付費方案 |
+| 因子挖掘直接用 RD-Agent | 自己實作安全 DSL + IC 回測（`src/rags2riches/research/`） | LLM 寫的因子只能用白名單函數，不會執行任意程式碼 |
+
 ---
 
 ## 1. 已確定的決策

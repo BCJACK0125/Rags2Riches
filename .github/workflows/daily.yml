@@ -26,13 +26,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily
+  group: repo-writer
   cancel-in-progress: false
 
 jobs:
   daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180   # room for the GPU offload fallback
     steps:
       - uses: actions/checkout@v4
 
@@ -52,6 +52,7 @@ jobs:
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          COLAB_CLI_CONFIG: ${{ secrets.COLAB_CLI_CONFIG }}
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
@@ -68,7 +69,7 @@ jobs:
         run: |
           git config user.name "rags2riches-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports data fund memory config
+          git add reports data fund memory config README.md
           if git diff --cached --quiet; then
             echo "nothing to commit"; exit 0
           fi

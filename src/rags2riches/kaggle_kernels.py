@@ -1,0 +1,82 @@
+"""Push private Kaggle kernels, poll their status and fetch their output (Kaggle CLI)."""
+
+import json
+import logging
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+log = logging.getLogger(__name__)
+
+
+def username() -> str:
+    user = os.getenv("KAGGLE_USERNAME")
+    if user:
+        return user
+    cfg = Path.home() / ".kaggle" / "kaggle.json"
+    return json.loads(cfg.read_text())["username"]
+
+
+def _cli(*args: str, timeout: int = 300) -> subprocess.CompletedProcess:
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")   # the CLI prints box characters
+    return subprocess.run([sys.executable, "-m", "kaggle", *args], capture_output=True, text=True,
+                          timeout=timeout, encoding="utf-8", errors="replace", env=env)
+
+
+def push(folder: Path, slug: str, code: str, gpu: bool = True, internet: bool = True) -> str:
+    """Write kernel.py + metadata into `folder` and push it; returns 'user/slug'."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "kernel.py").write_text(code, encoding="utf-8", newline="\n")
+    kid = f"{username()}/{slug}"
+    meta = {"id": kid, "title": slug, "code_file": "kernel.py", "language": "python", "kernel_type": "script",
+            "is_private": True, "enable_gpu": gpu, "enable_internet": internet, "enable_tpu": False,
+            "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []}
+    if gpu:
+        meta["machine_shape"] = "NvidiaTeslaT4"
+    (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    args = ["kernels", "push", "-p", str(folder)]
+    if gpu:
+        args += ["--accelerator", "NvidiaTeslaT4"]
+    r = _cli(*args)
+    log.info("kaggle push %s: %s %s", kid, r.stdout.strip()[-300:], r.stderr.strip()[-300:])
+    if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():
+        raise RuntimeError(f"kaggle push failed: {r.stdout[-300:]} {r.stderr[-300:]}")
+    return kid
+
+
+def status(kid: str) -> str:
+    """'running', 'queued', 'complete', 'error', 'cancelled' ... or 'unknown' on a CLI/network error."""
+    try:
+        r = _cli("kernels", "status", kid, timeout=120)
+    except subprocess.TimeoutExpired:
+        return "unknown"
+    text = (r.stdout + r.stderr).lower()
+    for s in ("complete", "error", "cancel", "running", "queued"):
+        if s in text:
+            return "cancelled" if s == "cancel" else s
+    return "unknown"
+
+
+def wait(kid: str, timeout_minutes: float, poll_seconds: int = 60) -> str:
+    deadline = time.time() + timeout_minutes * 60
+    st = "unknown"
+    while time.time() < deadline:
+        st = status(kid)
+        log.info("%s: %s", kid, st)
+        if st in ("complete", "error", "cancelled"):
+            return st
+        time.sleep(poll_seconds)
+    return st
+
+
+def output(kid: str, dest: Path, attempts: int = 3) -> list[Path]:
+    dest.mkdir(parents=True, exist_ok=True)
+    for attempt in range(attempts):
+        r = _cli("kernels", "output", kid, "-p", str(dest), "-o", timeout=600)
+        if r.returncode == 0:
+            return [p for p in dest.iterdir() if p.is_file()]
+        log.warning("kaggle output attempt %d: %s", attempt + 1, r.stderr[-300:])
+        time.sleep(20)
+    raise RuntimeError(f"could not download output of {kid}")

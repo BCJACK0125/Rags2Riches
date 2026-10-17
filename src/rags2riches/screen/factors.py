@@ -50,14 +50,29 @@ def compute_factors(prices: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return df
 
 
-def score(factors: pd.DataFrame, cfg: dict, exclude: list[str]) -> pd.DataFrame:
-    """Filter by liquidity, z-score each factor and rank by the weighted composite."""
+def score(factors: pd.DataFrame, cfg: dict, exclude: list[str],
+          extra: pd.DataFrame | None = None, extra_weights: dict[str, float] | None = None) -> pd.DataFrame:
+    """Filter by liquidity, z-score each factor and rank by the weighted composite.
+
+    `extra` holds additional higher-is-better columns (ML scores, mined factors) with their weights in
+    `extra_weights`; columns covering under half the universe are ignored. The effective weights are
+    stored in `ranked.attrs["weights"]`.
+    """
     df = factors.drop(index=[t for t in exclude if t in factors.index])
     df = df[(df["price"] >= cfg["min_price"]) & (df["adv_20d"] >= cfg["min_dollar_volume"])].copy()
-    weights = cfg["factors"]
+    weights = dict(cfg["factors"])
+    if extra is not None and extra_weights:
+        usable = {c: w for c, w in extra_weights.items()
+                  if c in extra.columns and extra[c].reindex(df.index).notna().mean() >= 0.5}
+        if usable:
+            scale = 1 - sum(usable.values())
+            weights = {k: w * scale for k, w in weights.items()} | usable
+            for c in usable:
+                df[c] = extra[c].reindex(df.index)
     for name in weights:
         df[f"z_{name}"] = _zscore(df[name])
     df["score"] = sum(w * df[f"z_{name}"] for name, w in weights.items())
     df = df.sort_values("score", ascending=False)
     df["rank"] = np.arange(1, len(df) + 1)
+    df.attrs["weights"] = {k: round(w, 4) for k, w in weights.items()}
     return df
