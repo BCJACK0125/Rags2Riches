@@ -58,6 +58,8 @@ jobs:
                 f"{bool(re.fullmatch(r'[0-9a-f]{32}', k.strip()))} | surrounding whitespace: {k != k.strip()} "
                 f"| looks like JSON: {k.strip().startswith('{')}")
           PY
+          # The pipeline strips whitespace from the key (kaggle_proxy.normalize_env); check what it will use.
+          export KAGGLE_KEY="$(printf '%s' "$KAGGLE_KEY" | tr -d '[:space:]')"
           python -m kaggle quota
 
       - name: Run daily pipeline
