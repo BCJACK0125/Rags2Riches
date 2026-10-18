@@ -123,7 +123,7 @@ class LLMClient:
                 t0 = time.time()
                 try:
                     data = self._post(*endpoint, body, timeout)
-                    text = data["choices"][0]["message"].get("content") or ""
+                    text = (data["choices"][0].get("message") or {}).get("content") or ""   # message can be null (refusal, length)
                     self._record(provider, model, tier, agent, ticker, data.get("usage") or {}, time.time() - t0)
                     if not text.strip():
                         raise ValueError("empty reply")
@@ -143,7 +143,7 @@ class LLMClient:
                         continue
                     request_problem = status not in (401, 403)
                     break   # other 4xx: this request is the problem; try the next provider
-                except (requests.RequestException, ValueError, KeyError) as e:
+                except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as e:
                     last_error = e
                     if attempt + 1 < attempts:
                         time.sleep(3 * (attempt + 1))

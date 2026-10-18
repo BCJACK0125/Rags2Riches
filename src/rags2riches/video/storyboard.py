@@ -150,8 +150,8 @@ def build(session: str) -> dict:
                               "ret_1d": f["perf"].get("ret_1d")} for f in funds],
                    "bench_return": spy_ret, "reasons": sig["reasons"]},
         "lines": [
-            {"speaker": "host", "text": f"早安，這是{session[5:7].lstrip('0')}月{session[8:].lstrip('0')}日的美股研究日報。"},
-            {"speaker": "host", "text": f"AI 基金淨值{_money(nav(ai))}元，今天的決定是：{stance}。"
+            {"speaker": "host", "cue": "intro", "text": f"早安，這是{session[5:7].lstrip('0')}月{session[8:].lstrip('0')}日的美股研究日報。"},
+            {"speaker": "host", "cue": "funds", "text": f"AI 基金淨值{_money(nav(ai))}元，今天的決定是：{stance}。"
                                          + (f"今天值得看的原因：{'、'.join(sig['reasons'])}。" if sig["reasons"] else "")},
         ]})
 
@@ -188,20 +188,26 @@ def build(session: str) -> dict:
         v, r, panel = verdicts[t]["verdict"], verdicts[t]["risk"], verdicts[t].get("panel") or {}
         deb = parse_debate(d / "debate" / f"{t}.md")
         rounds = [x for x in deb.get("rounds", []) if x["round"] <= 2]
-        lines = [{"speaker": "host", "text": f"{name(t)}，代號 {t}，現價{_money(chart.get('close', {}).get(t, [None])[-1])}元。"}]
-        for key, label in (("technical", "技術面"), ("fundamental", "基本面"), ("news", "新聞面")):
+        lines = [{"speaker": "host", "cue": "intro",
+                  "text": f"{name(t)}，代號 {t}，現價{_money(chart.get('close', {}).get(t, [None])[-1])}元。"}]
+        analysts = []
+        for key, cue, label in (("technical", "tech", "技術面"), ("fundamental", "fund", "基本面"), ("news", "news", "新聞面")):
             if deb.get("analysts", {}).get(key):
-                lines.append({"speaker": "host", "text": f"{label}：{first_sentence(deb['analysts'][key], 50)}"})
-        for x in rounds:
-            lines.append({"speaker": x["side"], "text": first_sentence(x["text"], 70)})
-        lines.append({"speaker": "manager", "text": f"研究主管的結論：{RATING_ZH.get(v['rating'], v['rating'])}，信心{v['conviction']}。"
-                                                    + first_sentence(v.get("thesis", ""), 70)})
+                analysts.append({"key": cue, "label": label, "stance": deb["analysts"][key]})
+                lines.append({"speaker": "host", "cue": cue, "text": f"{label}：{deb['analysts'][key]}"})
+        for x in rounds[:2]:   # one bull and one bear statement per video
+            lines.append({"speaker": x["side"], "cue": x["side"], "text": first_sentence(x["text"], 70)})
+        lines.append({"speaker": "manager", "cue": "verdict",
+                      "text": f"研究主管的結論：{RATING_ZH.get(v['rating'], v['rating'])}，信心{v['conviction']}。"
+                              + first_sentence(v.get("thesis", ""), 70)})
         so = v.get("second_opinion")
-        lines.append({"speaker": "host", "text": (f"二審{AGREE_ZH.get(v.get('agreement'), '')}。" if so else "")
-                                                 + (f"風控核准上限{_pct(r['max_weight'], digits=1)}。" if r.get("approved") else "風控不核准建倉。")})
+        lines.append({"speaker": "host", "cue": "risk",
+                      "text": (f"二審{AGREE_ZH.get(v.get('agreement'), '')}。" if so else "")
+                              + (f"風控核准上限{_pct(r['max_weight'], digits=1)}。" if r.get("approved") else "風控不核准建倉。")})
         scenes.append({
             "id": f"debate-{t}", "type": "debate", "chapter": f"{name(t)} 焦點辯論",
             "visual": {"ticker": t, "name": name(t), "series": _series(chart, t, 90), "rating": v["rating"],
+                       "analysts": analysts,
                        "conviction": v["conviction"], "target": v.get("target_price"), "stop": v.get("stop_price"),
                        "horizon_days": v.get("horizon_days"), "thesis": v.get("thesis"),
                        "second": {"rating": (so or {}).get("rating"), "agreement": v.get("agreement")} if so else None,

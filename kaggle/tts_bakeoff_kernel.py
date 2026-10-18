@@ -40,7 +40,7 @@ TEXTS = json.load(open(sys.argv[1])); out = sys.argv[2]; res = []
 plan = [("Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "q17", ["Vivian", "Serena", "Uncle_Fu", "Dylan"]),
         ("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", "q06", ["Vivian", "Uncle_Fu"])]
 for repo, tag, speakers in plan:
-    for dtype in (torch.float16, torch.float32):
+    for dtype in ((torch.float16, torch.float32) if tag == "q17" else (torch.float32,)):
         try:
             t0 = time.time()
             m = Qwen3TTSModel.from_pretrained(repo, device_map="cuda:0", dtype=dtype, attn_implementation="sdpa")
@@ -71,6 +71,18 @@ for repo, tag, speakers in plan:
                     print("ok", name, res[-1]["rtf"], flush=True)
                 except Exception as e:
                     res.append({"clip": name, "engine": tag, "error": repr(e)[:300]}); print("fail", name, repr(e)[:300], flush=True)
+    if tag == "q17":
+        try:
+            texts = [TEXTS[k] for k in ("market", "debate_bull", "debate_bear", "numbers")] * 2
+            t0 = time.time()
+            wavs, sr = m.generate_custom_voice(text=texts, language=["Chinese"] * len(texts), speaker=["Vivian"] * len(texts))
+            dt = time.time() - t0; dur = sum(len(w) / sr for w in wavs)
+            res.append({"clip": "q17_batch8", "engine": tag, "gen_s": round(dt, 2), "audio_s": round(dur, 2),
+                        "rtf": round(dt / dur, 3), "peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)})
+            sf.write(f"{out}/q17_batch8_first.wav", wavs[0], sr)
+            print("batch ok", res[-1], flush=True)
+        except Exception as e:
+            res.append({"clip": "q17_batch8", "error": repr(e)[:300]}); print("batch fail", repr(e)[:300], flush=True)
     del m; torch.cuda.empty_cache()
 json.dump(res, open(f"{out}/_res.json", "w"), ensure_ascii=False)
 '''
@@ -154,7 +166,7 @@ def venv(name, pip_cmds, python="3.12"):
 def run_engine(name, py, extra_args=()):
     d = f"{OUT}/{name}"
     os.makedirs(d, exist_ok=True)
-    script = f"{WORK}/{name}.py"
+    script = f"{WORK}/run_{name}.py"
     open(script, "w", encoding="utf-8").write(ENGINE_SCRIPTS[name])
     json.dump(TEXTS, open(f"{WORK}/texts.json", "w"), ensure_ascii=False)
     args = " ".join(f'"{a}"' for a in (f"{WORK}/texts.json", d, *extra_args))
@@ -189,8 +201,9 @@ def main():
             req = open(f"{WORK}/CosyVoice/requirements.txt").read().splitlines()
             skip = ("deepspeed", "tensorrt", "onnxruntime-gpu", "gradio", "fastapi", "grpcio", "tensorboard", "pyarrow",
                     "--extra-index", "torch==", "torchaudio==", "numpy==", "matplotlib", "openai-whisper", "pyworld")
+            extra = "openai-whisper\ninflect\ntqdm\nhyperpyyaml\nlibrosa\n"
             keep = [l for l in req if l.strip() and not l.startswith(skip) and ";" not in l]
-            open(f"{WORK}/cosy_req.txt", "w").write("\n".join(keep) + "\nonnxruntime-gpu\nHyperPyYAML\nmodelscope\nwetext\n")
+            open(f"{WORK}/cosy_req.txt", "w").write("\n".join(keep) + "\nonnxruntime-gpu\nHyperPyYAML\nmodelscope\nwetext\n" + extra)
             py = venv("cosy", ["torch==2.3.1 torchaudio==2.3.1 numpy==1.26.4", "-r " + f"{WORK}/cosy_req.txt", "soundfile"],
                       python="3.10")
             if py:
@@ -208,14 +221,20 @@ def main():
         import json, glob, os, re, sys, torch
         from transformers import pipeline
         texts = json.load(open(sys.argv[1])); out = sys.argv[2]
-        asr = pipeline("automatic-speech-recognition", model="openai/whisper-large-v3-turbo",
+        asr = pipeline("automatic-speech-recognition", model="openai/whisper-large-v3",
                        torch_dtype=torch.float16, device="cuda:0")
         try:
             from opencc import OpenCC; t2s = OpenCC("t2s").convert
         except Exception:
             t2s = lambda s: s
+        try:
+            import cn2an
+            to_digits = lambda s: cn2an.transform(s, "cn2an")
+        except Exception:
+            to_digits = lambda s: s
         def norm(s):
-            s = t2s(s); return re.sub(r"[^\w]", "", s).lower()
+            s = to_digits(t2s(s)); s = s.replace("百分之", "").replace("%", "")
+            return re.sub(r"[^\w]", "", s).lower()
         def cer(a, b):
             prev = list(range(len(b) + 1))
             for i, ca in enumerate(a, 1):
@@ -234,7 +253,7 @@ def main():
         json.dump(res, open(out + "/whisper.json", "w"), ensure_ascii=False, indent=1)
     ''')
     open(f"{WORK}/whisper.py", "w").write(code)
-    rc, o = sh(f"pip install -q opencc-python-reimplemented; python {WORK}/whisper.py {WORK}/texts.json {OUT}", timeout=1800)
+    rc, o = sh(f"pip install -q opencc-python-reimplemented cn2an; python {WORK}/whisper.py {WORK}/texts.json {OUT}", timeout=1800)
     log(f"whisper exit {rc}: {o[-800:]!r}")
     log("done")
 

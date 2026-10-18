@@ -537,11 +537,13 @@
    "lines": [
     {
      "speaker": "host",
+     "cue": "intro",
      "text": "早安，這是10月16日的美股研究日報。",
      "subtitle": "早安，這是10月16日的美股研究日報。"
     },
     {
      "speaker": "host",
+     "cue": "funds",
      "text": "AI 基金淨值100,000元，今天的決定是：全數保留現金。今天值得看的原因：基金首個交易日、VIX 五日上升 5.2。",
      "subtitle": "AI 基金淨值100,000元，今天的決定是：全數保留現金。今天值得看的原因：基金首個交易日、VIX 五日上升 5.2。"
     }
@@ -944,6 +946,23 @@
      451.71
     ],
     "rating": "sell",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "偏空（信心 4）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "偏多（信心 4）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "偏空（信心 4）"
+     }
+    ],
     "conviction": 2,
     "target": 405.0,
     "stop": null,
@@ -984,41 +1003,49 @@
    "lines": [
     {
      "speaker": "host",
+     "cue": "intro",
      "text": "Dell Technologies，代號 DELL，現價452元。",
      "subtitle": "Dell Technologies，代號 DELL，現價452元。"
     },
     {
      "speaker": "host",
+     "cue": "tech",
      "text": "技術面：偏空（信心 4）",
      "subtitle": "技術面：偏空（信心 4）"
     },
     {
      "speaker": "host",
+     "cue": "fund",
      "text": "基本面：偏多（信心 4）",
      "subtitle": "基本面：偏多（信心 4）"
     },
     {
      "speaker": "host",
+     "cue": "news",
      "text": "新聞面：偏空（信心 4）",
      "subtitle": "新聞面：偏空（信心 4）"
     },
     {
      "speaker": "bull",
+     "cue": "bull",
      "text": "DELL 近期雖受評級下調與記憶體短缺隱憂重挫22.9%，但此極端負乖離（%B為-0.184）創造了低接良機。",
      "subtitle": "DELL 近期雖受評級下調與記憶體短缺隱憂重挫22.9%，但此極端負乖離（%B為-0.184）創造了低接良機。"
     },
     {
      "speaker": "bear",
+     "cue": "bear",
      "text": "DELL 目前是「接掉下來的刀子」。",
      "subtitle": "DELL 目前是「接掉下來的刀子」。"
     },
     {
      "speaker": "manager",
+     "cue": "verdict",
      "text": "研究主管的結論：賣出，信心2。DELL技術結構全面破壞且處於風險趨避總經環境，記憶體短缺疑慮尚未反映於股價與財報前存在毛利率不確定性，短期內可能持續跑輸大盤。",
      "subtitle": "研究主管的結論：賣出，信心2。DELL技術結構全面破壞且處於風險趨避總經環境，記憶體短缺疑慮尚未反映於股價與財報前存在毛利率不確定性，短期內可能持續跑輸大盤。"
     },
     {
      "speaker": "host",
+     "cue": "risk",
      "text": "二審部分分歧。風控不核准建倉。",
      "subtitle": "二審部分分歧。風控不核准建倉。"
     }
@@ -1124,6 +1151,23 @@
      478.07
     ],
     "rating": "sell",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "偏多（信心 4）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "偏多（信心 4）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "中性（信心 3）"
+     }
+    ],
     "conviction": 2,
     "target": 440.0,
     "stop": null,
@@ -1164,41 +1208,49 @@
    "lines": [
     {
      "speaker": "host",
+     "cue": "intro",
      "text": "Marathon Petroleum，代號 MPC，現價478元。",
      "subtitle": "Marathon Petroleum，代號 MPC，現價478元。"
     },
     {
      "speaker": "host",
+     "cue": "tech",
      "text": "技術面：偏多（信心 4）",
      "subtitle": "技術面：偏多（信心 4）"
     },
     {
      "speaker": "host",
+     "cue": "fund",
      "text": "基本面：偏多（信心 4）",
      "subtitle": "基本面：偏多（信心 4）"
     },
     {
      "speaker": "host",
+     "cue": "news",
      "text": "新聞面：中性（信心 3）",
      "subtitle": "新聞面：中性（信心 3）"
     },
     {
      "speaker": "bull",
+     "cue": "bull",
      "text": "MPC 是當前避險環境下的首選標的。",
      "subtitle": "MPC 是當前避險環境下的首選標的。"
     },
     {
      "speaker": "bear",
+     "cue": "bear",
      "text": "第一，估值嚴重透支：目前股價 478.07 已遠高於分析師平均目標價 417.88。",
      "subtitle": "第一，估值嚴重透支：目前股價 478.07 已遠高於分析師平均目標價 417.88。"
     },
     {
      "speaker": "manager",
+     "cue": "verdict",
      "text": "研究主管的結論：賣出，信心2。MPC 技術面嚴重超買、估值已遠超分析師目標價，疊加大盤轉入風險趨避環境，短期回檔機率高於續創新高機率",
      "subtitle": "研究主管的結論：賣出，信心2。MPC 技術面嚴重超買、估值已遠超分析師目標價，疊加大盤轉入風險趨避環境，短期回檔機率高於續創新高機率"
     },
     {
      "speaker": "host",
+     "cue": "risk",
      "text": "二審部分分歧。風控不核准建倉。",
      "subtitle": "二審部分分歧。風控不核准建倉。"
     }
@@ -1304,6 +1356,23 @@
      227.83
     ],
     "rating": "sell",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "偏空（信心 4）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "偏多（信心 4）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "偏多（信心 4）"
+     }
+    ],
     "conviction": 2,
     "target": 205.0,
     "stop": null,
@@ -1344,41 +1413,49 @@
    "lines": [
     {
      "speaker": "host",
+     "cue": "intro",
      "text": "Marvell Technology，代號 MRVL，現價228元。",
      "subtitle": "Marvell Technology，代號 MRVL，現價228元。"
     },
     {
      "speaker": "host",
+     "cue": "tech",
      "text": "技術面：偏空（信心 4）",
      "subtitle": "技術面：偏空（信心 4）"
     },
     {
      "speaker": "host",
+     "cue": "fund",
      "text": "基本面：偏多（信心 4）",
      "subtitle": "基本面：偏多（信心 4）"
     },
     {
      "speaker": "host",
+     "cue": "news",
      "text": "新聞面：偏多（信心 4）",
      "subtitle": "新聞面：偏多（信心 4）"
     },
     {
      "speaker": "bull",
+     "cue": "bull",
      "text": "MRVL 目前雖受大盤風險趨避影響跌破均線，但卻創造了極佳的「低價成長」買點。",
      "subtitle": "MRVL 目前雖受大盤風險趨避影響跌破均線，但卻創造了極佳的「低價成長」買點。"
     },
     {
      "speaker": "bear",
+     "cue": "bear",
      "text": "現在買入 MRVL 風險極高，理由如下：\n\n1. 技術面崩壞：股價已失守 20 與 50 日線，跌破 235-245 元關鍵支撐區。",
      "subtitle": "現在買入 MRVL 風險極高，理由如下：\n\n1. 技術面崩壞：股價已失守 20 與 50 日線，跌破 235-245 元關鍵支撐區。"
     },
     {
      "speaker": "manager",
+     "cue": "verdict",
      "text": "研究主管的結論：賣出，信心2。技術面已跌破關鍵均線與支撐，疊加大盤風險趨避與高Beta特性，短中期下行風險大於長期基本面優勢。",
      "subtitle": "研究主管的結論：賣出，信心2。技術面已跌破關鍵均線與支撐，疊加大盤風險趨避與高Beta特性，短中期下行風險大於長期基本面優勢。"
     },
     {
      "speaker": "host",
+     "cue": "risk",
      "text": "二審部分分歧。風控不核准建倉。",
      "subtitle": "二審部分分歧。風控不核准建倉。"
     }
