@@ -3,6 +3,8 @@ import { Chip, Header, Panel, Subtitles, useSceneState, usePop, type SceneProps 
 import { Donut, HBar, MultiLine } from "../components/charts";
 import { C, money, pct, RATING } from "../theme";
 
+const CLAMP2: React.CSSProperties = { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" };
+
 export const QuantScene: React.FC<SceneProps> = ({ t }) => {
   const { sinceLine } = useSceneState(t);
   const picks: { ticker: string; name: string; score: number; rank: number }[] = t.scene.visual.picks ?? [];
@@ -101,21 +103,23 @@ export const MemoryScene: React.FC<SceneProps> = ({ t }) => {
       <Header chapter="記憶與待辦" title="之後要回頭看的事" />
       <Panel style={{ position: "absolute", left: 80, top: 150, width: 860, height: 690, opacity: a.opacity, transform: `translateY(${a.y}px)` }}>
         <div style={{ color: C.gold, fontSize: 32, fontWeight: 700, marginBottom: 14 }}>新增觀察名單（{wl.length}）</div>
-        {wl.slice(0, 6).map((w) => (
-          <div key={w.ticker} style={{ display: "flex", gap: 20, marginBottom: 14, fontSize: 28, lineHeight: 1.35 }}>
-            <div style={{ width: 110, fontSize: 34, fontWeight: 800 }}>{w.ticker}</div>
-            <div style={{ color: C.muted }}>{w.reason}</div>
+        {wl.slice(0, 5).map((w, i) => (
+          <div key={w.ticker + i} style={{ display: "flex", gap: 20, marginBottom: 14, fontSize: 28, lineHeight: 1.35 }}>
+            <div style={{ width: 130, fontSize: 34, fontWeight: 800 }}>{w.ticker}</div>
+            <div style={{ color: C.muted, ...CLAMP2 }}>{w.reason}</div>
           </div>
         ))}
+        {wl.length > 5 && <div style={{ fontSize: 28, color: C.muted }}>另有 {wl.length - 5} 檔…</div>}
       </Panel>
       <Panel style={{ position: "absolute", left: 980, top: 150, width: 860, height: 690, opacity: b.opacity, transform: `translateY(${b.y}px)` }}>
         <div style={{ color: C.gold, fontSize: 32, fontWeight: 700, marginBottom: 14 }}>新增待辦（{todos.length}）</div>
-        {todos.slice(0, 6).map((x) => (
-          <div key={x.due + x.task} style={{ display: "flex", gap: 20, marginBottom: 14, fontSize: 28, lineHeight: 1.35 }}>
-            <Chip label={x.due.slice(5)} color={C.flat} size={26} />
-            <div style={{ color: C.text }}>{x.task}</div>
+        {todos.slice(0, 5).map((x, i) => (
+          <div key={x.due + i} style={{ display: "flex", gap: 20, marginBottom: 14, fontSize: 28, lineHeight: 1.35 }}>
+            <div style={{ flexShrink: 0 }}><Chip label={x.due.slice(5)} color={C.flat} size={26} /></div>
+            <div style={{ color: C.text, ...CLAMP2 }}>{x.task}</div>
           </div>
         ))}
+        {todos.length > 5 && <div style={{ fontSize: 28, color: C.muted }}>另有 {todos.length - 5} 項…</div>}
       </Panel>
       <Subtitles t={t} />
     </>

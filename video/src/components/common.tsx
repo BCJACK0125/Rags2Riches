@@ -135,15 +135,22 @@ export const Chip: React.FC<{ label: string; color: string; size?: number; solid
 );
 
 export const Panel: React.FC<{ style?: React.CSSProperties; children: React.ReactNode }> = ({ style, children }) => (
-  <div style={{ background: C.panel, border: `2px solid ${C.line}`, borderRadius: 28, padding: 28, ...style }}>
+  <div style={{ background: C.panel, border: `2px solid ${C.line}`, borderRadius: 28, padding: 28, overflow: "hidden", ...style }}>
     {children}
   </div>
 );
 
 export const Header: React.FC<{ chapter: string; title: string; right?: React.ReactNode }> = ({ chapter, title, right }) => (
   <div style={{ position: "absolute", left: 80, right: 80, top: 52, display: "flex", alignItems: "center", gap: 28 }}>
-    <div style={{ color: C.gold, fontSize: 30, fontWeight: 700, letterSpacing: 2 }}>{chapter}</div>
-    <div style={{ fontSize: 66, fontWeight: 800, lineHeight: 1 }}>{title}</div>
+    <div style={{ color: C.gold, fontSize: 30, fontWeight: 700, letterSpacing: 2, whiteSpace: "nowrap" }}>{chapter}</div>
+    <div
+      style={{
+        fontSize: title.length > 26 ? 44 : title.length > 16 ? 54 : 66, fontWeight: 800, lineHeight: 1.15,
+        whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0, maxWidth: 1250,
+      }}
+    >
+      {title}
+    </div>
     <div style={{ flex: 1 }} />
     {right}
   </div>
