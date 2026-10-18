@@ -2,7 +2,7 @@
 
 > 把每天的研究成果（專家辯論、風險委員會、CIO 決策、基金績效）自動做成一支可以直接觀看的影片，早上起床就能看。
 >
-> 狀態：**實作中（V0–V2 大致完成，端對端測試進行中）**。最後更新 2026-10-18。僅供研究與紙上交易，不構成投資建議。
+> 狀態：**已上線（V0–V3 完成：GitHub Actions 自動觸發 → Kaggle 語音＋渲染 → Release → Email 已實測成功，2026-10-18）；V4 打磨（退路演練、直式短版）未做**。最後更新 2026-10-18。僅供研究與紙上交易，不構成投資建議。
 >
 > **已決定（2026-10-18）：** 6–8 分鐘橫式；使用模型內建聲音（不複製聲音）；先用 GitHub Release 發佈；只在「重大日子」做；不放背景音樂；語音與渲染**全部在 Kaggle 上執行**（同一個 kernel）。見文末〈實作紀錄與實測〉。
 
@@ -335,3 +335,6 @@ video/
 
 ### 檔案
 `src/rags2riches/video/`：`storyboard.py`（資料 → 分鏡，確定性）、`narrate.py`（編劇 agent ＋驗證）、`tts_text.py`（數字與縮寫正規化）、`run.py`（總流程）、`bakeoff.py`、`render_smoke.py`；`kaggle/video_kernel.py`（語音＋渲染）、`kaggle/tts_bakeoff_kernel.py`；`video/`（Remotion 專案）；`.github/workflows/video.yml`；`config/video.yaml`。
+
+### 端對端驗證（2026-10-18）
+手動執行 `video` 工作流程（日期 2026-10-16）：約 37 分鐘完成；Release `video-2026-10-16` 內有 `daily.mp4`（34 MB）、已寄出 Email、`reports/2026-10-16/video/` 的分鐘表與 index 已 commit。使用者聽過旁白，評價「很棒」。之後每個 daily 成功後會自動觸發，只在重大日子做。**尚未演練**：GPU 全部排隊逾時時改用 CPU 無語音版的退路；`workflow_run` 自動觸發（只手動跑過）。
