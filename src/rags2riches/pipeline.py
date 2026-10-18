@@ -80,6 +80,21 @@ def _cio_context(session, ports, close, sectors, perf, fired, watch, due, lesson
     }
 
 
+def write_video_inputs(session: str, prices: dict, tickers: list[str], market: dict | None, events: dict,
+                       days: int = 90) -> None:
+    """Small raw inputs the daily video needs and the report does not keep (see docs/VIDEO_PLAN.md)."""
+    close = prices["Close"]
+    names = [t for t in dict.fromkeys(tickers) if t in close.columns]
+    series = {t: [round(float(x), 2) for x in close[t].dropna().iloc[-days:]] for t in names}
+    dates = [d.strftime("%Y-%m-%d") for d in close.index[-days:]]
+    out = report_dir(session)
+    (out / "chart_data.json").write_text(json.dumps({"dates": dates, "close": series}, ensure_ascii=False),
+                                         encoding="utf-8")
+    if market:
+        (out / "market.json").write_text(json.dumps(market, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    (out / "events.json").write_text(json.dumps(events, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
+
 def llm_backfill_status(session: date, ai: Portfolio) -> tuple[bool, str]:
     """Can the LLM stage still run for an already-processed session?
 
@@ -201,6 +216,13 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
             out = None
         ctx["llm"] = out
         ctx["market"] = bundle["market"]
+        try:
+            held = list(ai.shares()) + fund_cfg["core_etfs"] + [bench, "QQQ"]
+            write_video_inputs(session.isoformat(), prices, names + held, bundle["market"],
+                               {"fired": fired, "due": due,
+                                "resolved": (newly.to_dict("records") if newly is not None and len(newly) else [])})
+        except Exception as e:   # the video inputs must never break the daily run
+            log.warning("video inputs not written: %s", e)
         if out:
             write_debates(session.isoformat(), out["debates"])
             write_review(session.isoformat(), out.get("review"), out.get("cio_draft"),
