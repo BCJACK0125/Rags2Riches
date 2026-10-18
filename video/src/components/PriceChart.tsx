@@ -16,7 +16,7 @@ type Props = {
 export const PriceChart: React.FC<Props> = ({ series, target, stop, width, height, drawBy = 60, showLevels }) => {
   const frame = useCurrentFrame();
   if (series.length < 2) return null;
-  const padL = 30, padR = 170, padT = 24, padB = 24;
+  const padL = 30, padR = 170, padT = 48, padB = 24;
   const levels = [target, stop].filter((x): x is number => typeof x === "number");
   const all = [...series, ...(showLevels ? levels : [])];
   const lo = Math.min(...all), hi = Math.max(...all);

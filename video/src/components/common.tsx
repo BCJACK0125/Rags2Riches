@@ -52,7 +52,9 @@ export const useSceneState = (t: SceneTime) => {
     const i = t.scene.lines.findIndex((l) => l.cue === cue);
     return i < 0 ? -1 : frame - t.lines[i].start;
   };
-  return { frame, idx, line, cue: line?.cue ?? null, seen, since };
+  /** frames since line `i` (clamped to the last line) started; negative before it */
+  const sinceLine = (i: number): number => frame - t.lines[Math.min(i, t.lines.length - 1)].start;
+  return { frame, idx, line, cue: line?.cue ?? null, seen, since, sinceLine };
 };
 
 /** Springs in once `since` (frames since the cue started) is >= 0. */

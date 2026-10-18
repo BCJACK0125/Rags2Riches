@@ -42,3 +42,9 @@ export const AGREE: Record<string, string> = { agree: "二審一致", partial: "
 export const pct = (x: number | null | undefined, signed = false, digits = 1) =>
   x == null ? "—" : `${signed && x > 0 ? "+" : ""}${(x * 100).toFixed(digits)}%`;
 export const money = (x: number | null | undefined) => (x == null ? "—" : Math.round(x).toLocaleString("en-US"));
+
+export const SECTOR_ZH: Record<string, string> = {
+  "Information Technology": "資訊科技", "Health Care": "醫療保健", Financials: "金融", "Consumer Discretionary": "非必需消費",
+  "Communication Services": "通訊服務", Industrials: "工業", "Consumer Staples": "必需消費", Energy: "能源",
+  Utilities: "公用事業", "Real Estate": "不動產", Materials: "原物料",
+};

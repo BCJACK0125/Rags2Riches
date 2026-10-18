@@ -14,7 +14,7 @@ const Bubble: React.FC<{ who: Speaker; text: string | null; active: boolean; sin
       style={{
         opacity: text ? pop.opacity * (active ? 1 : 0.62) : 0.28, transform: `translateY(${pop.y}px) scale(${pop.scale})`,
         background: C.panelHi, borderRadius: 26, padding: "20px 26px", border: `3px solid ${active ? sp.color : C.line}`,
-        display: "flex", gap: 20, alignItems: "flex-start", minHeight: 150,
+        display: "flex", gap: 20, alignItems: "flex-start", height: 148, boxSizing: "border-box",
       }}
     >
       <div
@@ -30,7 +30,7 @@ const Bubble: React.FC<{ who: Speaker; text: string | null; active: boolean; sin
         <div style={{ color: sp.color, fontSize: 26, fontWeight: 700 }}>{sp.label}</div>
         <div
           style={{
-            fontSize: 31, lineHeight: 1.4, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden",
+            fontSize: 30, lineHeight: 1.4, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden",
           }}
         >
           {text ?? "…"}
@@ -50,8 +50,15 @@ const Stat: React.FC<{ label: string; value: string; color?: string }> = ({ labe
 export const DebateScene: React.FC<SceneProps> = ({ t }) => {
   const v = t.scene.visual;
   const { frame, cue, since, seen } = useSceneState(t);
-  const lineOf = (speaker: Speaker) => t.scene.lines.find((l) => l.speaker === speaker && (l.cue === speaker));
-  const bull = lineOf("bull"), bear = lineOf("bear");
+  // the most recent statement of that side that has started (a side may speak more than once; the bubble shows the newest)
+  const lineOf = (cue: string) => {
+    let last: string | null = null;
+    t.scene.lines.forEach((l, i) => {
+      if (l.cue === cue && frame >= t.lines[i].start) last = l.text;
+    });
+    return last;
+  };
+  const bull = lineOf("bull"), bear = lineOf("bear"), verdict = lineOf("verdict");
   const rating = RATING[v.rating] ?? RATING.hold;
   const verdictPop = usePop(since("verdict"));
   const riskPop = usePop(since("risk"));
@@ -90,9 +97,9 @@ export const DebateScene: React.FC<SceneProps> = ({ t }) => {
 
       {/* debate */}
       <div style={{ position: "absolute", left: 1010, top: 150, width: 830, display: "flex", flexDirection: "column", gap: 22 }}>
-        <Bubble who="bull" text={seen.has("bull") ? (bull?.text ?? null) : null} active={cue === "bull"} since={since("bull")} />
-        <Bubble who="bear" text={seen.has("bear") ? (bear?.text ?? null) : null} active={cue === "bear"} since={since("bear")} />
-        <Bubble who="manager" text={seen.has("verdict") ? (v.thesis as string) : null} active={cue === "verdict"} since={since("verdict")} />
+        <Bubble who="bull" text={bull} active={cue === "bull"} since={since("bull")} />
+        <Bubble who="bear" text={bear} active={cue === "bear"} since={since("bear")} />
+        <Bubble who="manager" text={verdict} active={cue === "verdict"} since={since("verdict")} />
       </div>
 
       {/* verdict strip */}

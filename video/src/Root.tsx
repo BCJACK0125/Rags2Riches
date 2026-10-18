@@ -2,14 +2,20 @@ import React from "react";
 import { Audio, Composition, Folder, Sequence, staticFile, type CalculateMetadataFunction } from "remotion";
 import { SceneFrame } from "./components/common";
 import { DebateScene } from "./scenes/DebateScene";
+import { CommitteeScene } from "./scenes/CommitteeScene";
 import { GenericScene } from "./scenes/GenericScene";
+import { DecisionScene, MemoryScene, OthersScene, OutroScene, PerformanceScene, QuantScene } from "./scenes/ListScenes";
+import { MarketScene } from "./scenes/MarketScene";
 import { OpenScene } from "./scenes/OpenScene";
 import type { AudioIndex, DailyProps, Storyboard } from "./schema";
 import { buildTimeline, type SceneTime } from "./timeline";
 import { FPS, H, W } from "./theme";
 import fixtureStoryboard from "../fixtures/storyboard.json";
 
-const SCENES: Record<string, React.FC<{ t: SceneTime }>> = { open: OpenScene, debate: DebateScene };
+const SCENES: Record<string, React.FC<{ t: SceneTime }>> = {
+  open: OpenScene, market: MarketScene, quant: QuantScene, debate: DebateScene, others: OthersScene,
+  committee: CommitteeScene, decision: DecisionScene, memory: MemoryScene, performance: PerformanceScene, outro: OutroScene,
+};
 
 const Scene: React.FC<{ t: SceneTime }> = ({ t }) => {
   const Body = SCENES[t.scene.type] ?? GenericScene;
