@@ -1,3 +1,212 @@
 # 觀察名單：triggers 的 type 可為 price_below / price_above / date。
 # 可以手動新增；id 留空會自動產生。
-[]
+- id: w-3cee15
+  ticker: DELL
+  added: '2026-10-16'
+  reason: 若股價在財報前於405支撐企穩並重新站上513(SMA50)，顯示恐慌出盡、空頭結構修復，屆時可重新評估基本面低估論點
+  triggers:
+  - type: price_below
+    value: 405
+  - type: price_above
+    value: 513
+  - type: date
+    value: '2026-11-27'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-d654a3
+  ticker: VLO
+  added: '2026-10-16'
+  reason: 若財報後股價回測SMA20支撐413.86並站穩，且利潤率顯示改善跡象，可重新評估逢低布局；若跌破411.50則趨勢轉弱應迴避
+  triggers:
+  - type: price_below
+    value: 413.86
+  - type: price_above
+    value: 459.78
+  - type: date
+    value: '2026-10-22'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-121479
+  ticker: ILMN
+  added: '2026-10-16'
+  reason: 若財報後獲利數據轉佳且股價站穩SMA20之上，或回檔至SMA50支撐區並企穩，可重新評估逢低布局；若跌破SMA50則轉為觀望避險
+  triggers:
+  - type: price_below
+    value: 234.0
+  - type: price_above
+    value: 270.0
+  - type: date
+    value: '2026-10-30'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-35fc18
+  ticker: PSX
+  added: '2026-10-16'
+  reason: 若股價回檔至支撐區顯示風險釋放，或財報後確認獲利動能延續且大盤風險情緒改善，可重新評估買進
+  triggers:
+  - type: price_below
+    value: 270
+  - type: price_above
+    value: 300
+  - type: date
+    value: '2026-10-28'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-d84d2c
+  ticker: MPC
+  added: '2026-10-16'
+  reason: 若股價回落至支撐區並止穩、或大盤風險情緒明顯改善、廣度轉強，可重新評估多方論點
+  triggers:
+  - type: price_below
+    value: 429
+  - type: price_above
+    value: 495
+  - type: date
+    value: '2026-11-03'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-556066
+  ticker: MU
+  added: '2026-10-16'
+  reason: 若股價回測822支撐並出現止跌訊號（如RSI止跌回升、量縮），或總經風險情緒緩解（VIX回落、廣度改善），可重新評估逢低布局；若反彈收復983以上則確認趨勢恢復向上。
+  triggers:
+  - type: price_below
+    value: 822
+  - type: price_above
+    value: 983
+  - type: date
+    value: '2026-12-23'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-d002e7
+  ticker: MRNA
+  added: '2026-10-16'
+  reason: 若股價在SMA20(201.2)附近獲得支撐並隨財報釋出正面獲利結構訊號，可重新評估偏多；若跌破190則趨勢轉空應避開
+  triggers:
+  - type: price_below
+    value: 190.0
+  - type: price_above
+    value: 236.5
+  - type: date
+    value: '2026-11-06'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-4d7063
+  ticker: MRVL
+  added: '2026-10-16'
+  reason: 若股價回測200日均線(175.78)附近企穩並出現止跌量能，或重新站回50日均線(241.0)顯示趨勢反轉，可重新評估買進
+  triggers:
+  - type: price_below
+    value: 180.0
+  - type: price_above
+    value: 241.0
+  - type: date
+    value: '2026-12-01'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-8ef5c9
+  ticker: HPE
+  added: '2026-10-16'
+  reason: 若股價站穩50MA(59.3)且總經風險情緒(VIX)回落，可重新評估買入；若跌破48.4支撐則確認空頭延續應避開
+  triggers:
+  - type: price_below
+    value: 48.4
+  - type: price_above
+    value: 59.3
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-6a0bb0
+  ticker: LITE
+  added: '2026-10-16'
+  reason: 若股價於777.47（SMA200）附近止穩並出現量縮築底或財報優於預期，可重新評估買入；若跌破748.9停損區則轉為避開觀察。
+  triggers:
+  - type: price_below
+    value: 748.9
+  - type: price_above
+    value: 931.65
+  - type: date
+    value: '2026-11-05'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-a0ac00
+  ticker: MU
+  added: '2026-10-16'
+  reason: 基本面具吸引力但技術轉空，等待止跌訊號（SMA200支撐717）或重新站上目標價950確認動能恢復
+  triggers:
+  - type: price_below
+    value: 815.0
+  - type: price_above
+    value: 950.0
+  expires: '2026-11-20'
+  status: active
+  source: CIO
+- id: w-4d015e
+  ticker: HPE
+  added: '2026-10-16'
+  reason: 估值便宜但技術結構破壞，觀察週線關鍵支撐48.4是否守住或反彈至60確認止穩
+  triggers:
+  - type: price_below
+    value: 48.4
+  - type: price_above
+    value: 60.0
+  expires: '2026-11-15'
+  status: active
+  source: CIO
+- id: w-05dc51
+  ticker: LITE
+  added: '2026-10-16'
+  reason: 基本面強勁但斷頭式破位，等待200日線777.47支撐確認或財報後重新評估
+  triggers:
+  - type: price_below
+    value: 777.0
+  - type: price_above
+    value: 900.0
+  expires: '2026-11-15'
+  status: active
+  source: CIO
+- id: w-b3190c
+  ticker: PSX
+  added: '2026-10-16'
+  reason: 財報10/28前觀望，嚴重超買，等待財報結果與回檔至合理區間
+  triggers:
+  - type: date
+    value: '2026-10-28'
+  - type: price_below
+    value: 275.0
+  expires: '2026-11-05'
+  status: active
+  source: CIO
+- id: w-e81cab
+  ticker: ILMN
+  added: '2026-10-16'
+  reason: 標普納入帶來被動買盤利多，但財報10/29前估值過高風險大，財報後視獲利是否止跌再評估
+  triggers:
+  - type: date
+    value: '2026-10-29'
+  - type: price_below
+    value: 234.0
+  expires: '2026-11-10'
+  status: active
+  source: CIO
+- id: w-4d3f18
+  ticker: MPC
+  added: '2026-10-16'
+  reason: 技術面超買且評級為賣出，觀察財報11/3後是否回測支撐出現逢低買點
+  triggers:
+  - type: date
+    value: '2026-11-03'
+  - type: price_below
+    value: 445.0
+  expires: '2026-11-15'
+  status: active
+  source: CIO

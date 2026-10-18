@@ -1,1 +1,9 @@
-id,date,ticker,rating,direction,conviction,horizon_days,entry_price,target_price,stop_price,thesis,status,resolve_date,exit_price,return,bench_return,excess_return,hit
+id,date,ticker,rating,direction,conviction,horizon_days,entry_price,target_price,stop_price,thesis,status,resolve_date,exit_price,return,bench_return,excess_return,hit,source
+p-a77da3,2026-10-16,DELL,sell,down,2,20,451.71,405.0,405.0,DELL技術結構全面破壞且處於風險趨避總經環境，記憶體短缺疑慮尚未反映於股價與財報前存在毛利率不確定性，短期內可能持續跑輸大盤。,open,,,,,,,manager
+p-b47cc5,2026-10-16,DELL,avoid,down,3,20,451.71,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-7910e5,2026-10-16,VLO,avoid,down,3,8,444.71,,,"大師評審團 buf:hold,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-848125,2026-10-16,ILMN,avoid,down,3,15,262.54,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-5393e3,2026-10-16,MPC,sell,down,2,20,478.07,440.0,445.19,MPC 技術面嚴重超買、估值已遠超分析師目標價，疊加大盤轉入風險趨避環境，短期回檔機率高於續創新高機率,open,,,,,,,manager
+p-63f1ef,2026-10-16,MRNA,avoid,down,3,15,218.01,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-58d311,2026-10-16,MRVL,sell,down,2,25,227.83,205.0,211.31,技術面已跌破關鍵均線與支撐，疊加大盤風險趨避與高Beta特性，短中期下行風險大於長期基本面優勢。,open,,,,,,,manager
+p-bf7ded,2026-10-16,LITE,avoid,down,3,20,824.13,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel

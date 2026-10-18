@@ -1,82 +1,82 @@
 {
   "session": "2026-10-16",
-  "generated": "2026-10-18 00:06 UTC",
+  "generated": "2026-10-18 02:19 UTC",
   "stage": "quant_screen",
   "picks": [
     {
       "ticker": "DELL",
       "rank": 1,
-      "score": 1.2715
+      "score": 1.2709
     },
     {
       "ticker": "VLO",
       "rank": 2,
-      "score": 1.1226
+      "score": 1.1221
     },
     {
       "ticker": "ILMN",
       "rank": 3,
-      "score": 1.0364
+      "score": 1.036
     },
     {
       "ticker": "PSX",
       "rank": 4,
-      "score": 1.0326
+      "score": 1.0321
     },
     {
       "ticker": "MPC",
       "rank": 5,
-      "score": 1.0123
+      "score": 1.0119
     },
     {
       "ticker": "MU",
       "rank": 6,
-      "score": 1.0041
+      "score": 1.0035
     },
     {
       "ticker": "MRNA",
       "rank": 7,
-      "score": 0.9917
+      "score": 0.9914
     },
     {
       "ticker": "MRVL",
       "rank": 8,
-      "score": 0.8386
+      "score": 0.838
     },
     {
       "ticker": "HPE",
       "rank": 9,
-      "score": 0.7983
+      "score": 0.7975
     },
     {
       "ticker": "LITE",
       "rank": 10,
-      "score": 0.7957
+      "score": 0.7951
     },
     {
       "ticker": "STX",
       "rank": 11,
-      "score": 0.7901
+      "score": 0.7893
     },
     {
       "ticker": "APA",
       "rank": 12,
-      "score": 0.7819
+      "score": 0.7812
     },
     {
       "ticker": "RVTY",
       "rank": 13,
-      "score": 0.7588
+      "score": 0.7581
     },
     {
       "ticker": "INTC",
       "rank": 14,
-      "score": 0.7374
+      "score": 0.7365
     },
     {
       "ticker": "NTAP",
       "rank": 15,
-      "score": 0.6829
+      "score": 0.6822
     }
   ]
 }
