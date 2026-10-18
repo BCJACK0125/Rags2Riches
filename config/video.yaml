@@ -1,0 +1,26 @@
+# Daily video (see docs/VIDEO_PLAN.md). Everything heavy runs in one Kaggle kernel.
+enabled: true
+
+# Only make a video on days that matter: first trading day, AI fund trades, watchlist trigger,
+# committee changed the weights, big index move, VIX jump, predictions expiring.
+only_significant_days: true
+
+# Qwen3-TTS CustomVoice speakers (Mandarin). `instruct` shapes the delivery in plain Chinese.
+voices:
+  host:    {speaker: Vivian,   instruct: "用清楚、沉穩、親切的台灣新聞主播語氣說"}
+  bull:    {speaker: Uncle_Fu, instruct: "用有信心、積極的語氣說"}
+  bear:    {speaker: Serena,   instruct: "用謹慎、帶點質疑的語氣說"}
+  manager: {speaker: Uncle_Fu, instruct: "用沉穩、肯定的語氣說"}
+  cio:     {speaker: Vivian,   instruct: "用沉穩、果斷的語氣說"}
+
+kaggle:
+  accelerators: [NvidiaTeslaP100, NvidiaTeslaT4]
+  queue_minutes: 25
+  timeout_minutes: 150
+  slug: rags2riches-video
+
+narration:
+  budget_usd: 1.0          # hard cap for the editor agent (measured ~0.3 per day)
+
+release:
+  keep_days: 14            # video-YYYY-MM-DD releases older than this are deleted

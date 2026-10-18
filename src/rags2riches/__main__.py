@@ -38,6 +38,28 @@ def cmd_daily(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_video(args: argparse.Namespace) -> int:
+    """Daily video; never fails the workflow (the report and funds are already committed)."""
+    from rags2riches.data.calendar import last_closed_session
+    from rags2riches.video.run import run
+
+    session = date.fromisoformat(args.date) if args.date else last_closed_session()
+    if not (report_dir(session.isoformat()) / "llm.json").exists():
+        logging.info("no research for %s (llm.json missing); no video", session)
+        _set_output("status", "no-research")
+        return 0
+    try:
+        res = run(session.isoformat(), force=args.force, speech=not args.no_speech,
+                  use_narration=not args.no_narration, send_email=not args.no_email)
+    except Exception:
+        logging.exception("video pipeline failed")
+        _set_output("status", "failed")
+        return 1
+    logging.info("video: %s", {k: v for k, v in res.items() if k != "report"})
+    _set_output("status", res["status"])
+    return 1 if res["status"] == "failed" else 0
+
+
 def cmd_ml_push(args: argparse.Namespace) -> int:
     from rags2riches import ml
     from rags2riches.data.calendar import last_closed_session
@@ -92,6 +114,14 @@ def main() -> int:
     p.add_argument("--no-email", action="store_true")
     p.add_argument("--no-llm", action="store_true", help="skip the LLM stage (AI fund holds)")
     p.set_defaults(func=cmd_daily)
+
+    p = sub.add_parser("video", help="make the daily video (Kaggle kernel: speech + render)")
+    p.add_argument("--date", help="session (default: last closed session)")
+    p.add_argument("--force", action="store_true", help="make it even on a quiet day or when it exists")
+    p.add_argument("--no-speech", action="store_true", help="silent video, no GPU")
+    p.add_argument("--no-narration", action="store_true", help="template narration, no editor agent")
+    p.add_argument("--no-email", action="store_true")
+    p.set_defaults(func=cmd_video)
 
     p = sub.add_parser("ml-push", help="push the weekly ML kernel to Kaggle")
     p.add_argument("--date", help="data as-of session (default: last closed session)")
