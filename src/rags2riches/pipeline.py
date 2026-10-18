@@ -116,6 +116,7 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
            "factor_weights": ranked.attrs.get("weights"), "ml_info": ml_info}
     if not fresh:
         log.warning("session %s was already processed; rebuilding the report only", session)
+        ctx["llm_skipped"] = True
 
     if fresh:
         q = ports["quant"]
