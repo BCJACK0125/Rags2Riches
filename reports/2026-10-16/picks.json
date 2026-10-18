@@ -1,82 +1,82 @@
 {
   "session": "2026-10-16",
-  "generated": "2026-10-17 22:58 UTC",
+  "generated": "2026-10-18 00:06 UTC",
   "stage": "quant_screen",
   "picks": [
     {
       "ticker": "DELL",
       "rank": 1,
-      "score": 1.4902
+      "score": 1.2715
     },
     {
       "ticker": "VLO",
       "rank": 2,
-      "score": 1.2769
-    },
-    {
-      "ticker": "PSX",
-      "rank": 3,
-      "score": 1.1883
+      "score": 1.1226
     },
     {
       "ticker": "ILMN",
+      "rank": 3,
+      "score": 1.0364
+    },
+    {
+      "ticker": "PSX",
       "rank": 4,
-      "score": 1.1844
+      "score": 1.0326
     },
     {
       "ticker": "MPC",
       "rank": 5,
-      "score": 1.1403
+      "score": 1.0123
     },
     {
-      "ticker": "HPE",
+      "ticker": "MU",
       "rank": 6,
-      "score": 1.1171
+      "score": 1.0041
     },
     {
       "ticker": "MRNA",
       "rank": 7,
-      "score": 1.1098
-    },
-    {
-      "ticker": "MU",
-      "rank": 8,
-      "score": 0.9218
-    },
-    {
-      "ticker": "APA",
-      "rank": 9,
-      "score": 0.8724
-    },
-    {
-      "ticker": "RVTY",
-      "rank": 10,
-      "score": 0.8296
+      "score": 0.9917
     },
     {
       "ticker": "MRVL",
-      "rank": 11,
-      "score": 0.8006
+      "rank": 8,
+      "score": 0.8386
     },
     {
-      "ticker": "NTAP",
-      "rank": 12,
-      "score": 0.7447
+      "ticker": "HPE",
+      "rank": 9,
+      "score": 0.7983
     },
     {
       "ticker": "LITE",
+      "rank": 10,
+      "score": 0.7957
+    },
+    {
+      "ticker": "STX",
+      "rank": 11,
+      "score": 0.7901
+    },
+    {
+      "ticker": "APA",
+      "rank": 12,
+      "score": 0.7819
+    },
+    {
+      "ticker": "RVTY",
       "rank": 13,
-      "score": 0.7143
+      "score": 0.7588
     },
     {
-      "ticker": "CRL",
+      "ticker": "INTC",
       "rank": 14,
-      "score": 0.6791
+      "score": 0.7374
     },
     {
-      "ticker": "CRWD",
+      "ticker": "NTAP",
       "rank": 15,
-      "score": 0.6573
+      "score": 0.6829
     }
   ]
 }
