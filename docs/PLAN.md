@@ -16,6 +16,7 @@ P0–P5 都已實作完成（2026-10-18）。操作方式見 [SETUP.md](SETUP.md
 | Nasdaq-100 成分股從維基百科抓 | 改用 Nasdaq 官方 API | 維基百科頁面已拿掉成分股表格 |
 | 新聞用 yfinance / Finnhub | yfinance → Finnhub（選用）→ Google News RSS | yfinance 新聞接口目前回傳空的 |
 | AI 基金閒置資金放現金 | 可持有 SPY / QQQ 當核心部位 | 避免現金拖累讓 AI 基金和全額投資的對照組不公平；超額報酬直接反映選股 |
+| 辯論只有分析師 → 多空 → 研究主管 → 風控 | 另加總經分析師、不同模型家族的二審、組合風險委員會，以及只作影子紀錄的大師評審團 | 搜尋到的資料（未能回到原始論文驗證）顯示資料品質和資訊切分的影響大於辯論人數，對抗式辯論甚至可能降低準確率；所以優先補資訊與獨立意見，不確定有效的角色一律先影子記錄 |
 | GitHub Pages 儀表板 | `README.md` + `reports/dashboard/nav.png` 每日更新 | 私有 repo 的 Pages 需要付費方案 |
 | 因子挖掘直接用 RD-Agent | 自己實作安全 DSL + IC 回測（`src/rags2riches/research/`） | LLM 寫的因子只能用白名單函數，不會執行任意程式碼 |
 

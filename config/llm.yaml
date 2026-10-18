@@ -17,10 +17,36 @@ tiers:
     kaggle: anthropic/claude-sonnet-5@default
     gemini: gemini-pro-latest
     local: ${LLM_MODEL}
+  second:          # a different model family for the independent second opinion
+    kaggle: openai/gpt-5.4-nano-2026-03-17
+    gemini: gemini-flash-latest
+    local: ${LLM_MODEL}
+  panel:           # the investor-persona panel
+    kaggle: google/gemini-3.1-flash-lite-preview   # qwen3-next timed out on every real-size prompt
+    gemini: gemini-flash-latest
+    local: ${LLM_MODEL}
 
 max_tokens:
   quick: 3000      # includes hidden reasoning tokens on Gemini 3
   deep: 6000
+  second: 3000
+  panel: 3000
+
+# Read timeout (seconds) per tier. Optional agents (second, panel) fail fast.
+timeouts:
+  quick: 120
+  deep: 240
+  second: 60
+  panel: 60
+
+# Optional agents. Each one's cost is small; their value is judged on the forward track record.
+agents:
+  macro: true              # market-regime analyst, once a day, feeds every manager and the CIO
+  second_opinion: true     # independent re-run of the research manager on another model family;
+                           # opposite ratings -> hold, partial disagreement -> lower conviction, 5% cap
+  portfolio_review: true   # aggressive / conservative / neutral risk committee, then CIO revises
+  personas: true           # Buffett / Lynch / Druckenmiller / Burry panel: SHADOW only, scored in
+                           # memory/predictions.csv (source=panel) but never used for trading
 
 # USD per million tokens, used only when a provider does not report cost
 # (the Kaggle proxy reports the real cost of every call).

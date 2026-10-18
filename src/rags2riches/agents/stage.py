@@ -1,11 +1,13 @@
-"""The LLM stage: per-ticker debates -> CIO -> reflection -> monthly letter.
+"""The LLM stage: macro view -> per-ticker debates (+ second opinion, shadow panel) -> CIO
+-> portfolio risk committee -> CIO revision -> reflection -> monthly letter.
 
-Input and output are plain JSON-able dicts so the same code runs in GitHub
-Actions against an API, or inside a GPU kernel against a local model.
+Input and output are plain JSON-able dicts and only the standard library is used, so the same code
+runs in GitHub Actions against an API, or inside a GPU kernel against a local model.
 """
 
 import json
 import logging
+import math
 from concurrent.futures import ThreadPoolExecutor
 
 from rags2riches.agents import prompts
@@ -14,10 +16,15 @@ from rags2riches.llm.client import BudgetExceeded, LLMClient, LLMUnavailable
 log = logging.getLogger(__name__)
 
 RATINGS = ("strong_buy", "buy", "hold", "sell", "avoid")
+SCORE = {"strong_buy": 2, "buy": 1, "hold": 0, "sell": -1, "avoid": -2}
+PANEL_SCORE = {"buy": 1, "hold": 0, "avoid": -1}
+PERSONAS = ("buffett", "lynch", "druckenmiller", "burry")
+STANCES = {"aggressive": "積極派", "conservative": "保守派", "neutral": "中立派"}
+SOFT = (BudgetExceeded, LLMUnavailable, ValueError, KeyError, TypeError)   # optional agents may fail
 
 
-def _msgs(system: str, user: str, bundle: dict) -> list[dict]:
-    return [{"role": "system", "content": system.format(lang=bundle["lang"], session=bundle["session"])},
+def _msgs(system: str, user: str, bundle: dict, **extra) -> list[dict]:
+    return [{"role": "system", "content": system.format(lang=bundle["lang"], session=bundle["session"], **extra)},
             {"role": "user", "content": user}]
 
 
@@ -29,6 +36,8 @@ def _num(x, lo=None, hi=None):
     try:
         x = float(x)
     except (TypeError, ValueError):
+        return None
+    if math.isnan(x):
         return None
     if lo is not None:
         x = max(lo, x)
@@ -48,7 +57,50 @@ def _clean_verdict(v: dict, last: float) -> dict:
     return v
 
 
-def debate_ticker(llm: LLMClient, bundle: dict, t: str) -> dict:
+def reconcile(v1: dict, v2: dict) -> None:
+    """Fold an independent second opinion into the research manager's verdict (in place)."""
+    s1, s2 = SCORE[v1["rating"]], SCORE[v2["rating"]]
+    v1["second_opinion"] = {k: v2.get(k) for k in ("rating", "conviction", "thesis", "target_price")}
+    if s1 * s2 < 0:
+        v1["agreement"] = "conflict"
+        v1["original_rating"] = v1["rating"]
+        v1["rating"], v1["conviction"] = "hold", min(v1["conviction"], 2)
+    elif s1 != s2:
+        v1["agreement"] = "partial"
+        v1["conviction"] = max(1, v1["conviction"] - 1)
+    else:
+        v1["agreement"] = "agree"
+
+
+# ------------------------------------------------------------------ optional agents
+def _macro(llm: LLMClient, bundle: dict) -> str | None:
+    if not (bundle["agents"].get("macro") and bundle.get("market")):
+        return None
+    try:
+        return llm.chat(_msgs(prompts.MACRO, f"市場資料：\n{_dump(bundle['market'])}", bundle), agent="macro",
+                        optional=True)
+    except SOFT as e:
+        log.warning("macro agent failed: %s", e)
+        return None
+
+
+def _panel(llm: LLMClient, bundle: dict, t: str, reports: str) -> dict | None:
+    try:
+        res = llm.chat_json(_msgs(prompts.PANEL, reports, bundle), tier="panel", agent="panel", ticker=t, optional=True)
+    except SOFT as e:
+        log.info("panel for %s failed: %s", t, e)
+        return None
+    out = {}
+    for name in PERSONAS:
+        r = res.get(name) or {}
+        rating = r.get("rating") if r.get("rating") in PANEL_SCORE else "hold"
+        out[name] = {"rating": rating, "note": str(r.get("note", ""))[:160]}
+    out["score"] = round(sum(PANEL_SCORE[out[n]["rating"]] for n in PERSONAS) / len(PERSONAS), 2)
+    return out
+
+
+def debate_ticker(llm: LLMClient, bundle: dict, t: str, macro: str | None = None) -> dict:
+    agents = bundle["agents"]
     pack = bundle["packs"][t]
     memory = bundle.get("memory", {}).get(t, {})
     last = pack["technical"]["last_close"]
@@ -61,6 +113,8 @@ def debate_ticker(llm: LLMClient, bundle: dict, t: str) -> dict:
                          agent="news", ticker=t)
     reports = (f"# {t}（收盤 {last}）\n\n## 技術分析師\n{s['technical']}\n\n## 基本面分析師\n{s['fundamental']}"
                f"\n\n## 新聞分析師\n{s['news']}")
+    if macro:
+        reports += f"\n\n## 市場環境（總經分析師）\n{macro}"
     if memory:
         reports += f"\n\n## 基金記憶（過去對這檔的看法、持倉與教訓）\n{_dump(memory)}"
     debate = ""
@@ -71,18 +125,35 @@ def debate_ticker(llm: LLMClient, bundle: dict, t: str) -> dict:
         bear = llm.chat(_msgs(prompts.BEAR, f"{reports}\n\n# 辯論紀錄\n{debate}", bundle), agent="bear", ticker=t)
         debate += f"\n\n### 第 {r + 1} 輪 空方\n{bear}"
     s["debate"] = debate.strip()
-    verdict = llm.chat_json(_msgs(prompts.MANAGER, f"{reports}\n\n# 多空辯論\n{debate}", bundle),
-                            tier="deep", agent="manager", ticker=t)
-    verdict = _clean_verdict(verdict, last)
-    risk = llm.chat_json(_msgs(prompts.RISK, f"{t} 研究結論：\n{_dump(verdict)}\n\n技術與波動：\n"
+
+    manager_user = f"{reports}\n\n# 多空辯論\n{debate}"
+    verdict = _clean_verdict(llm.chat_json(_msgs(prompts.MANAGER, manager_user, bundle), tier="deep",
+                                           agent="manager", ticker=t), last)
+    if agents.get("second_opinion"):
+        try:   # another model family, same evidence, no sight of the first verdict
+            second = _clean_verdict(llm.chat_json(_msgs(prompts.MANAGER, manager_user, bundle), tier="second",
+                                                  agent="second_opinion", ticker=t,
+                                                  optional=True), last)
+            reconcile(verdict, second)
+        except SOFT as e:
+            log.info("second opinion for %s failed: %s", t, e)
+    panel = _panel(llm, bundle, t, reports) if agents.get("personas") else None
+
+    second_note = ""
+    if verdict.get("second_opinion"):
+        so = verdict["second_opinion"]
+        second_note = f"\n二審（另一個獨立模型）：{so['rating']}（信心 {so['conviction']}），一致性 {verdict['agreement']}"
+    risk = llm.chat_json(_msgs(prompts.RISK, f"{t} 研究結論：\n{_dump(verdict)}{second_note}\n\n技術與波動：\n"
                                f"{_dump({k: pack['technical'][k] for k in ('last_close', 'atr14', 'atr14_pct', 'vol_60d_annual')})}\n"
                                f"產業：{pack['fundamentals'].get('sector')}；下次財報：{pack['fundamentals'].get('next_earnings')}",
                                bundle), agent="risk", ticker=t)
     risk["max_weight"] = _num(risk.get("max_weight"), 0, 0.10) or 0.0
+    if verdict.get("agreement") == "partial":
+        risk["max_weight"] = min(risk["max_weight"], 0.05)
     risk["approved"] = bool(risk.get("approved")) and risk["max_weight"] > 0
     stop = _num(risk.get("stop_price"))
     risk["stop_price"] = stop if stop and 0.3 * last < stop < last else verdict.get("stop_price")
-    return {"ticker": t, "close": last, "sections": s, "verdict": verdict, "risk": risk}
+    return {"ticker": t, "close": last, "sections": s, "verdict": verdict, "risk": risk, "panel": panel}
 
 
 def _verdict_brief(d: dict, pack: dict) -> dict:
@@ -91,22 +162,98 @@ def _verdict_brief(d: dict, pack: dict) -> dict:
             "close": pack["technical"]["last_close"], "rating": v["rating"], "conviction": v["conviction"],
             "horizon_days": v["horizon_days"], "target": v.get("target_price"), "stop": r.get("stop_price"),
             "thesis": v.get("thesis"), "risks": v.get("key_risks"), "risk_approved": r["approved"],
-            "risk_max_weight": r["max_weight"], "risk_notes": r.get("notes")}
+            "risk_max_weight": r["max_weight"], "risk_notes": r.get("notes"),
+            "agreement": v.get("agreement"), "second_opinion_rating": (v.get("second_opinion") or {}).get("rating"),
+            "panel_score": (d.get("panel") or {}).get("score")}
 
 
+# ------------------------------------------------------------------ portfolio risk committee
+def portfolio_diagnostics(weights: dict[str, float], risk: dict, current: dict[str, float]) -> dict:
+    """Concentration, beta, correlation and volatility of a target portfolio (standard library only)."""
+    sector, beta, vol, corr = (risk.get(k) or {} for k in ("sector", "beta", "vol", "corr"))
+    etfs = set(risk.get("etfs") or [])
+    weights = {t: w for t, w in weights.items() if w > 0}
+    by_sector: dict[str, float] = {}
+    for t, w in weights.items():
+        key = "ETF" if t in etfs else (sector.get(t) or "Unknown")
+        by_sector[key] = by_sector.get(key, 0.0) + w
+    stocks = {t: w for t, w in weights.items() if t not in etfs}
+    names = list(stocks)
+    num = den = 0.0
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            c = (corr.get(a) or {}).get(b)
+            if c is not None:
+                num += stocks[a] * stocks[b] * c
+                den += stocks[a] * stocks[b]
+    var = 0.0
+    for a, wa in weights.items():
+        for b, wb in weights.items():
+            sa, sb = vol.get(a), vol.get(b)
+            if sa is None or sb is None:
+                continue
+            rho = 1.0 if a == b else (corr.get(a) or {}).get(b, 0.5)
+            var += wa * wb * sa * sb * rho
+    return {
+        "gross": round(sum(weights.values()), 3), "cash": round(1 - sum(weights.values()), 3),
+        "n_positions": len(weights),
+        "sector_weights": {k: round(v, 3) for k, v in sorted(by_sector.items(), key=lambda kv: -kv[1])},
+        "top3_stock_weight": round(sum(sorted(stocks.values(), reverse=True)[:3]), 3),
+        "weighted_beta": round(sum(w * (beta.get(t) if beta.get(t) is not None else 1.0) for t, w in weights.items()), 2),
+        "avg_pairwise_corr": round(num / den, 2) if den else None,
+        "est_annual_vol": round(math.sqrt(max(var, 0.0)), 3),
+        "turnover": round(sum(abs(weights.get(t, 0) - current.get(t, 0)) for t in set(weights) | set(current)) / 2, 3),
+    }
+
+
+def _weights(cio: dict) -> dict[str, float]:
+    out = {}
+    for x in cio.get("target_portfolio") or []:
+        w = _num(x.get("weight"))
+        if x.get("ticker") and w and w > 0:
+            out[str(x["ticker"]).upper()] = w
+    return out
+
+
+def review_portfolio(llm: LLMClient, bundle: dict, draft: dict, briefs: list[dict], macro: str | None) -> dict:
+    """Three-stance risk committee, then the CIO decides what to change. Returns the review artefacts."""
+    current = {p["ticker"]: p["weight"] for p in bundle["cio"]["positions"]}
+    diag = portfolio_diagnostics(_weights(draft), bundle.get("risk_data") or {}, current)
+    material = (f"# 目標組合初稿\n{_dump(draft.get('target_portfolio'))}\n\n# 組合風險診斷\n{_dump(diag)}\n\n"
+                f"# 市場環境\n{macro or '（無）'}\n\n# 各檔研究結論\n{_dump(briefs)}")
+    reviews = {}
+    for key, zh in STANCES.items():
+        try:
+            reviews[key] = llm.chat(_msgs(prompts.REVIEW, material, bundle, stance=zh), agent=f"review_{key}", optional=True)
+        except SOFT as e:
+            log.info("review %s failed: %s", key, e)
+    final = None
+    if reviews:
+        text = "\n\n".join(f"## {STANCES[k]}\n{v}" for k, v in reviews.items())
+        revised = llm.chat_json(_msgs(prompts.CIO_REVISE, f"# CIO 初稿（完整 JSON）\n{_dump(draft)}\n\n"
+                                      f"# 組合風險診斷\n{_dump(diag)}\n\n# 風險委員會意見\n{text}", bundle),
+                                tier="deep", agent="cio_final", max_tokens=8000, optional=True)
+        if _weights(revised) or not _weights(draft):   # an empty book is only accepted if the draft was empty
+            final = {**draft, **{k: v for k, v in revised.items() if v is not None}}
+    return {"diag": diag, "reviews": reviews, "final": final,
+            "diag_final": portfolio_diagnostics(_weights(final), bundle.get("risk_data") or {}, current) if final else None}
+
+
+# ------------------------------------------------------------------ the stage
 def run_stage(bundle: dict, llm: LLMClient) -> dict:
-    out = {"debates": {}, "errors": {}, "cio": None, "lessons": [], "letter": None}
-    tickers = list(bundle["packs"])
+    bundle.setdefault("agents", {})
+    out = {"debates": {}, "errors": {}, "cio": None, "lessons": [], "letter": None, "macro": None, "review": None}
+    out["macro"] = macro = _macro(llm, bundle)
 
     def one(t):
         try:
-            return t, debate_ticker(llm, bundle, t), None
+            return t, debate_ticker(llm, bundle, t, macro), None
         except (BudgetExceeded, LLMUnavailable, ValueError, KeyError) as e:
             log.warning("debate %s failed: %s", t, e)
             return t, None, f"{type(e).__name__}: {e}"
 
     with ThreadPoolExecutor(max_workers=bundle["debate"]["parallel"]) as pool:
-        for t, result, err in pool.map(one, tickers):
+        for t, result, err in pool.map(one, list(bundle["packs"])):
             if result:
                 out["debates"][t] = result
             else:
@@ -115,9 +262,18 @@ def run_stage(bundle: dict, llm: LLMClient) -> dict:
     if out["debates"] or bundle["cio"]["positions"]:
         briefs = [_verdict_brief(d, bundle["packs"][t]) for t, d in out["debates"].items()]
         try:
-            out["cio"] = llm.chat_json(_msgs(prompts.CIO, f"# 今日研究結論\n{_dump(briefs)}\n\n# 基金狀態與記憶\n"
-                                             f"{_dump(bundle['cio'])}", bundle),
-                                       tier="deep", agent="cio", max_tokens=8000)
+            draft = llm.chat_json(_msgs(prompts.CIO, f"# 市場環境\n{macro or '（無）'}\n\n# 今日研究結論\n{_dump(briefs)}"
+                                        f"\n\n# 基金狀態與記憶\n{_dump(bundle['cio'])}", bundle),
+                                  tier="deep", agent="cio", max_tokens=8000)
+            out["cio"] = draft
+            if bundle["agents"].get("portfolio_review") and _weights(draft):
+                try:
+                    review = review_portfolio(llm, bundle, draft, briefs, macro)
+                    out["review"] = review
+                    if review["final"]:
+                        out["cio_draft"], out["cio"] = draft, review["final"]
+                except SOFT as e:
+                    out["errors"]["portfolio_review"] = f"{type(e).__name__}: {e}"
         except (BudgetExceeded, LLMUnavailable, ValueError) as e:
             out["errors"]["cio"] = f"{type(e).__name__}: {e}"
 

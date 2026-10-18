@@ -12,7 +12,7 @@ from datetime import date, datetime, timezone
 import pandas as pd
 
 from rags2riches import dashboard, ml
-from rags2riches.agents.context import build_packs
+from rags2riches.agents.context import build_packs, market_pack, risk_data
 from rags2riches.data.calendar import next_session_open
 from rags2riches.data.prices import load_prices
 from rags2riches.data.universe import load_universe
@@ -24,7 +24,7 @@ from rags2riches.memory import store
 from rags2riches.memory.apply import apply_updates
 from rags2riches.notify.email import send_markdown
 from rags2riches.paths import load_config, report_dir
-from rags2riches.report import write_debates, write_report
+from rags2riches.report import write_debates, write_report, write_review
 from rags2riches.research.mining import pool_scores
 from rags2riches.screen.factors import compute_factors, score
 
@@ -184,10 +184,15 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
             "memory": {t: m for t in packs if (m := store.ticker_memory(t, preds, watch, lessons))},
             "cio": _cio_context(session, ports, close, sectors, perf, fired, watch, due, lessons,
                                 store.prediction_stats(preds), ranked, fund_cfg),
-            "reflect": (newly[["date", "ticker", "rating", "conviction", "horizon_days", "thesis", "return",
-                               "bench_return", "excess_return", "hit"]].to_dict("records")
+            "reflect": (newly[newly["source"] == "manager"][
+                            ["date", "ticker", "rating", "conviction", "horizon_days", "thesis", "return",
+                             "bench_return", "excess_return", "hit"]].to_dict("records")
                         if newly is not None and len(newly) else []),
             "letter": letter_data(ports, month, preds) if month else None,
+            "agents": llm_cfg["agents"],
+            "market": market_pack(prices, factors, sectors, benchmarks, session) if llm_cfg["agents"]["macro"] else None,
+            "risk_data": risk_data(prices, names + list(ai.shares()) + fund_cfg["core_etfs"], sectors,
+                                   fund_cfg["core_etfs"], bench),
         }
         out = run_llm_stage(bundle, llm_cfg)
         if out.get("failed"):
@@ -195,8 +200,11 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
             log.warning("LLM stage failed: %s", out["diagnostics"])
             out = None
         ctx["llm"] = out
+        ctx["market"] = bundle["market"]
         if out:
             write_debates(session.isoformat(), out["debates"])
+            write_review(session.isoformat(), out.get("review"), out.get("cio_draft"),
+                         (out.get("review") or {}).get("final"))
             preds = store.add_predictions(preds, out["debates"], session)
             ai = ports["ai"]
             if out.get("cio"):
@@ -206,8 +214,10 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
             changes = apply_updates(out, watch, todos, session, close)
             ctx["memory_changes"] = changes
             (report_dir(session.isoformat()) / "llm.json").write_text(json.dumps(
-                {k: out.get(k) for k in ("backend", "usage", "errors", "cio", "lessons")}
-                | {"verdicts": {t: {"verdict": d["verdict"], "risk": d["risk"]} for t, d in out["debates"].items()}},
+                {k: out.get(k) for k in ("backend", "usage", "errors", "cio", "cio_draft", "lessons", "macro")}
+                | {"portfolio_review": {k: (out.get("review") or {}).get(k) for k in ("diag", "diag_final", "reviews")},
+                   "verdicts": {t: {"verdict": d["verdict"], "risk": d["risk"], "panel": d.get("panel")}
+                                for t, d in out["debates"].items()}},
                 indent=2, ensure_ascii=False, default=str), encoding="utf-8")
             (report_dir(session.isoformat()) / "usage.json").write_text(json.dumps(
                 {"summary": out["usage"], "calls": out.get("usage_detail", [])}, indent=2, default=str),

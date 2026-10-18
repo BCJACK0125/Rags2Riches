@@ -63,6 +63,8 @@ class LLMClient:
         self.spent = 0.0
         self.usage: list[dict] = []
         self.dead: set[str] = set()
+        self._streak: dict[str, int] = {}        # consecutive failed calls per provider
+        self._optional_fail: dict[str, int] = {}  # consecutive failures per optional agent
         self._lock = threading.Lock()
         self._endpoints: dict[str, tuple[str, str] | None] = {}
 
@@ -85,16 +87,22 @@ class LLMClient:
         return self.budget - self.spent
 
     # ------------------------------------------------------------ calls
-    def _post(self, base: str, key: str, body: dict) -> dict:
-        r = requests.post(f"{base}/chat/completions", json=body, timeout=300,
+    def _post(self, base: str, key: str, body: dict, timeout: float = 300) -> dict:
+        r = requests.post(f"{base}/chat/completions", json=body, timeout=timeout,
                           headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
         if r.status_code >= 400:
             raise requests.HTTPError(f"{r.status_code}: {r.text[:300]}", response=r)
         return r.json()
 
     def chat(self, messages: list[dict], tier: str = "quick", agent: str = "", ticker: str | None = None,
-             max_tokens: int | None = None) -> str:
+             max_tokens: int | None = None, optional: bool = False) -> str:
+        """One completion. `optional` agents fail fast (one attempt, no other provider) and can never
+        mark a provider dead; after 3 failures in a row an optional agent is switched off for the run."""
         max_tokens = max_tokens or self.cfg["max_tokens"][tier]
+        timeout = self.cfg.get("timeouts", {}).get(tier, 300)
+        attempts = 1 if optional else 3
+        if optional and self._optional_fail.get(agent, 0) >= 3:
+            raise LLMUnavailable(f"{agent} switched off after repeated failures")
         last_error = None
         for provider in self.cfg["providers"]:
             if provider in self.dead:
@@ -111,14 +119,16 @@ class LLMClient:
                     raise BudgetExceeded(f"spent ${self.spent:.2f} of ${self.budget:.2f}")
             body = {"model": model, "messages": messages, "max_tokens": max_tokens}
             request_problem = False
-            for attempt in range(3):
+            for attempt in range(attempts):
                 t0 = time.time()
                 try:
-                    data = self._post(*endpoint, body)
+                    data = self._post(*endpoint, body, timeout)
                     text = data["choices"][0]["message"].get("content") or ""
                     self._record(provider, model, tier, agent, ticker, data.get("usage") or {}, time.time() - t0)
                     if not text.strip():
                         raise ValueError("empty reply")
+                    self._streak[provider] = 0
+                    self._optional_fail[agent] = 0
                     return re.sub(r"<think>.*?</think>\s*", "", text, flags=re.S).strip()
                 except requests.HTTPError as e:
                     last_error = e
@@ -128,17 +138,25 @@ class LLMClient:
                         endpoint = self._endpoint(provider) or endpoint
                         continue
                     if status == 429 or status >= 500:
-                        time.sleep(5 * (attempt + 1) ** 2)
+                        if attempt + 1 < attempts:
+                            time.sleep(5 * (attempt + 1) ** 2)
                         continue
                     request_problem = status not in (401, 403)
                     break   # other 4xx: this request is the problem; try the next provider
                 except (requests.RequestException, ValueError, KeyError) as e:
                     last_error = e
-                    time.sleep(3 * (attempt + 1))
+                    if attempt + 1 < attempts:
+                        time.sleep(3 * (attempt + 1))
             log.warning("provider %s failed for %s/%s: %s", provider, agent, ticker, last_error)
+            if optional:
+                with self._lock:
+                    self._optional_fail[agent] = self._optional_fail.get(agent, 0) + 1
+                raise LLMUnavailable(str(last_error))
             if not request_problem:
                 with self._lock:
-                    self.dead.add(provider)
+                    self._streak[provider] = self._streak.get(provider, 0) + 1
+                    if self._streak[provider] >= 2:   # one bad call is not an outage
+                        self.dead.add(provider)
         raise LLMUnavailable(str(last_error))
 
     def chat_json(self, messages: list[dict], **kw) -> dict:

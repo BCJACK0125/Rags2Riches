@@ -24,7 +24,7 @@ PREDICTIONS = MEMORY / "predictions.csv"
 
 PRED_COLS = ["id", "date", "ticker", "rating", "direction", "conviction", "horizon_days", "entry_price",
              "target_price", "stop_price", "thesis", "status", "resolve_date", "exit_price", "return",
-             "bench_return", "excess_return", "hit"]
+             "bench_return", "excess_return", "hit", "source"]
 
 
 def _new_id(prefix: str) -> str:
@@ -154,7 +154,12 @@ def append_lessons(lessons: list[str], session: date) -> None:
 
 # ------------------------------------------------------------------ predictions
 def load_predictions() -> pd.DataFrame:
-    return pd.read_csv(PREDICTIONS) if PREDICTIONS.exists() else pd.DataFrame(columns=PRED_COLS)
+    """source: 'manager' = the live research verdicts; others (e.g. 'panel') are shadow experiments."""
+    df = pd.read_csv(PREDICTIONS) if PREDICTIONS.exists() else pd.DataFrame(columns=PRED_COLS)
+    if "source" not in df:
+        df["source"] = "manager"
+    df["source"] = df["source"].fillna("manager")
+    return df
 
 
 def save_predictions(df: pd.DataFrame) -> None:
@@ -166,13 +171,22 @@ def add_predictions(df: pd.DataFrame, debates: dict, session: date) -> pd.DataFr
     rows = []
     for t, d in debates.items():
         v = d["verdict"]
-        if v["rating"] == "hold":
-            continue
-        rows.append({"id": _new_id("p"), "date": session.isoformat(), "ticker": t, "rating": v["rating"],
-                     "direction": "up" if v["rating"] in ("buy", "strong_buy") else "down",
-                     "conviction": v["conviction"], "horizon_days": v["horizon_days"],
-                     "entry_price": d["close"], "target_price": v.get("target_price"),
-                     "stop_price": d["risk"].get("stop_price"), "thesis": v.get("thesis"), "status": "open"})
+        if v["rating"] != "hold":
+            rows.append({"id": _new_id("p"), "date": session.isoformat(), "ticker": t, "rating": v["rating"],
+                         "direction": "up" if v["rating"] in ("buy", "strong_buy") else "down",
+                         "conviction": v["conviction"], "horizon_days": v["horizon_days"],
+                         "entry_price": d["close"], "target_price": v.get("target_price"),
+                         "stop_price": d["risk"].get("stop_price"), "thesis": v.get("thesis"),
+                         "status": "open", "source": "manager"})
+        panel = d.get("panel")   # shadow: scored like any prediction, never used for trading
+        if panel and abs(panel["score"]) >= 0.5:
+            up = panel["score"] > 0
+            rows.append({"id": _new_id("p"), "date": session.isoformat(), "ticker": t,
+                         "rating": "buy" if up else "avoid", "direction": "up" if up else "down",
+                         "conviction": 3, "horizon_days": v["horizon_days"], "entry_price": d["close"],
+                         "thesis": "大師評審團 " + ",".join(f"{n[:3]}:{panel[n]['rating']}" for n in
+                                                          ("buffett", "lynch", "druckenmiller", "burry")),
+                         "status": "open", "source": "panel"})
     return pd.concat([df, pd.DataFrame(rows, columns=PRED_COLS)], ignore_index=True) if rows else df
 
 
@@ -202,17 +216,27 @@ def resolve_predictions(df: pd.DataFrame, close: pd.DataFrame, bench: str) -> tu
 
 
 def prediction_stats(df: pd.DataFrame) -> dict:
-    done = df[df["status"] == "resolved"].copy()
-    if done.empty:
-        return {"resolved": 0, "open": int((df["status"] == "open").sum())}
-    done["hit"] = done["hit"].astype(str).str.lower().isin(["true", "1"])
-    by = lambda col: {str(k): {"n": int(len(g)), "hit_rate": round(float(g["hit"].mean()), 3),  # noqa: E731
-                               "avg_excess": round(float(g["excess_return"].astype(float).mean()), 4)}
-                      for k, g in done.groupby(col)}
-    return {"resolved": int(len(done)), "open": int((df["status"] == "open").sum()),
-            "hit_rate": round(float(done["hit"].mean()), 3),
-            "avg_excess": round(float(done["excess_return"].astype(float).mean()), 4),
-            "by_rating": by("rating"), "by_conviction": by("conviction")}
+    """Headline numbers use the live research verdicts only; shadow sources are listed under by_source."""
+    done_all = df[df["status"] == "resolved"].copy()
+    done_all["hit"] = done_all["hit"].astype(str).str.lower().isin(["true", "1"])
+    done_all["excess_return"] = done_all["excess_return"].astype(float)
+    live = df[df["source"] == "manager"]
+    done = done_all[done_all["source"] == "manager"]
+    out = {"resolved": int(len(done)), "open": int((live["status"] == "open").sum())}
+    shadow_open = int(((df["source"] != "manager") & (df["status"] == "open")).sum())
+    if shadow_open or (done_all["source"] != "manager").any():
+        out["shadow_open"] = shadow_open
+
+    def by(frame, col):
+        return {str(k): {"n": int(len(g)), "hit_rate": round(float(g["hit"].mean()), 3),
+                         "avg_excess": round(float(g["excess_return"].mean()), 4)} for k, g in frame.groupby(col)}
+
+    if len(done):
+        out |= {"hit_rate": round(float(done["hit"].mean()), 3), "avg_excess": round(float(done["excess_return"].mean()), 4),
+                "by_rating": by(done, "rating"), "by_conviction": by(done, "conviction")}
+    if len(done_all):
+        out["by_source"] = by(done_all, "source")
+    return out
 
 
 def ticker_memory(t: str, preds: pd.DataFrame, watch: list[dict], lessons: list[str]) -> dict:

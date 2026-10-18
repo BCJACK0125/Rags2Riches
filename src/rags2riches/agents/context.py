@@ -183,3 +183,70 @@ def build_packs(tickers: list[str], prices: dict[str, pd.DataFrame], ranked: pd.
         packs[t] = {"ticker": t, "session": session.isoformat(), "technical": technicals(prices, t),
                     "screen": screen, **ext[t]}
     return packs
+
+
+# ------------------------------------------------------------------ market-wide data
+def _macro_series() -> dict:
+    """VIX and the 10-year yield (Yahoo ^VIX / ^TNX); empty when unavailable."""
+    out = {}
+    try:
+        d = yf.download(["^VIX", "^TNX"], period="6mo", auto_adjust=False, progress=False)["Close"].dropna(how="all")
+        for name, col in (("vix", "^VIX"), ("us10y_pct", "^TNX")):
+            s = d[col].dropna()
+            out[name] = {"last": _r(s.iloc[-1], 2), "chg_5d": _r(s.iloc[-1] - s.iloc[-6], 2),
+                         "chg_1m": _r(s.iloc[-1] - s.iloc[-22], 2), "pct_of_6m_range": _r(
+                             (s.iloc[-1] - s.min()) / (s.max() - s.min()) if s.max() > s.min() else 0.5, 2)}
+    except Exception as e:
+        log.warning("VIX / yield unavailable: %s", e)
+    return out
+
+
+def market_pack(prices: dict[str, pd.DataFrame], factors: pd.DataFrame, sectors: dict[str, str],
+                benchmarks: list[str], session: date) -> dict:
+    """Breadth, sector rotation, index trend, volatility and rates for the macro analyst."""
+    close = prices["Close"]
+    cols = [c for c in close.columns if c in sectors and c not in benchmarks]
+    c = close[cols]
+    last = c.iloc[-1]
+    hi52 = c.iloc[-252:].max()
+    pack = {
+        "session": session.isoformat(),
+        "indexes": {t: {"close": _r(close[t].iloc[-1], 2), "ret_1d": _r(factors.loc[t, "ret_1d"]),
+                        "ret_5d": _r(close[t].iloc[-1] / close[t].iloc[-6] - 1), "ret_1m": _r(factors.loc[t, "ret_1m"]),
+                        "ret_3m": _r(factors.loc[t, "ret_3m"]), "gap_to_sma200": _r(factors.loc[t, "sma200_gap"]),
+                        "pct_from_52w_high": _r(close[t].iloc[-1] / close[t].iloc[-252:].max() - 1)}
+                    for t in benchmarks if t in factors.index},
+        "breadth": {"pct_above_50d": _r((last > c.iloc[-50:].mean()).mean(), 3),
+                    "pct_above_200d": _r((last > c.iloc[-200:].mean()).mean(), 3),
+                    "pct_up_1m": _r((last > c.iloc[-22]).mean(), 3),
+                    "pct_within_5pct_of_52w_high": _r((last >= 0.95 * hi52).mean(), 3),
+                    "pct_20pct_below_52w_high": _r((last <= 0.80 * hi52).mean(), 3), "n": len(cols)},
+    }
+    f = factors.reindex(cols)
+    sec = pd.Series({t: sectors[t] for t in cols})
+    rot = {}
+    for name, idx in sec.groupby(sec).groups.items():
+        sub = f.loc[list(idx)]
+        rot[name] = {"n": len(sub), "median_ret_1m": _r(sub["ret_1m"].median()), "median_ret_3m": _r(sub["ret_3m"].median())}
+    pack["sectors"] = dict(sorted(rot.items(), key=lambda kv: -(kv[1]["median_ret_1m"] or 0)))
+    pack |= _macro_series()
+    return pack
+
+
+def risk_data(prices: dict[str, pd.DataFrame], tickers: list[str], sectors: dict[str, str],
+              etfs: list[str], bench: str = "SPY") -> dict:
+    """Beta, volatility and pairwise correlation (60 trading days) for portfolio diagnostics."""
+    close = prices["Close"]
+    names = [t for t in dict.fromkeys(tickers) if t in close.columns]
+    ret = close[names + ([bench] if bench not in names else [])].pct_change().iloc[-60:]
+    spy = ret[bench]
+    corr = ret[names].corr()
+
+    def clean(x):
+        return None if x is None or pd.isna(x) else round(float(x), 3)
+
+    return {"etfs": [t for t in etfs if t in names],
+            "sector": {t: sectors.get(t) for t in names},
+            "beta": {t: clean(ret[t].cov(spy) / spy.var()) for t in names},
+            "vol": {t: clean(ret[t].std() * math.sqrt(252)) for t in names},
+            "corr": {a: {b: clean(corr.at[a, b]) for b in names if b != a} for a in names}}
