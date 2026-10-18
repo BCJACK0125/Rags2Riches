@@ -114,7 +114,7 @@ def write_index(session: str, sb: dict, report: dict | None, url: str | None, na
 
 
 def run(session: str, force: bool = False, speech: bool = True, use_narration: bool = True,
-        send_email: bool = True) -> dict:
+        send_email: bool = True, renarrate: bool = False) -> dict:
     cfg = load_config("video")
     result = {"session": session, "status": "skipped"}
     if not cfg["enabled"]:
@@ -129,7 +129,12 @@ def run(session: str, force: bool = False, speech: bool = True, use_narration: b
         return result
 
     narration = None
-    if use_narration:
+    done_before = out / "storyboard.json"
+    if use_narration and not renarrate and done_before.exists() and json.loads(done_before.read_text(encoding="utf-8")).get("narration"):
+        sb = json.loads(done_before.read_text(encoding="utf-8"))   # keep yesterday's paid-for narration on a rerun
+        narration = sb["narration"]
+        log.info("reusing the existing narrated storyboard")
+    elif use_narration:
         try:
             from rags2riches.video.narrate import narrate
             sb, _ = narrate(sb, cfg["narration"]["budget_usd"])

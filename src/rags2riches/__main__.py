@@ -40,17 +40,21 @@ def cmd_daily(args: argparse.Namespace) -> int:
 
 def cmd_video(args: argparse.Namespace) -> int:
     """Daily video; never fails the workflow (the report and funds are already committed)."""
-    from rags2riches.data.calendar import last_closed_session
     from rags2riches.video.run import run
 
-    session = date.fromisoformat(args.date) if args.date else last_closed_session()
+    if args.date:
+        session = date.fromisoformat(args.date)
+    else:
+        from rags2riches.data.calendar import last_closed_session
+        session = last_closed_session()
     if not (report_dir(session.isoformat()) / "llm.json").exists():
         logging.info("no research for %s (llm.json missing); no video", session)
         _set_output("status", "no-research")
         return 0
     try:
         res = run(session.isoformat(), force=args.force, speech=not args.no_speech,
-                  use_narration=not args.no_narration, send_email=not args.no_email)
+                  use_narration=not args.no_narration, send_email=not args.no_email,
+                  renarrate=args.renarrate)
     except Exception:
         logging.exception("video pipeline failed")
         _set_output("status", "failed")
@@ -120,6 +124,7 @@ def main() -> int:
     p.add_argument("--force", action="store_true", help="make it even on a quiet day or when it exists")
     p.add_argument("--no-speech", action="store_true", help="silent video, no GPU")
     p.add_argument("--no-narration", action="store_true", help="template narration, no editor agent")
+    p.add_argument("--renarrate", action="store_true", help="ask the editor agent again even if a narrated storyboard exists")
     p.add_argument("--no-email", action="store_true")
     p.set_defaults(func=cmd_video)
 

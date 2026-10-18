@@ -2,7 +2,9 @@
 
 > 把每天的研究成果（專家辯論、風險委員會、CIO 決策、基金績效）自動做成一支可以直接觀看的影片，早上起床就能看。
 >
-> 狀態：**計畫階段，尚未實作**。最後更新 2026-10-18。僅供研究與紙上交易，不構成投資建議。
+> 狀態：**實作中（V0–V2 大致完成，端對端測試進行中）**。最後更新 2026-10-18。僅供研究與紙上交易，不構成投資建議。
+>
+> **已決定（2026-10-18）：** 6–8 分鐘橫式；使用模型內建聲音（不複製聲音）；先用 GitHub Release 發佈；只在「重大日子」做；不放背景音樂；語音與渲染**全部在 Kaggle 上執行**（同一個 kernel）。見文末〈實作紀錄與實測〉。
 
 ---
 
@@ -309,3 +311,27 @@ video/
 - [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) ・ [Fun-CosyVoice3](https://github.com/FunAudioLLM/CosyVoice)
 - [YouTube Data API：videos.insert（未驗證專案限制）](https://developers.google.com/youtube/v3/docs/videos/insert)
 - 本機 skill：`research-explainer-video`、`remotion-best-practices`、`remotion-captions`、`kaggle-gpu-kernels`、`colab-cli-gpu`
+
+
+---
+
+## 17. 實作紀錄與實測（2026-10-18）
+
+### 決定
+| 項目 | 決定 |
+|---|---|
+| 長度與形式 | 6–8 分鐘、16:9、1920×1080、30 fps；60 秒直式摘要之後再說 |
+| 聲音 | Qwen3-TTS 內建聲音，依角色分配（主持 Vivian、多方／主管 Uncle_Fu、空方 Serena），以 `instruct` 調整語氣；設定在 `config/video.yaml` |
+| 發佈 | GitHub Release（`video-YYYY-MM-DD`，保留 14 天），影片不進 repo；之後想要再加 YouTube |
+| 哪些日子 | 重大日子：基金首日、AI 基金有交易、觀察名單觸發、風險委員會改了權重、SPY 單日 ±1.5%、VIX 五日 +3、預測到期；手動執行可 `--force` |
+| 運算位置 | 一個 Kaggle kernel 內完成語音 → 語音檢查 → Remotion 渲染（GPU kernel；沒有 GPU 時退回 CPU kernel 的無語音版） |
+
+### 實測
+- **Remotion 在 Kaggle CPU kernel 可以跑**：Node 20 已內建，`npm ci` 約 16 秒、下載 headless Chrome 約 7 秒，安裝總共約 1 分鐘；4 核渲染 **300 影格 28 秒（約 10.7 fps）**，所以 6–8 分鐘的影片約 17–20 分鐘。
+- **Qwen3-TTS 1.7B（CustomVoice）在 Kaggle T4 上以 fp16 可用**：即時倍率（RTF）約 **2.3**（生成 1 秒語音需 2.3 秒；沒有 flash-attn，用 SDPA）。約 1,900 字旁白（約 7 分鐘語音）逐句生成約 16 分鐘。**0.6B 在 fp16 會觸發 CUDA device-side assert**（採樣出現非法機率），已改用 fp32 測試。
+- **Whisper 檢查**：直接比較「中文數字稿」與「阿拉伯數字轉寫」會嚴重高估錯誤率，所以兩邊都先轉成數字再比；英文縮寫、股票代號的辨識正常。
+- **旁白編劇 agent**（`claude-sonnet-5`）：11 個場景共 21 次呼叫、約 63k 輸入／24k 輸出 token，**$0.29／天**，比原估的 $0.03–0.06 高，仍在額度內（每月約 $6）。程式驗證會退回超長句、不在素材裡的數字與英文詞，兩次重試後才會用範本旁白。
+- 壓力測試（超長公司名稱、超長句、18 檔觀察名單等）發現並修正：標題換行遮住圖表、清單溢出面板；列表一律截斷並顯示「另有 N 檔」。
+
+### 檔案
+`src/rags2riches/video/`：`storyboard.py`（資料 → 分鏡，確定性）、`narrate.py`（編劇 agent ＋驗證）、`tts_text.py`（數字與縮寫正規化）、`run.py`（總流程）、`bakeoff.py`、`render_smoke.py`；`kaggle/video_kernel.py`（語音＋渲染）、`kaggle/tts_bakeoff_kernel.py`；`video/`（Remotion 專案）；`.github/workflows/video.yml`；`config/video.yaml`。
