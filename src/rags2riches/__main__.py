@@ -19,7 +19,7 @@ def _set_output(key: str, value: str) -> None:
 
 def cmd_daily(args: argparse.Namespace) -> int:
     from rags2riches.data.calendar import is_session, last_closed_session
-    from rags2riches.pipeline import run_daily
+    from rags2riches.pipeline import backfill_possible, run_daily
 
     session = date.fromisoformat(args.date) if args.date else last_closed_session()
     if not is_session(session):
@@ -27,9 +27,12 @@ def cmd_daily(args: argparse.Namespace) -> int:
         _set_output("skipped", "true")
         return 0
     if (report_dir(session.isoformat()) / "summary.md").exists() and not args.force:
-        logging.info("report for %s already exists; use --force to rebuild", session)
-        _set_output("skipped", "true")
-        return 0
+        # A session processed without the LLM stage can still get it before the next open.
+        if args.no_llm or not backfill_possible(session):
+            logging.info("report for %s already exists; use --force to rebuild", session)
+            _set_output("skipped", "true")
+            return 0
+        logging.info("report for %s exists but has no LLM stage yet; running it", session)
     _set_output("session", session.isoformat())
     run_daily(session, send_email=not args.no_email, use_llm=not args.no_llm)
     return 0
@@ -55,6 +58,18 @@ def cmd_factor_mine(args: argparse.Namespace) -> int:
     _set_output("session", session.isoformat())
     if not args.no_email:
         send_markdown(f"[Rags2Riches] 每週因子挖掘 {session}", md)
+    return 0
+
+
+def cmd_weekly_status(args: argparse.Namespace) -> int:
+    """done=true when this week's factor-mining report exists (so retries can exit early)."""
+    from rags2riches.data.calendar import last_closed_session
+    from rags2riches.paths import REPORTS
+
+    session = last_closed_session()
+    done = (REPORTS / "factor_mining" / f"{session.isoformat()}.md").exists()
+    logging.info("weekly run for %s already done: %s", session, done)
+    _set_output("done", "true" if done else "false")
     return 0
 
 
@@ -87,6 +102,9 @@ def main() -> int:
     p.add_argument("--candidates", type=int, default=8)
     p.add_argument("--no-email", action="store_true")
     p.set_defaults(func=cmd_factor_mine)
+
+    p = sub.add_parser("weekly-status", help="exit flag for weekly retries")
+    p.set_defaults(func=cmd_weekly_status)
 
     p = sub.add_parser("notify-failure", help="email a failure notice")
     p.add_argument("--run-url", default="")

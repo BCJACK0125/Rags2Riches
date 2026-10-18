@@ -7,12 +7,13 @@ data -> quant screen -> roll funds forward -> memory (triggers, to-dos, scoring)
 import json
 import logging
 import os
-from datetime import date
+from datetime import date, datetime, timezone
 
 import pandas as pd
 
 from rags2riches import dashboard, ml
 from rags2riches.agents.context import build_packs
+from rags2riches.data.calendar import next_session_open
 from rags2riches.data.prices import load_prices
 from rags2riches.data.universe import load_universe
 from rags2riches.fund.ai_policy import cio_targets
@@ -79,6 +80,27 @@ def _cio_context(session, ports, close, sectors, perf, fired, watch, due, lesson
     }
 
 
+def llm_backfill_status(session: date, ai: Portfolio) -> tuple[bool, str]:
+    """Can the LLM stage still run for an already-processed session?
+
+    Yes while nothing has happened since: no LLM output yet, the AI fund has not moved past the
+    session and the next session has not opened. The decision is then identical to one made on
+    the evening of the session, because the market has been closed the whole time.
+    """
+    if (report_dir(session.isoformat()) / "llm.json").exists():
+        return False, "這個交易日已經執行過 LLM 階段，這次只重建報告。"
+    if ai.last_nav_date != session or ai.pending:
+        return False, "AI 基金已經處理到更新的交易日，或已有待執行的訂單，所以不補跑 LLM，這次只重建報告。"
+    if datetime.now(timezone.utc) >= next_session_open(session):
+        return False, "下一個交易日已經開盤，現在補跑 LLM 等於事後決策，所以不補跑，這次只重建報告。"
+    return True, ""
+
+
+def backfill_possible(session: date) -> bool:
+    fund_cfg = load_config("fund")
+    return llm_backfill_status(session, Portfolio.load("ai", fund_cfg["initial_cash"]))[0]
+
+
 def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> dict:
     strategy, universe_cfg = load_config("strategy"), load_config("universe")
     fund_cfg, llm_cfg = load_config("fund"), load_config("llm")
@@ -114,9 +136,18 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
            "strategy": strategy, "benchmarks": benchmarks, "n_requested": len(tickers),
            "fund_cfg": fund_cfg, "llm": None, "llm_enabled": use_llm,
            "factor_weights": ranked.attrs.get("weights"), "ml_info": ml_info}
+    backfill = False
     if not fresh:
-        log.warning("session %s was already processed; rebuilding the report only", session)
-        ctx["llm_skipped"] = True
+        ok, reason = llm_backfill_status(session, ports["ai"])
+        backfill = ok and use_llm
+        if backfill:
+            log.warning("session %s was processed without LLM; running the LLM stage now", session)
+            ctx["backfilled"] = True
+        else:
+            log.warning("session %s was already processed; rebuilding the report only", session)
+            ctx["llm_skipped"] = True
+            ctx["llm_skip_reason"] = reason or "已用 --no-llm 關閉 LLM 階段。"
+    run_llm = (fresh or backfill) and use_llm
 
     if fresh:
         q = ports["quant"]
@@ -133,11 +164,14 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
     if fresh:
         fired = store.check_triggers(watch, close, session)
         preds, newly = store.resolve_predictions(preds, prices["Close"], bench)
+    elif backfill:   # the first pass already recorded these; hand them to the LLM stage now
+        fired = [w for w in watch if w.get("status") == "triggered" and w.get("triggered") == session.isoformat()]
+        newly = preds[(preds["status"] == "resolved") & (preds["resolve_date"].astype(str) == session.isoformat())]
     due = store.due_todos(todos, session)
     perf = {name: summarize(p, fund_cfg, close)["perf"] for name, p in ports.items()}
 
     # --- Stage 2/3: LLM ---
-    if fresh and use_llm:
+    if run_llm:
         from rags2riches.llm.runner import run_llm_stage
         ai = ports["ai"]
         names = _debate_list(ranked, ai, fired, llm_cfg["debate"], benchmarks)
@@ -184,7 +218,7 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
 
     ctx["memory_view"] = {"fired": fired, "due": due, "changes": ctx.get("memory_changes"),
                           "pred_stats": store.prediction_stats(preds), "resolved": newly}
-    if fresh:
+    if fresh or backfill:
         for p in ports.values():
             p.save()
         store.save_watchlist(watch)

@@ -2,9 +2,15 @@ name: daily
 
 on:
   schedule:
-    # 22:30 UTC Mon-Fri = 06:30 Taiwan Tue-Sat. The US close is 20:00 UTC (21:00 in winter),
-    # so each run analyses that same UTC day's session.
+    # First attempt 22:30 UTC Mon-Fri = 06:30 Taiwan Tue-Sat. The US close is 20:00 UTC (21:00 in
+    # winter), so each run analyses the session that just closed. GitHub sometimes delays or drops
+    # scheduled runs, so retry every two hours; every attempt before the next US open (13:30 UTC)
+    # is safe, and an attempt exits at once when the session is already done. The 00:30-04:30 runs
+    # fall on the next UTC day, hence Tue-Sat.
     - cron: "30 22 * * 1-5"
+    - cron: "30 0 * * 2-6"
+    - cron: "30 2 * * 2-6"
+    - cron: "30 4 * * 2-6"   # last attempt: the failure email is sent only from here
   workflow_dispatch:
     inputs:
       date:
@@ -99,7 +105,7 @@ jobs:
           exit 1
 
       - name: Email failure notice
-        if: failure()
+        if: failure() && (github.event_name != 'schedule' || github.event.schedule == '30 4 * * 2-6')
         env:
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}

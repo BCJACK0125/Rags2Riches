@@ -2,8 +2,11 @@ name: weekly
 
 on:
   schedule:
-    # 06:00 UTC Saturday: after Friday's close and data settlement.
+    # 06:00 UTC Saturday: after Friday's close and data settlement. Two retries because GitHub
+    # may delay or drop scheduled runs; later attempts exit at once when the week is already done.
     - cron: "0 6 * * 6"
+    - cron: "0 9 * * 6"
+    - cron: "0 12 * * 6"   # last attempt: the failure email is sent only from here
   workflow_dispatch:
     inputs:
       ml:
@@ -45,13 +48,17 @@ jobs:
       - name: Install
         run: pip install -e .
 
+      - name: Already done this week?
+        id: status
+        run: python -m rags2riches weekly-status
+
       - name: Push ML kernel to Kaggle
-        if: inputs.ml != false
+        if: inputs.ml != false && steps.status.outputs.done != 'true'
         run: python -m rags2riches ml-push
 
       - name: Factor mining
         id: mine
-        if: inputs.mining != false
+        if: inputs.mining != false && steps.status.outputs.done != 'true'
         run: python -m rags2riches factor-mine
 
       - name: Commit results
@@ -71,5 +78,5 @@ jobs:
           exit 1
 
       - name: Email failure notice
-        if: failure()
+        if: failure() && (github.event_name != 'schedule' || github.event.schedule == '0 12 * * 6')
         run: python -m rags2riches notify-failure --what "每週流程" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

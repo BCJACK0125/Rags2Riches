@@ -31,6 +31,12 @@ def sessions_between(after: date, until: date) -> list[date]:
     return [ts.date() for ts in _schedule(after + timedelta(days=1), until).index]
 
 
+def next_session_open(day: date) -> datetime:
+    """Opening bell (UTC) of the first session after `day`."""
+    nxt = next_session(day)
+    return _schedule(nxt, nxt)["market_open"].iloc[0].to_pydatetime()
+
+
 def next_session(day: date) -> date:
     sched = _schedule(day + timedelta(days=1), day + timedelta(days=10))
     return sched.index[0].date()
