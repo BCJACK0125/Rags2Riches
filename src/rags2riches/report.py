@@ -162,9 +162,7 @@ def write_debates(session: str, debates: dict) -> None:
 def cio_section(ctx: dict) -> str:
     llm = ctx.get("llm")
     if llm is None and ctx.get("llm_skipped"):
-        return ("## CIO 每日評論
-
-這個交易日先前已經處理過，這次只重建報告，不會再執行 LLM 階段，"
+        return ("## CIO 每日評論\n\n這個交易日先前已經處理過，這次只重建報告，不會再執行 LLM 階段，"
                 "以免重複下單與重複花費。基金部位與決策維持第一次執行的結果。")
     if llm is None:
         why = "\n".join(f"- {d}" for d in ctx.get("llm_diagnostics") or [])
