@@ -189,7 +189,7 @@ def main():
         results += run_engine("qwen", py)
 
     sh("apt-get update -qq && apt-get install -y -qq espeak-ng sox libsox-dev", timeout=900)
-    py = venv("kokoro", ["kokoro>=0.9.4 soundfile", "misaki[zh]"], python="3.11")
+    py = venv("kokoro", ["\"kokoro>=0.9.4\" soundfile", "misaki[zh]"], python="3.11")
     if py:
         results += run_engine("kokoro", py)
 
