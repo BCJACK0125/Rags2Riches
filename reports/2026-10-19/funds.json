@@ -1,0 +1,82 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-19",
+      "days": 2,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": NaN,
+      "excess_return": NaN
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-19",
+      "days": 2,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": NaN,
+      "excess_return": NaN
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]

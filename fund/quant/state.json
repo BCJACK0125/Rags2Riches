@@ -2,50 +2,5 @@
   "cash": 100000,
   "inception": "2026-10-16",
   "last_rebalance": "2026-10-16",
-  "pending": {
-    "decided": "2026-10-16",
-    "targets": {
-      "DELL": {
-        "weight": 0.1,
-        "reason": "量化排名 #1"
-      },
-      "VLO": {
-        "weight": 0.1,
-        "reason": "量化排名 #2"
-      },
-      "PSX": {
-        "weight": 0.1,
-        "reason": "量化排名 #3"
-      },
-      "ILMN": {
-        "weight": 0.1,
-        "reason": "量化排名 #4"
-      },
-      "MPC": {
-        "weight": 0.1,
-        "reason": "量化排名 #5"
-      },
-      "HPE": {
-        "weight": 0.1,
-        "reason": "量化排名 #6"
-      },
-      "MRNA": {
-        "weight": 0.1,
-        "reason": "量化排名 #7"
-      },
-      "MU": {
-        "weight": 0.1,
-        "reason": "量化排名 #8"
-      },
-      "RVTY": {
-        "weight": 0.1,
-        "reason": "量化排名 #10"
-      },
-      "TGT": {
-        "weight": 0.1,
-        "reason": "量化排名 #20"
-      }
-    },
-    "ref": "reports/2026-10-16/summary.md"
-  }
+  "pending": null
 }
