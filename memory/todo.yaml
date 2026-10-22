@@ -29,3 +29,21 @@
   task: 檢視VIX與市場廣度（50日線以上個股比例）是否改善，若轉強則考慮逐步以SPY或優質個股替代現金
   status: open
   source: CIO
+- id: t-e3b6af
+  created: '2026-10-21'
+  due: '2026-10-28'
+  task: 檢視HUBB 10/27財報結果與股價反應，判斷是否解除avoid評級
+  status: open
+  source: CIO
+- id: t-2d965f
+  created: '2026-10-21'
+  due: '2026-10-28'
+  task: 追蹤市場廣度指標（50日/200日均線上股票比例）是否開始回升，作為重新布局個股的前提條件
+  status: open
+  source: CIO
+- id: t-4121ef
+  created: '2026-10-21'
+  due: '2026-10-22'
+  task: VLO財報後檢視是否觸發w-d654a3觀察名單條件
+  status: open
+  source: CIO

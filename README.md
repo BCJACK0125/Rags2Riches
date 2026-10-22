@@ -4,7 +4,7 @@
 
 > 僅供研究與紙上交易，不構成投資建議。
 
-## 基金績效（更新至 2026-10-20，成立 2026-10-16）
+## 基金績效（更新至 2026-10-21，成立 2026-10-16）
 
 | 基金 | 淨值 | 成立以來 | 超額報酬 | 最大回撤 | Sharpe | Beta | 勝率 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -22,7 +22,7 @@
 
 ## 連結
 
-- [最新每日報告](reports/2026-10-20/summary.md)
+- [最新每日報告](reports/2026-10-21/summary.md)
 - [待辦事項](memory/todo.md) · [觀察名單](memory/watchlist.yaml) · [教訓](memory/lessons.md)
 - [致投資人信](reports/monthly/) · [因子挖掘](reports/factor_mining/) · [交易紀錄](fund/ai/ledger.csv)
 - [設定與機密](docs/SETUP.md)

@@ -1,0 +1,2 @@
+ticker,rank,name,sector,score,price,ret_1d,ret_1m,ret_3m,ret_12_1,vol_60d,rsi_14
+HUBB,1,Hubbell Incorporated,Industrials,0.0,460.76,0.0031,0.0042,-0.0536,0.0759,0.2864,45.0124
