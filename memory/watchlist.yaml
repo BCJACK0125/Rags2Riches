@@ -26,8 +26,10 @@
   - type: date
     value: '2026-10-22'
   expires: null
-  status: active
+  status: handled
   source: 研究主管
+  triggered: '2026-10-22'
+  trigger_note: 到達日期 2026-10-22
 - id: w-121479
   ticker: ILMN
   added: '2026-10-16'
@@ -235,6 +237,46 @@
     value: 435.34
   - type: price_above
     value: 480.0
+  expires: '2026-11-15'
+  status: replaced
+  source: CIO
+- id: w-eb1e6f
+  ticker: VLO
+  added: '2026-10-22'
+  reason: 若股價回測421.72或413.86支撐並企穩，且總經風險趨避情緒緩解（VIX回落、市場廣度回升），可重新評估逢低布局；若跌破411則趨勢轉弱應迴避
+  triggers:
+  - type: price_below
+    value: 421.72
+  - type: price_above
+    value: 459.78
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-093b4e
+  ticker: HUBB
+  added: '2026-10-22'
+  reason: 財報後若站穩447支撐或突破前高顯示超賣反彈結束空頭疑慮，或跌破435確認空頭延續後逢低介入，再行評估
+  triggers:
+  - type: price_below
+    value: 435.34
+  - type: price_above
+    value: 480.0
+  - type: date
+    value: '2026-10-28'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-3d6501
+  ticker: VLO
+  added: '2026-10-22'
+  reason: 基本面強勁但現價436.75乖離支撐過大(SMA20 413.86)，且總經風險趨避未解除，等待回測413.86企穩或跌破411.50確認趨勢後再評估小部位（risk_max_weight僅2%）
+  triggers:
+  - type: price_below
+    value: 413.86
+  - type: price_below
+    value: 411.0
+  - type: date
+    value: '2026-11-15'
   expires: '2026-11-15'
   status: active
   source: CIO

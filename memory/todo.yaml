@@ -45,5 +45,25 @@
   created: '2026-10-21'
   due: '2026-10-22'
   task: VLO財報後檢視是否觸發w-d654a3觀察名單條件
+  status: done
+  source: CIO
+  done_note: VLO財報後股價436.75仍大幅高於SMA20支撐413.86與停損411.50，未觸發逢低布局條件，維持觀望並轉為新watchlist持續追蹤
+  done: '2026-10-22'
+- id: t-30c98c
+  created: '2026-10-22'
+  due: '2026-11-05'
+  task: 檢視市場廣度指標是否回升（非0%）及VIX是否回落至15以下，評估是否重新建立個股部位
+  status: open
+  source: CIO
+- id: t-f9d724
+  created: '2026-10-22'
+  due: '2026-11-15'
+  task: 追蹤VLO是否回測SMA20支撐413.86企穩或跌破411，依風控上限2%評估小部位進場
+  status: open
+  source: CIO
+- id: t-6e1350
+  created: '2026-10-22'
+  due: '2026-10-28'
+  task: HUBB財報後重新檢視w-328f46觀察名單條件（跌破435.34或突破480）
   status: open
   source: CIO
