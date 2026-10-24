@@ -1,0 +1,39 @@
+{
+  "summary": {
+    "spent_usd": 0.0043,
+    "budget_usd": 3.0,
+    "calls": 2,
+    "by_provider": {
+      "kaggle": {
+        "calls": 2,
+        "input_tokens": 1026,
+        "output_tokens": 1273,
+        "cost_usd": 0.0043
+      }
+    }
+  },
+  "calls": [
+    {
+      "provider": "kaggle",
+      "model": "google/gemini-3-flash-preview",
+      "tier": "quick",
+      "agent": "health",
+      "ticker": null,
+      "input_tokens": 8,
+      "output_tokens": 73,
+      "cost_usd": 0.000223,
+      "seconds": 1.1
+    },
+    {
+      "provider": "kaggle",
+      "model": "google/gemini-3-flash-preview",
+      "tier": "quick",
+      "agent": "macro",
+      "ticker": null,
+      "input_tokens": 1018,
+      "output_tokens": 1200,
+      "cost_usd": 0.004109,
+      "seconds": 6.1
+    }
+  ]
+}
