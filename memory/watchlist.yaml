@@ -12,7 +12,7 @@
   - type: date
     value: '2026-11-27'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-d654a3
   ticker: VLO
@@ -98,7 +98,7 @@
   - type: date
     value: '2026-11-06'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-4d7063
   ticker: MRVL
@@ -112,7 +112,7 @@
   - type: date
     value: '2026-12-01'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-8ef5c9
   ticker: HPE
@@ -150,7 +150,7 @@
   - type: price_above
     value: 950.0
   expires: '2026-11-20'
-  status: active
+  status: replaced
   source: CIO
 - id: w-4d015e
   ticker: HPE
@@ -174,7 +174,7 @@
   - type: price_above
     value: 900.0
   expires: '2026-11-15'
-  status: active
+  status: replaced
   source: CIO
 - id: w-b3190c
   ticker: PSX
@@ -198,7 +198,7 @@
   - type: price_below
     value: 234.0
   expires: '2026-11-10'
-  status: active
+  status: replaced
   source: CIO
 - id: w-4d3f18
   ticker: MPC
@@ -210,7 +210,7 @@
   - type: price_below
     value: 445.0
   expires: '2026-11-15'
-  status: active
+  status: replaced
   source: CIO
 - id: w-3be835
   ticker: HUBB
@@ -278,5 +278,141 @@
   - type: date
     value: '2026-11-15'
   expires: '2026-11-15'
-  status: active
+  status: replaced
   source: CIO
+- id: w-f640f7
+  ticker: MRNA
+  added: '2026-10-26'
+  reason: 若股價於財報後站穩SMA20之上並釋出正面獲利結構訊號，或大盤風險偏好顯著回升，可重新評估偏多；若跌破190則趨勢轉空應持續避開
+  triggers:
+  - type: price_below
+    value: 190.0
+  - type: price_above
+    value: 213.0
+  - type: date
+    value: '2026-11-06'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-ca4827
+  ticker: MU
+  added: '2026-10-26'
+  reason: 若股價跌破815顯示築底失敗、趨勢轉弱應避開；若站穩950以上代表動能回升、估值優勢可轉為進場訊號
+  triggers:
+  - type: price_below
+    value: 815.0
+  - type: price_above
+    value: 950.0
+  - type: date
+    value: '2026-11-20'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-1dca19
+  ticker: MRVL
+  added: '2026-10-26'
+  reason: 若股價站回50日均線(約243)顯示動能轉強，或回測200MA附近(175-180)出現止跌量能，可重新評估買進；財報前維持觀望
+  triggers:
+  - type: price_below
+    value: 220.0
+  - type: price_above
+    value: 243.0
+  - type: date
+    value: '2026-12-01'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-6fae83
+  ticker: VLO
+  added: '2026-10-26'
+  reason: 等待股價回測SMA20(413.86)附近企穩，或在413.86/411.0附近確認支撐後，以小部位介入，避免當前高位追價
+  triggers:
+  - type: price_below
+    value: 413.86
+  - type: date
+    value: '2026-11-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-d5d7e7
+  ticker: ILMN
+  added: '2026-10-26'
+  reason: 財報後若獲利確認止跌回升，且股價站穩20日線之上，可重新評估逢低介入
+  triggers:
+  - type: price_below
+    value: 244.0
+  - type: price_above
+    value: 294.0
+  - type: date
+    value: '2026-10-29'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-ff85d9
+  ticker: DELL
+  added: '2026-10-26'
+  reason: 若股價站回513(SMA50)顯示空頭結構修復，或回測405企穩顯示恐慌出盡，可重新評估進場；財報結果亦為關鍵轉折點
+  triggers:
+  - type: price_below
+    value: 405
+  - type: price_above
+    value: 513
+  - type: date
+    value: '2026-11-27'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-0ba63c
+  ticker: MPC
+  added: '2026-10-26'
+  reason: 若財報後股價回測451.8（SMA20）或444.4支撐且基本面未惡化，可考慮逢低介入；若站穩突破484.92新高，可轉為技術性追多
+  triggers:
+  - type: price_below
+    value: 451.8
+  - type: price_above
+    value: 484.92
+  - type: date
+    value: '2026-11-03'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-2a8cdf
+  ticker: INTC
+  added: '2026-10-26'
+  reason: 財報後若確認毛利率改善且Foundry獲利路徑清晰，且股價站穩102突破死叉壓力，可重新評估轉機行情
+  triggers:
+  - type: price_above
+    value: 102
+  - type: date
+    value: '2026-10-30'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-33f74a
+  ticker: CRL
+  added: '2026-10-26'
+  reason: 若財報後確認獲利修復且站穩350以上支撐，可重新評估轉為偏多；若回測310 SMA20不破，風險報酬轉佳
+  triggers:
+  - type: price_below
+    value: 330
+  - type: price_above
+    value: 375
+  - type: date
+    value: '2026-11-04'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-89e92f
+  ticker: LITE
+  added: '2026-10-26'
+  reason: 若財報後確認獲利趨勢改善或股價站穩900以上(突破SMA50/20區)，可重新評估轉多；若跌破744（ATR停損區）則確認弱勢，應避開
+  triggers:
+  - type: price_below
+    value: 744
+  - type: price_above
+    value: 900
+  - type: date
+    value: '2026-11-06'
+  expires: null
+  status: active
+  source: 研究主管

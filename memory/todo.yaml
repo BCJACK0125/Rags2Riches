@@ -27,8 +27,10 @@
   created: '2026-10-16'
   due: '2026-10-23'
   task: 檢視VIX與市場廣度（50日線以上個股比例）是否改善，若轉強則考慮逐步以SPY或優質個股替代現金
-  status: open
+  status: done
   source: CIO
+  done_note: VIX仍處18.39且近月走升、市場廣度動能不足（僅23.9%近52週高點），尚未見明顯改善訊號。決定採取溫和布局：以SPY(15%)取代部分現金作核心曝險，搭配風控核准的小倉位個股(共16%)，其餘維持現金(69%)以因應財報季波動。
+  done: '2026-10-26'
 - id: t-e3b6af
   created: '2026-10-21'
   due: '2026-10-28'
@@ -65,5 +67,23 @@
   created: '2026-10-22'
   due: '2026-10-28'
   task: HUBB財報後重新檢視w-328f46觀察名單條件（跌破435.34或突破480）
+  status: open
+  source: CIO
+- id: t-7934a8
+  created: '2026-10-26'
+  due: '2026-11-05'
+  task: 檢視10/29-11/3財報季結果（ILMN、INTC、MPC、MRNA、CRL），確認INTC（已出清轉watchlist）與CRL（降至1%觀察）財報後是否符合重新納入/加碼組合之條件，以及其餘避開部位的重新評估條件
+  status: open
+  source: CIO
+- id: t-6a2423
+  created: '2026-10-26'
+  due: '2026-11-27'
+  task: 檢視DELL財報結果與watchlist w-3cee15觸發條件，決定是否納入部位
+  status: open
+  source: CIO
+- id: t-6cc4b9
+  created: '2026-10-26'
+  due: '2026-11-10'
+  task: 追蹤VIX與市場廣度（50日線以上個股比例、52週新高比例）是否實質轉強（而非單日反彈），若確認轉強可考慮加碼SPY或優質個股降低現金水位
   status: open
   source: CIO

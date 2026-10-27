@@ -1,0 +1,125 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-26",
+      "days": 7,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.0027775999999999357,
+      "excess_return": -0.0027775999999999357
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [
+      {
+        "ticker": "SPY",
+        "from": 0.0,
+        "to": 0.15,
+        "reason": "維持核心市場中性曝險，拒絕積極派降至5%之建議：目前廣度與動能仍背離、VIX走升、殖利率高檔，不構成加碼單一類股/個股的理由，SPY仍是風險分散度最佳的曝險工具"
+      },
+      {
+        "ticker": "VLO",
+        "from": 0.0,
+        "to": 0.03,
+        "reason": "維持原權重，已設SMA20停損處理超漲風險，拒絕保守派減至1.5%（停損機制已涵蓋回檔風險）及積極派加碼至6%（不追價於超漲類股）"
+      },
+      {
+        "ticker": "MU",
+        "from": 0.0,
+        "to": 0.02,
+        "reason": "維持原權重，三方皆未提出具體修改意見，持續監測815關鍵支撐"
+      },
+      {
+        "ticker": "MRVL",
+        "from": 0.0,
+        "to": 0.02,
+        "reason": "維持原權重，拒絕積極派加碼至5%：技術結構仍弱於均線下方，財報前不宜放大曝險"
+      },
+      {
+        "ticker": "MPC",
+        "from": 0.0,
+        "to": 0.02,
+        "reason": "維持原權重與低水位策略，拒絕積極派加碼至5%及保守派進一步減碼：已有SMA20/關鍵支撐停損處理超張風險，待11/3財報後重評"
+      },
+      {
+        "ticker": "LITE",
+        "from": 0.0,
+        "to": 0.01,
+        "reason": "採納保守派與中立派共同意見下修：波動率高達90%且尚未獲利，QQQ趨勢偏弱下風險報酬比差，縮至監測等級觀察200日線"
+      },
+      {
+        "ticker": "CRL",
+        "from": 0.0,
+        "to": 0.01,
+        "reason": "部分採納保守派（1%）意見，未完全採信中立派（0%）：10/29財報前技術面超買，但仍具價格動能，保留最小觀察倉位待財報後視基本面確認再決定去留"
+      }
+    ],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-26",
+      "days": 7,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.0027775999999999357,
+      "excess_return": -0.0027775999999999357
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]

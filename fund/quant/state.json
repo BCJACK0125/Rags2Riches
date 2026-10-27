@@ -2,9 +2,5 @@
   "cash": 100000,
   "inception": "2026-10-16",
   "last_rebalance": "2026-10-23",
-  "pending": {
-    "decided": "2026-10-23",
-    "targets": {},
-    "ref": "reports/2026-10-23/summary.md"
-  }
+  "pending": null
 }
