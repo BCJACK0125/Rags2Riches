@@ -87,3 +87,21 @@
   task: 追蹤VIX與市場廣度（50日線以上個股比例、52週新高比例）是否實質轉強（而非單日反彈），若確認轉強可考慮加碼SPY或優質個股降低現金水位
   status: open
   source: CIO
+- id: t-b9f43f
+  created: '2026-10-27'
+  due: '2026-10-28'
+  task: 檢視PSX財報結果，判斷是否跌破255或站穩285；若站穩285，準備配置0.02權重以補強能源曝險
+  status: open
+  source: CIO
+- id: t-1a0062
+  created: '2026-10-27'
+  due: '2026-11-03'
+  task: 檢視AMD（已降至2%）與MPC財報反應，依停損/停利調整部位
+  status: open
+  source: CIO
+- id: t-95fef2
+  created: '2026-10-27'
+  due: '2026-11-20'
+  task: 檢視MU是否跌破815或站穩950，決定是否重新進場（已列入watchlist追蹤）
+  status: open
+  source: CIO

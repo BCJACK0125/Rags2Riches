@@ -1,0 +1,186 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-27",
+      "days": 8,
+      "nav": 99746.5,
+      "total_return": -0.002534999999999954,
+      "ret_1d": -0.002534999999999954,
+      "max_drawdown": -0.002534999999999954,
+      "current_drawdown": -0.002534999999999954,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.00839830000000008,
+      "excess_return": -0.010933300000000035
+    },
+    "stats": {
+      "n_trades": 5,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 11.56,
+      "turnover": null
+    },
+    "weights": {
+      "MU": 0.01862240881139284,
+      "MPC": 0.017483521927762143,
+      "VLO": 0.027182709093167744,
+      "MRVL": 0.019535122972102064,
+      "SPY": 0.14660705014437522
+    },
+    "cash_weight": 0.7705691534599964,
+    "fills": [
+      {
+        "date": "2026-10-27",
+        "ticker": "MU",
+        "side": "BUY",
+        "shares": 2,
+        "price": 920.99,
+        "value": 1841.98,
+        "cost": 0.92,
+        "realized_pnl": 0.0,
+        "reason": "維持原權重，三方皆未提出具體修改意見，持續監測815關鍵支撐",
+        "ref": "reports/2026-10-26/summary.md"
+      },
+      {
+        "date": "2026-10-27",
+        "ticker": "MPC",
+        "side": "BUY",
+        "shares": 4,
+        "price": 466.66,
+        "value": 1866.64,
+        "cost": 0.93,
+        "realized_pnl": 0.0,
+        "reason": "維持原權重與低水位策略，拒絕積極派加碼至5%及保守派進一步減碼：已有SMA20/關鍵支撐停損處理超張風險，待11/3財報後重評",
+        "ref": "reports/2026-10-26/summary.md"
+      },
+      {
+        "date": "2026-10-27",
+        "ticker": "VLO",
+        "side": "BUY",
+        "shares": 7,
+        "price": 420.34,
+        "value": 2942.38,
+        "cost": 1.47,
+        "realized_pnl": 0.0,
+        "reason": "維持原權重，已設SMA20停損處理超漲風險，拒絕保守派減至1.5%（停損機制已涵蓋回檔風險）及積極派加碼至6%（不追價於超漲類股）",
+        "ref": "reports/2026-10-26/summary.md"
+      },
+      {
+        "date": "2026-10-27",
+        "ticker": "MRVL",
+        "side": "BUY",
+        "shares": 8,
+        "price": 237.05,
+        "value": 1896.4,
+        "cost": 0.95,
+        "realized_pnl": 0.0,
+        "reason": "維持原權重，拒絕積極派加碼至5%：技術結構仍弱於均線下方，財報前不宜放大曝險",
+        "ref": "reports/2026-10-26/summary.md"
+      },
+      {
+        "date": "2026-10-27",
+        "ticker": "SPY",
+        "side": "BUY",
+        "shares": 19,
+        "price": 767.34,
+        "value": 14579.46,
+        "cost": 7.29,
+        "realized_pnl": 0.0,
+        "reason": "維持核心市場中性曝險，拒絕積極派降至5%之建議：目前廣度與動能仍背離、VIX走升、殖利率高檔，不構成加碼單一類股/個股的理由，SPY仍是風險分散度最佳的曝險工具",
+        "ref": "reports/2026-10-26/summary.md"
+      }
+    ],
+    "pending": [
+      {
+        "ticker": "SPY",
+        "from": 0.14660705014437522,
+        "to": 0.2,
+        "reason": "核心部位，取代部分閒置現金；在廣度未改善、利率高檔的防禦環境下，以大盤曝險取代個股主動押注。維持20%而非積極/中立派建議之40%，因驅動廣度惡化、殖利率4.99%、VIX17.52等風險因子尚未緩解，無新資訊支持加倍系統性曝險"
+      },
+      {
+        "ticker": "AMD",
+        "from": 0.0,
+        "to": 0.02,
+        "reason": "Meta訂單利多為實質催化，惟保守派與中立派均獨立指出其Beta 2.45、PE 142.9、11/3財報二元事件風險，兩派共識具參考價值；由風控上限0.03下修至0.02，降低財報前尾部風險曝險，但不完全出清，仍保留參與實質利多的小倉位"
+      },
+      {
+        "ticker": "MRVL",
+        "from": 0.019535122972102064,
+        "to": 0.0,
+        "reason": "達到目標價（收盤 243.57 ≥ 243.00）"
+      },
+      {
+        "ticker": "MU",
+        "from": 0.01862240881139284,
+        "to": 0.0,
+        "reason": "CIO 未列入目標組合"
+      },
+      {
+        "ticker": "MPC",
+        "from": 0.017483521927762143,
+        "to": 0.0,
+        "reason": "停損觸發（收盤 435.98 ≤ 444.40）"
+      },
+      {
+        "ticker": "VLO",
+        "from": 0.027182709093167744,
+        "to": 0.0,
+        "reason": "停損觸發（收盤 387.34 ≤ 410.00）"
+      }
+    ],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-27",
+      "days": 8,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.00839830000000008,
+      "excess_return": -0.00839830000000008
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]
