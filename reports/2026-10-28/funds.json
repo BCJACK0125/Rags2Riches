@@ -1,0 +1,171 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-28",
+      "days": 9,
+      "nav": 99940.67,
+      "total_return": -0.0005933000000000188,
+      "ret_1d": 0.0019466347190126854,
+      "max_drawdown": -0.002534999999999954,
+      "current_drawdown": -0.0005933000000000188,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.0118703,
+      "excess_return": -0.012463600000000019
+    },
+    "stats": {
+      "n_trades": 11,
+      "n_closed": 4,
+      "win_rate": 0.5,
+      "avg_win": 82.32,
+      "avg_loss": -160.415,
+      "realized_pnl": -156.19,
+      "costs": 18.929999999999996,
+      "turnover": null
+    },
+    "weights": {
+      "SPY": 0.19319212712846306,
+      "AMD": 0.017363502454886253
+    },
+    "cash_weight": 0.7894443424096201,
+    "fills": [
+      {
+        "date": "2026-10-28",
+        "ticker": "MRVL",
+        "side": "SELL",
+        "shares": 8,
+        "price": 247.45,
+        "value": 1979.6,
+        "cost": 0.99,
+        "realized_pnl": 83.2,
+        "reason": "達到目標價（收盤 243.57 ≥ 243.00）",
+        "ref": "reports/2026-10-27/summary.md"
+      },
+      {
+        "date": "2026-10-28",
+        "ticker": "VLO",
+        "side": "SELL",
+        "shares": 7,
+        "price": 390.33,
+        "value": 2732.31,
+        "cost": 1.37,
+        "realized_pnl": -210.07,
+        "reason": "停損觸發（收盤 387.34 ≤ 410.00）",
+        "ref": "reports/2026-10-27/summary.md"
+      },
+      {
+        "date": "2026-10-28",
+        "ticker": "MPC",
+        "side": "SELL",
+        "shares": 4,
+        "price": 438.97,
+        "value": 1755.88,
+        "cost": 0.88,
+        "realized_pnl": -110.76,
+        "reason": "停損觸發（收盤 435.98 ≤ 444.40）",
+        "ref": "reports/2026-10-27/summary.md"
+      },
+      {
+        "date": "2026-10-28",
+        "ticker": "MU",
+        "side": "SELL",
+        "shares": 2,
+        "price": 961.71,
+        "value": 1923.42,
+        "cost": 0.96,
+        "realized_pnl": 81.44,
+        "reason": "CIO 未列入目標組合",
+        "ref": "reports/2026-10-27/summary.md"
+      },
+      {
+        "date": "2026-10-28",
+        "ticker": "AMD",
+        "side": "BUY",
+        "shares": 3,
+        "price": 573.08,
+        "value": 1719.24,
+        "cost": 0.86,
+        "realized_pnl": 0.0,
+        "reason": "Meta訂單利多為實質催化，惟保守派與中立派均獨立指出其Beta 2.45、PE 142.9、11/3財報二元事件風險，兩派共識具參考價值；由風控上限0.03下修至0.02，降低財報前尾部風險曝險，但不完全出清，仍保留參與實質利多的小倉位",
+        "ref": "reports/2026-10-27/summary.md"
+      },
+      {
+        "date": "2026-10-28",
+        "ticker": "SPY",
+        "side": "BUY",
+        "shares": 6,
+        "price": 771.43,
+        "value": 4628.58,
+        "cost": 2.31,
+        "realized_pnl": 0.0,
+        "reason": "核心部位，取代部分閒置現金；在廣度未改善、利率高檔的防禦環境下，以大盤曝險取代個股主動押注。維持20%而非積極/中立派建議之40%，因驅動廣度惡化、殖利率4.99%、VIX17.52等風險因子尚未緩解，無新資訊支持加倍系統性曝險",
+        "ref": "reports/2026-10-27/summary.md"
+      }
+    ],
+    "pending": [
+      {
+        "ticker": "SPY",
+        "from": 0.19319212712846306,
+        "to": 0.25,
+        "reason": "市場仍處於中性偏多格局，廣度70%上漲支撐指數高檔，以SPY取代部分閒置現金作為核心beta部位，不受個股選擇風險影響。"
+      },
+      {
+        "ticker": "MU",
+        "from": 0.0,
+        "to": 0.05,
+        "reason": "技術面站穩950關鍵位、估值極低（PE 4.75/PEG 0.16），風控核准且二審一致同意buy，惟12/23財報前與總經逆風下採中等部位嚴設停損。"
+      }
+    ],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-28",
+      "days": 9,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.0118703,
+      "excess_return": -0.0118703
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "session": "2026-10-28",
+  "generated": "2026-10-29 02:02 UTC",
+  "stage": "quant_screen",
+  "picks": [
+    {
+      "ticker": "MRNA",
+      "rank": 1,
+      "score": 1.4912
+    },
+    {
+      "ticker": "MU",
+      "rank": 2,
+      "score": 1.1951
+    },
+    {
+      "ticker": "MRVL",
+      "rank": 3,
+      "score": 1.1771
+    },
+    {
+      "ticker": "ILMN",
+      "rank": 4,
+      "score": 1.175
+    },
+    {
+      "ticker": "DELL",
+      "rank": 5,
+      "score": 1.1617
+    },
+    {
+      "ticker": "MPC",
+      "rank": 6,
+      "score": 1.014
+    },
+    {
+      "ticker": "VLO",
+      "rank": 7,
+      "score": 1.0019
+    },
+    {
+      "ticker": "LITE",
+      "rank": 8,
+      "score": 0.9971
+    },
+    {
+      "ticker": "CRL",
+      "rank": 9,
+      "score": 0.9782
+    },
+    {
+      "ticker": "CRWD",
+      "rank": 10,
+      "score": 0.931
+    },
+    {
+      "ticker": "AMD",
+      "rank": 11,
+      "score": 0.9114
+    },
+    {
+      "ticker": "HPE",
+      "rank": 12,
+      "score": 0.8948
+    },
+    {
+      "ticker": "RVTY",
+      "rank": 13,
+      "score": 0.8934
+    },
+    {
+      "ticker": "TWLO",
+      "rank": 14,
+      "score": 0.874
+    },
+    {
+      "ticker": "PSX",
+      "rank": 15,
+      "score": 0.8504
+    }
+  ]
+}

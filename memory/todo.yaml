@@ -3,8 +3,10 @@
   created: '2026-10-16'
   due: '2026-10-28'
   task: PSX財報後重新評估：檢查煉油利潤率與股價回檔幅度，決定是否符合進場條件
-  status: open
+  status: done
   source: CIO
+  done_note: PSX今日無新研究結論，無法評估，順延至10/29財報後處理
+  done: '2026-10-28'
 - id: t-4acc2e
   created: '2026-10-16'
   due: '2026-10-29'
@@ -35,14 +37,18 @@
   created: '2026-10-21'
   due: '2026-10-28'
   task: 檢視HUBB 10/27財報結果與股價反應，判斷是否解除avoid評級
-  status: open
+  status: done
   source: CIO
+  done_note: HUBB研究結論為avoid，風控max_weight=0，維持空手，轉為新watchlist追蹤402.45/447關鍵價位
+  done: '2026-10-28'
 - id: t-2d965f
   created: '2026-10-21'
   due: '2026-10-28'
   task: 追蹤市場廣度指標（50日/200日均線上股票比例）是否開始回升，作為重新布局個股的前提條件
-  status: open
+  status: done
   source: CIO
+  done_note: 市場廣度今日無新數據更新，延續追蹤，待11/4再檢視
+  done: '2026-10-28'
 - id: t-4121ef
   created: '2026-10-21'
   due: '2026-10-22'
@@ -67,8 +73,10 @@
   created: '2026-10-22'
   due: '2026-10-28'
   task: HUBB財報後重新檢視w-328f46觀察名單條件（跌破435.34或突破480）
-  status: open
+  status: done
   source: CIO
+  done_note: 併入HUBB觀察名單更新，原w-093b4e已移除並以新條件取代
+  done: '2026-10-28'
 - id: t-7934a8
   created: '2026-10-26'
   due: '2026-11-05'
@@ -91,8 +99,10 @@
   created: '2026-10-27'
   due: '2026-10-28'
   task: 檢視PSX財報結果，判斷是否跌破255或站穩285；若站穩285，準備配置0.02權重以補強能源曝險
-  status: open
+  status: done
   source: CIO
+  done_note: PSX財報結果尚未取得研究結論，順延至10/29處理
+  done: '2026-10-28'
 - id: t-1a0062
   created: '2026-10-27'
   due: '2026-11-03'
@@ -103,5 +113,29 @@
   created: '2026-10-27'
   due: '2026-11-20'
   task: 檢視MU是否跌破815或站穩950，決定是否重新進場（已列入watchlist追蹤）
+  status: open
+  source: CIO
+- id: t-a4dfaf
+  created: '2026-10-28'
+  due: '2026-10-29'
+  task: 檢視PSX與ILMN財報結果，依watchlist條件（PSX:255/285，ILMN:244/294）決定是否進場
+  status: open
+  source: CIO
+- id: t-32f289
+  created: '2026-10-28'
+  due: '2026-11-03'
+  task: AMD與MPC財報公布，檢視是否觸及stop/target並決定部位去留
+  status: open
+  source: CIO
+- id: t-038ce8
+  created: '2026-10-28'
+  due: '2026-11-04'
+  task: 追蹤市場廣度指標（50日/200日均線上股票比例）是否回升，作為重新布局個股的前提條件
+  status: open
+  source: CIO
+- id: t-d9964f
+  created: '2026-10-28'
+  due: '2026-11-06'
+  task: LITE財報與併購傳聞結果確認，依watchlist決定是否建倉
   status: open
   source: CIO
