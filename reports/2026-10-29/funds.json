@@ -1,0 +1,124 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-29",
+      "days": 10,
+      "nav": 99661.39,
+      "total_return": -0.0033861000000000585,
+      "ret_1d": -0.0027944579519028068,
+      "max_drawdown": -0.0033861000000000585,
+      "current_drawdown": -0.0033861000000000585,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.008005199999999935,
+      "excess_return": -0.011391299999999993
+    },
+    "stats": {
+      "n_trades": 13,
+      "n_closed": 4,
+      "win_rate": 0.5,
+      "avg_win": 82.32,
+      "avg_loss": -160.415,
+      "realized_pnl": -156.19,
+      "costs": 24.039999999999996,
+      "turnover": null
+    },
+    "weights": {
+      "SPY": 0.24703168014338264,
+      "AMD": 0.01705033437400852,
+      "MU": 0.04687221705107694
+    },
+    "cash_weight": 0.6890457380403019,
+    "fills": [
+      {
+        "date": "2026-10-29",
+        "ticker": "MU",
+        "side": "BUY",
+        "shares": 5,
+        "price": 967.94,
+        "value": 4839.7,
+        "cost": 2.42,
+        "realized_pnl": 0.0,
+        "reason": "技術面站穩950關鍵位、估值極低（PE 4.75/PEG 0.16），風控核准且二審一致同意buy，惟12/23財報前與總經逆風下採中等部位嚴設停損。",
+        "ref": "reports/2026-10-28/summary.md"
+      },
+      {
+        "date": "2026-10-29",
+        "ticker": "SPY",
+        "side": "BUY",
+        "shares": 7,
+        "price": 768.79,
+        "value": 5381.53,
+        "cost": 2.69,
+        "realized_pnl": 0.0,
+        "reason": "市場仍處於中性偏多格局，廣度70%上漲支撐指數高檔，以SPY取代部分閒置現金作為核心beta部位，不受個股選擇風險影響。",
+        "ref": "reports/2026-10-28/summary.md"
+      }
+    ],
+    "pending": [
+      {
+        "ticker": "MU",
+        "from": 0.04687221705107694,
+        "to": 0.03,
+        "reason": "風控已將max_weight下修至3%（原持倉4.69%超限），技術面空頭排列、財報前缺乏催化劑，已減碼至上限。保守派建議「跌破856應清倉」，惟現有stop已設於900，較856更早出場，風險管理已更嚴格，無須另加規則，故維持不變"
+      },
+      {
+        "ticker": "PSX",
+        "from": 0.0,
+        "to": 0.03,
+        "reason": "Q3財報創紀錄獲利、估值安全邊際佳，能源板塊輪動動能仍在；惟技術面MACD負值擴大、跌破SMA20，尚未止穩。積極/中立派建議加碼至5%上限、保守派建議砍至2%，兩者方向相反且均缺乏相較初稿新增的資訊支持——現行3%輕倉已是對技術面風險與基本面優勢的折衷反應，故不跟隨任一方即時調整，待11/4觀察SMA50(263.44)是否守穩後，依雙向觸發條件再決定加碼或減碼"
+      }
+    ],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-29",
+      "days": 10,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": 0.008005199999999935,
+      "excess_return": -0.008005199999999935
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]

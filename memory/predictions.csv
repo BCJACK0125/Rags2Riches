@@ -44,3 +44,15 @@ p-f80bde,2026-10-28,VLO,avoid,down,3,20,388.48,,,"大師評審團 buf:hold,lyn:h
 p-06cb64,2026-10-28,CRL,avoid,down,3,7,373.98,345.0,346.48,財報前夕股價在極端超買（RSI 80、乖離SMA200近70%）與基本面持續惡化（營收負成長、淨利率/ROE為負、負債比105%）下不具備風險報酬優勢，不宜追高。,open,,,,,,,manager
 p-14c4e6,2026-10-28,CRL,avoid,down,3,7,373.98,,,"大師評審團 buf:avoid,lyn:avoid,dru:avoid,bur:avoid",open,,,,,,,panel
 p-0ddbd3,2026-10-28,CRWD,avoid,down,3,20,266.66,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
+p-2262e8,2026-10-29,PSX,buy,up,3,20,273.61,292.0,263.44,Q3財報創紀錄獲利與煉油量，估值仍具安全邊際（P/E 8.78、PEG 0.88），加上能源板塊在防禦性輪動中走強，中期有望回測前高，但短線技術修正尚未結束，需待站穩SMA20或守住SMA50確認方向。,open,,,,,,,manager
+p-30c3f4,2026-10-29,ILMN,avoid,down,3,10,290.06,245.0,243.65,Q3營收不及預期已導致盤後大跌約16%，估值(PE 47x/PEG 3.56/EV-EBITDA 39x)難以支撐成長動能轉弱的基本面，加上總經環境不利高估值成長股，財報當日收盤價290.06即將失真，應避免介入。,open,,,,,,,manager
+p-8d46aa,2026-10-29,ILMN,avoid,down,3,10,290.06,,,"大師評審團 buf:avoid,lyn:avoid,dru:avoid,bur:avoid",open,,,,,,,panel
+p-a39024,2026-10-29,MU,buy,up,3,25,934.27,,,"大師評審團 buf:buy,lyn:buy,dru:hold,bur:hold",open,,,,,,,panel
+p-2a8a9f,2026-10-29,MRNA,avoid,down,3,15,222.76,200.0,199.16,財報前估值與獲利結構嚴重脫節，量能萎縮顯示上攻動能不足，且總經環境不利高估值成長股，風險報酬不佳應避開。,open,,,,,,,manager
+p-d7ee7f,2026-10-29,MRNA,avoid,down,3,15,222.76,,,"大師評審團 buf:avoid,lyn:avoid,dru:avoid,bur:avoid",open,,,,,,,panel
+p-757a7a,2026-10-29,DELL,avoid,down,3,18,475.51,,,"大師評審團 buf:avoid,lyn:buy,dru:avoid,bur:avoid",open,,,,,,,panel
+p-5abea9,2026-10-29,VLO,avoid,down,2,15,384.57,370.72,365.76,VLO短期動能崩壞且與能源板塊走勢脫鉤，低估值尚不足以對抗結構性賣壓，維持觀望至止跌訊號出現,open,,,,,,,manager
+p-ac0baa,2026-10-29,VLO,avoid,down,3,15,384.57,,,"大師評審團 buf:hold,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-42c9c3,2026-10-29,CRL,avoid,down,3,15,376.1,335.0,,CRL 技術面極度超買（RSI 80.7、乖離SMA200逾70%）且基本面持續惡化（淨利率/ROE為負、負債比105%），股價已大幅領先分析師平均目標價(318.87)達18%，11/04財報前風險報酬嚴重失衡，不宜追高。,open,,,,,,,manager
+p-43c7ff,2026-10-29,CRL,avoid,down,3,15,376.1,,,"大師評審團 buf:avoid,lyn:avoid,dru:avoid,bur:avoid",open,,,,,,,panel
+p-81c10c,2026-10-29,LITE,avoid,down,3,10,919.53,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
