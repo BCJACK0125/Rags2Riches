@@ -398,8 +398,10 @@
   - type: date
     value: '2026-10-30'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-10-30'
+  trigger_note: 到達日期 2026-10-30
 - id: w-33f74a
   ticker: CRL
   added: '2026-10-26'
@@ -440,8 +442,10 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-10-30'
+  trigger_note: 收盤 55.09 ≤ 57.15
 - id: w-207d7c
   ticker: PSX
   added: '2026-10-27'
@@ -768,8 +772,10 @@
   - type: date
     value: '2026-12-01'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-10-30'
+  trigger_note: 收盤 250.43 ≤ 256.17
 - id: w-5a206c
   ticker: HUBB
   added: '2026-10-28'
@@ -848,8 +854,10 @@
   - type: date
     value: '2026-11-04'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-10-30'
+  trigger_note: 收盤 504.80 ≤ 524.00
 - id: w-9be548
   ticker: MU
   added: '2026-10-29'
@@ -862,7 +870,7 @@
   - type: date
     value: '2026-12-23'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-5280f4
   ticker: MRNA
@@ -876,7 +884,7 @@
   - type: date
     value: '2026-11-07'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-dfdfb6
   ticker: DELL
@@ -890,8 +898,10 @@
   - type: date
     value: '2026-11-24'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-10-30'
+  trigger_note: 收盤 424.30 ≤ 451.00
 - id: w-5b0bd0
   ticker: MPC
   added: '2026-10-29'
@@ -904,7 +914,7 @@
   - type: date
     value: '2026-11-04'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-12515b
   ticker: VLO
@@ -918,7 +928,7 @@
   - type: date
     value: '2026-11-10'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-9b2677
   ticker: CRL
@@ -932,7 +942,7 @@
   - type: date
     value: '2026-11-04'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-548578
   ticker: LITE
@@ -972,7 +982,7 @@
   - type: date
     value: '2026-12-01'
   expires: '2026-12-15'
-  status: active
+  status: replaced
   source: CIO
 - id: w-947de9
   ticker: ILMN
@@ -985,6 +995,212 @@
     value: 294
   - type: date
     value: '2026-11-15'
+  expires: '2026-11-30'
+  status: removed
+  source: CIO
+  triggered: '2026-10-30'
+  trigger_note: 收盤 235.99 ≤ 245.00
+- id: w-c0dc0a
+  ticker: INTC
+  added: '2026-10-30'
+  reason: 若股價止跌並站穩前支撐轉壓力區（約75-80）且無進一步下修消息，或財報顯示毛利率/代工獲利路徑轉佳，可重新評估轉機行情
+  triggers:
+  - type: price_above
+    value: 80.0
+  - type: date
+    value: '2027-01-28'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-ebcaca
+  ticker: HPE
+  added: '2026-10-30'
+  reason: 若股價放量站回63.55（SMA20）確認動能反轉，或財報顯示淨利率明顯改善帶動獲利轉化加速，可重新評估轉為買進
+  triggers:
+  - type: price_above
+    value: 63.55
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-3293ef
+  ticker: CRWD
+  added: '2026-10-30'
+  reason: 若股價回測SMA50(240.25)附近獲得有效支撐且RSI降溫至40-50區間並企穩，或財報後營益率明確轉正伴隨估值消化，可重新評估多方佈局
+  triggers:
+  - type: price_below
+    value: 236.8
+  - type: price_above
+    value: 278.86
+  - type: date
+    value: '2026-12-01'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-a8bace
+  ticker: AMD
+  added: '2026-10-30'
+  reason: 若財報後站穩20日均線之上且殖利率回落，顯示AI成長兌現、資金重回科技股，可重新評估進場；若持續破476支撐則趨勢惡化確認
+  triggers:
+  - type: price_below
+    value: 476
+  - type: price_above
+    value: 548
+  - type: date
+    value: '2026-11-04'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-fe4aeb
+  ticker: DELL
+  added: '2026-10-30'
+  reason: 若股價站穩505（SMA20）以上顯示空頭結構修復，或財報後確認毛利率與AI伺服器訂單無虞，可重新評估轉多；若跌破388 ATR停損位則確認空方延續，應避開
+  triggers:
+  - type: price_below
+    value: 388
+  - type: price_above
+    value: 505
+  - type: date
+    value: '2026-11-24'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-635728
+  ticker: ILMN
+  added: '2026-10-30'
+  reason: 若股價跌破219.4支撐且基本面沒有進一步惡化，可留意超跌反彈機會；或站穩250以上確認止跌訊號
+  triggers:
+  - type: price_below
+    value: 219.4
+  - type: price_above
+    value: 250.0
+  - type: date
+    value: '2026-11-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-57ef31
+  ticker: MU
+  added: '2026-10-30'
+  reason: 若股價於822-856支撐區止穩並量縮反彈，或站回960(SMA20)之上確立動能反轉，基本面低估值故事未變，可重新評估買進；跌破856則需留意746支撐風險
+  triggers:
+  - type: price_below
+    value: 856
+  - type: price_above
+    value: 960
+  - type: date
+    value: '2026-12-23'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-7600ff
+  ticker: MPC
+  added: '2026-10-30'
+  reason: 財報後若股價站穩SMA20(458)之上且獲利/利潤率未惡化，可考慮逢低介入；若跌破SMA50(418)則確認趨勢轉弱應避開
+  triggers:
+  - type: price_below
+    value: 410
+  - type: price_above
+    value: 460
+  - type: date
+    value: '2026-11-04'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-3a7ce5
+  ticker: VLO
+  added: '2026-10-30'
+  reason: 若站穩SMA20上方顯示動能反轉，或跌破365出現真正超賣修正後止穩，可重新評估進場
+  triggers:
+  - type: price_below
+    value: 365.0
+  - type: price_above
+    value: 413.86
+  - type: date
+    value: '2026-11-10'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-5cea64
+  ticker: MRNA
+  added: '2026-10-30'
+  reason: 財報後觀察是否站穩SMA20支撐確認反轉向上，或跌破190確認空頭延續
+  triggers:
+  - type: price_below
+    value: 189.34
+  - type: price_above
+    value: 245.81
+  - type: date
+    value: '2026-11-07'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-42ed8f
+  ticker: CRL
+  added: '2026-10-30'
+  reason: 財報後若確認營收成長轉正、獲利明顯改善，且股價回測310-330支撐不破、站穩350以上整理，可重新評估轉偏多；若僅是情緒性噴發無基本面佐證則維持規避
+  triggers:
+  - type: price_below
+    value: 330
+  - type: price_above
+    value: 401
+  - type: date
+    value: '2026-11-04'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-5db314
+  ticker: APA
+  added: '2026-10-30'
+  reason: 若財報後股價拉回至支撐區且技術指標降溫，或分析師上調目標價至55元以上確認基本面動能，可重新評估買進
+  triggers:
+  - type: price_below
+    value: 50.0
+  - type: price_above
+    value: 55.0
+  - type: date
+    value: '2026-11-05'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-b75a2b
+  ticker: MRVL
+  added: '2026-10-30'
+  reason: 若股價站穩244重新確立多頭動能，或在182.55支撐不破並出現止跌訊號，或財報後併購不確定性解除，可重新評估買入
+  triggers:
+  - type: price_below
+    value: 182.55
+  - type: price_above
+    value: 244
+  - type: date
+    value: '2026-12-01'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-fba009
+  ticker: DELL
+  added: '2026-10-30'
+  reason: 11/24財報為關鍵催化，技術結構全面破壞但估值低廉，待財報後確認毛利率與訂單再評估
+  triggers:
+  - type: price_above
+    value: 513.0
+  - type: price_below
+    value: 388.0
+  - type: date
+    value: '2026-11-24'
+  expires: '2026-12-01'
+  status: active
+  source: CIO
+- id: w-0a8023
+  ticker: AMD
+  added: '2026-10-30'
+  reason: 已出清停損部位，追蹤財報(約11/上旬)後能否站回SMA50(548)確認資金回流AI/科技股
+  triggers:
+  - type: price_above
+    value: 548.0
+  - type: date
+    value: '2026-11-10'
   expires: '2026-11-30'
   status: active
   source: CIO

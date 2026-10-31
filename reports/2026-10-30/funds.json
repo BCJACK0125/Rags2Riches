@@ -1,0 +1,192 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-30",
+      "days": 11,
+      "nav": 98854.95,
+      "total_return": -0.01145050000000003,
+      "ret_1d": -0.008091799642770403,
+      "max_drawdown": -0.01145050000000003,
+      "current_drawdown": -0.01145050000000003,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.009865700000000088,
+      "excess_return": -0.0015847999999999418
+    },
+    "stats": {
+      "n_trades": 15,
+      "n_closed": 5,
+      "win_rate": 0.4,
+      "avg_win": 82.32,
+      "avg_loss": -162.90333333333334,
+      "realized_pnl": -324.07,
+      "costs": 26.299999999999994,
+      "turnover": null
+    },
+    "weights": {
+      "SPY": 0.24463154476393748,
+      "AMD": 0.01531941463082323,
+      "MU": 0.026849641597910655,
+      "PSX": 0.028610604457909843
+    },
+    "cash_weight": 0.6845887927500711,
+    "fills": [
+      {
+        "date": "2026-10-30",
+        "ticker": "MU",
+        "side": "SELL",
+        "shares": 2,
+        "price": 884.0,
+        "value": 1768.0,
+        "cost": 0.88,
+        "realized_pnl": -167.88,
+        "reason": "風控已將max_weight下修至3%（原持倉4.69%超限），技術面空頭排列、財報前缺乏催化劑，已減碼至上限。保守派建議「跌破856應清倉」，惟現有stop已設於900，較856更早出場，風險管理已更嚴格，無須另加規則，故維持不變",
+        "ref": "reports/2026-10-29/summary.md"
+      },
+      {
+        "date": "2026-10-30",
+        "ticker": "PSX",
+        "side": "BUY",
+        "shares": 10,
+        "price": 276.2,
+        "value": 2762.0,
+        "cost": 1.38,
+        "realized_pnl": 0.0,
+        "reason": "Q3財報創紀錄獲利、估值安全邊際佳，能源板塊輪動動能仍在；惟技術面MACD負值擴大、跌破SMA20，尚未止穩。積極/中立派建議加碼至5%上限、保守派建議砍至2%，兩者方向相反且均缺乏相較初稿新增的資訊支持——現行3%輕倉已是對技術面風險與基本面優勢的折衷反應，故不跟隨任一方即時調整，待11/4觀察SMA50(263.44)是否守穩後，依雙向觸發條件再決定加碼或減碼",
+        "ref": "reports/2026-10-29/summary.md"
+      }
+    ],
+    "pending": [
+      {
+        "ticker": "SPY",
+        "from": 0.24463154476393748,
+        "to": 0.2,
+        "reason": "風險趨避環境下作為核心防禦部位取代個股曝險，但較前日小幅下修以提高現金緩衝因應VIX走高與殖利率壓力。"
+      },
+      {
+        "ticker": "MU",
+        "from": 0.026849641597910655,
+        "to": 0.0,
+        "reason": "停損觸發（收盤 884.74 ≤ 900.00）"
+      },
+      {
+        "ticker": "AMD",
+        "from": 0.01531941463082323,
+        "to": 0.0,
+        "reason": "停損觸發（收盤 504.80 ≤ 516.00）"
+      }
+    ],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-10-30",
+      "days": 11,
+      "nav": 100000.0,
+      "total_return": 0.0,
+      "ret_1d": 0.0,
+      "max_drawdown": 0.0,
+      "current_drawdown": 0.0,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.009865700000000088,
+      "excess_return": 0.009865700000000088
+    },
+    "stats": {
+      "n_trades": 0,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 0.0,
+      "turnover": null
+    },
+    "weights": {},
+    "cash_weight": 1.0,
+    "fills": [],
+    "pending": [
+      {
+        "ticker": "MPC",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #1"
+      },
+      {
+        "ticker": "VLO",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #2"
+      },
+      {
+        "ticker": "MRNA",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #3"
+      },
+      {
+        "ticker": "MU",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #4"
+      },
+      {
+        "ticker": "PSX",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #5"
+      },
+      {
+        "ticker": "ILMN",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #6"
+      },
+      {
+        "ticker": "CRL",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #7"
+      },
+      {
+        "ticker": "DELL",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #9"
+      },
+      {
+        "ticker": "MRVL",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #10"
+      },
+      {
+        "ticker": "EXPD",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #21"
+      }
+    ],
+    "inception": "2026-10-16"
+  }
+]

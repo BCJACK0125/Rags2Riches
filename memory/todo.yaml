@@ -167,3 +167,27 @@
   task: 財報季結果明朗後，重新評估現金水位（現67.6%）與SPY/個股配置方向，決定是否降低現金部位
   status: open
   source: CIO
+- id: t-5e0103
+  created: '2026-10-30'
+  due: '2026-11-03'
+  task: 檢視MPC財報結果，若站穩20日線且獲利未惡化可評估逢低介入，否則維持avoid
+  status: open
+  source: CIO
+- id: t-2b057a
+  created: '2026-10-30'
+  due: '2026-11-04'
+  task: 檢視APA、CRL財報反應，確認是否觸發停損或轉機訊號
+  status: open
+  source: CIO
+- id: t-9af86b
+  created: '2026-10-30'
+  due: '2026-11-06'
+  task: 檢視MRNA財報(RSV/流感數據)結果，決定是否解除avoid評等
+  status: open
+  source: CIO
+- id: t-e0d893
+  created: '2026-10-30'
+  due: '2026-11-24'
+  task: 檢視DELL財報，確認毛利率與訂單能見度，決定是否重新建倉
+  status: open
+  source: CIO
