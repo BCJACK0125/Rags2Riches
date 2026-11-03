@@ -1,0 +1,105 @@
+{
+ "session": "2026-11-02",
+ "indexes": {
+  "SPY": {
+   "close": 752.1,
+   "ret_1d": -0.0048,
+   "ret_5d": -0.0173,
+   "ret_1m": -0.0228,
+   "ret_3m": -0.0225,
+   "gap_to_sma200": 0.0355,
+   "pct_from_52w_high": -0.0346
+  },
+  "QQQ": {
+   "close": 681.09,
+   "ret_1d": -0.0136,
+   "ret_5d": -0.0437,
+   "ret_1m": -0.0914,
+   "ret_3m": -0.0581,
+   "gap_to_sma200": 0.0035,
+   "pct_from_52w_high": -0.1034
+  }
+ },
+ "breadth": {
+  "pct_above_50d": 0.66,
+  "pct_above_200d": 0.643,
+  "pct_up_1m": 0.73,
+  "pct_within_5pct_of_52w_high": 0.284,
+  "pct_20pct_below_52w_high": 0.322,
+  "n": 518
+ },
+ "sectors": {
+  "Materials": {
+   "n": 24,
+   "median_ret_1m": 0.1351,
+   "median_ret_3m": 0.0215
+  },
+  "Consumer Staples": {
+   "n": 34,
+   "median_ret_1m": 0.1277,
+   "median_ret_3m": 0.0615
+  },
+  "Consumer Discretionary": {
+   "n": 47,
+   "median_ret_1m": 0.1203,
+   "median_ret_3m": -0.003
+  },
+  "Utilities": {
+   "n": 31,
+   "median_ret_1m": 0.1067,
+   "median_ret_3m": 0.0177
+  },
+  "Health Care": {
+   "n": 60,
+   "median_ret_1m": 0.0922,
+   "median_ret_3m": 0.1106
+  },
+  "Financials": {
+   "n": 76,
+   "median_ret_1m": 0.0839,
+   "median_ret_3m": -0.0389
+  },
+  "Industrials": {
+   "n": 83,
+   "median_ret_1m": 0.076,
+   "median_ret_3m": -0.0175
+  },
+  "Energy": {
+   "n": 21,
+   "median_ret_1m": 0.0621,
+   "median_ret_3m": 0.1073
+  },
+  "Real Estate": {
+   "n": 30,
+   "median_ret_1m": 0.0555,
+   "median_ret_3m": -0.0586
+  },
+  "Communication Services": {
+   "n": 22,
+   "median_ret_1m": -0.0012,
+   "median_ret_3m": -0.0301
+  },
+  "Information Technology": {
+   "n": 75,
+   "median_ret_1m": -0.1149,
+   "median_ret_3m": -0.0394
+  },
+  "Unknown": {
+   "n": 15,
+   "median_ret_1m": -0.1822,
+   "median_ret_3m": -0.1265
+  }
+ },
+ "vix": {
+  "last": 21.15,
+  "chg_5d": 2.76,
+  "chg_1m": 5.84,
+  "pct_of_6m_range": 0.87
+ },
+ "us10y_pct": {
+  "last": 4.89,
+  "chg_5d": -0.09,
+  "chg_1m": -0.38,
+  "pct_of_6m_range": 0.56
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "fired": [
+  {
+   "id": "w-548578",
+   "ticker": "LITE",
+   "added": "2026-10-29",
+   "reason": "財報後觀察能否站穩900以上確認反轉，或跌破840確認弱勢，併購進展明朗後再評估進場",
+   "triggers": [
+    {
+     "type": "price_below",
+     "value": 840
+    },
+    {
+     "type": "price_above",
+     "value": 1000
+    },
+    {
+     "type": "date",
+     "value": "2026-11-06"
+    }
+   ],
+   "expires": null,
+   "status": "triggered",
+   "source": "研究主管",
+   "triggered": "2026-11-02",
+   "trigger_note": "收盤 684.40 ≤ 840.00"
+  },
+  {
+   "id": "w-86f777",
+   "ticker": "RVTY",
+   "added": "2026-10-29",
+   "reason": "若財報後股價站穩支撐（156.22附近）且成長數據驗證加速趨勢，可重新評估買入；若財報不如預期導致跌破154.5停損位，則論點失效應避開。",
+   "triggers": [
+    {
+     "type": "price_below",
+     "value": 156.22
+    },
+    {
+     "type": "date",
+     "value": "2026-11-04"
+    }
+   ],
+   "expires": null,
+   "status": "triggered",
+   "source": "研究主管",
+   "triggered": "2026-11-02",
+   "trigger_note": "收盤 151.60 ≤ 156.22"
+  },
+  {
+   "id": "w-57ef31",
+   "ticker": "MU",
+   "added": "2026-10-30",
+   "reason": "若股價於822-856支撐區止穩並量縮反彈，或站回960(SMA20)之上確立動能反轉，基本面低估值故事未變，可重新評估買進；跌破856則需留意746支撐風險",
+   "triggers": [
+    {
+     "type": "price_below",
+     "value": 856
+    },
+    {
+     "type": "price_above",
+     "value": 960
+    },
+    {
+     "type": "date",
+     "value": "2026-12-23"
+    }
+   ],
+   "expires": null,
+   "status": "triggered",
+   "source": "研究主管",
+   "triggered": "2026-11-02",
+   "trigger_note": "收盤 833.59 ≤ 856.00"
+  },
+  {
+   "id": "w-5db314",
+   "ticker": "APA",
+   "added": "2026-10-30",
+   "reason": "若財報後股價拉回至支撐區且技術指標降溫，或分析師上調目標價至55元以上確認基本面動能，可重新評估買進",
+   "triggers": [
+    {
+     "type": "price_below",
+     "value": 50.0
+    },
+    {
+     "type": "price_above",
+     "value": 55.0
+    },
+    {
+     "type": "date",
+     "value": "2026-11-05"
+    }
+   ],
+   "expires": null,
+   "status": "triggered",
+   "source": "研究主管",
+   "triggered": "2026-11-02",
+   "trigger_note": "收盤 48.82 ≤ 50.00"
+  },
+  {
+   "id": "w-b75a2b",
+   "ticker": "MRVL",
+   "added": "2026-10-30",
+   "reason": "若股價站穩244重新確立多頭動能，或在182.55支撐不破並出現止跌訊號，或財報後併購不確定性解除，可重新評估買入",
+   "triggers": [
+    {
+     "type": "price_below",
+     "value": 182.55
+    },
+    {
+     "type": "price_above",
+     "value": 244
+    },
+    {
+     "type": "date",
+     "value": "2026-12-01"
+    }
+   ],
+   "expires": null,
+   "status": "triggered",
+   "source": "研究主管",
+   "triggered": "2026-11-02",
+   "trigger_note": "收盤 171.41 ≤ 182.55"
+  }
+ ],
+ "due": [],
+ "resolved": [
+  {
+   "id": "p-1c590a",
+   "date": "2026-10-26",
+   "ticker": "ILMN",
+   "rating": "avoid",
+   "direction": "down",
+   "conviction": 2,
+   "horizon_days": 5,
+   "entry_price": 271.04,
+   "target_price": 255.0,
+   "stop_price": 244.12,
+   "thesis": "財報(10/29)前估值與獲利成長嚴重脫節，加上宏觀資金撤離科技股，風險報酬比不佳，應觀望至財報後確認獲利是否止跌。",
+   "status": "resolved",
+   "resolve_date": "2026-11-02",
+   "exit_price": 226.58,
+   "return": -0.164,
+   "bench_return": -0.0173,
+   "excess_return": -0.1467,
+   "hit": true,
+   "source": "manager"
+  },
+  {
+   "id": "p-ca0e1d",
+   "date": "2026-10-26",
+   "ticker": "ILMN",
+   "rating": "avoid",
+   "direction": "down",
+   "conviction": 3,
+   "horizon_days": 5,
+   "entry_price": 271.04,
+   "target_price": NaN,
+   "stop_price": NaN,
+   "thesis": "大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",
+   "status": "resolved",
+   "resolve_date": "2026-11-02",
+   "exit_price": 226.58,
+   "return": -0.164,
+   "bench_return": -0.0173,
+   "excess_return": -0.1467,
+   "hit": true,
+   "source": "panel"
+  },
+  {
+   "id": "p-87c997",
+   "date": "2026-10-26",
+   "ticker": "INTC",
+   "rating": "avoid",
+   "direction": "down",
+   "conviction": 3,
+   "horizon_days": 5,
+   "entry_price": 90.47,
+   "target_price": NaN,
+   "stop_price": NaN,
+   "thesis": "大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",
+   "status": "resolved",
+   "resolve_date": "2026-11-02",
+   "exit_price": 59.97,
+   "return": -0.3371,
+   "bench_return": -0.0173,
+   "excess_return": -0.3198,
+   "hit": true,
+   "source": "panel"
+  }
+ ]
+}
