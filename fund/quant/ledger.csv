@@ -1,1 +1,11 @@
 date,ticker,side,shares,price,value,cost,realized_pnl,reason,ref
+2026-11-02,MU,BUY,11,890.54,9795.94,4.9,0.0,量化排名 #4,reports/2026-10-30/summary.md
+2026-11-02,MPC,BUY,22,437.72,9629.84,4.81,0.0,量化排名 #1,reports/2026-10-30/summary.md
+2026-11-02,DELL,BUY,23,423.0,9729.0,4.86,0.0,量化排名 #9,reports/2026-10-30/summary.md
+2026-11-02,VLO,BUY,25,392.68,9817.0,4.91,0.0,量化排名 #2,reports/2026-10-30/summary.md
+2026-11-02,CRL,BUY,27,368.42,9947.34,4.97,0.0,量化排名 #7,reports/2026-10-30/summary.md
+2026-11-02,PSX,BUY,35,280.33,9811.55,4.91,0.0,量化排名 #5,reports/2026-10-30/summary.md
+2026-11-02,ILMN,BUY,42,236.01,9912.42,4.96,0.0,量化排名 #6,reports/2026-10-30/summary.md
+2026-11-02,MRNA,BUY,44,224.16,9863.04,4.93,0.0,量化排名 #3,reports/2026-10-30/summary.md
+2026-11-02,EXPD,BUY,49,200.96,9847.04,4.92,0.0,量化排名 #21,reports/2026-10-30/summary.md
+2026-11-02,MRVL,BUY,52,191.56,9961.12,4.98,0.0,量化排名 #10,reports/2026-10-30/summary.md

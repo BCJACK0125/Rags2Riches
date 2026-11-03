@@ -1,31 +1,6 @@
 {
-  "cash": 67674.9909,
+  "cash": 76431.0607,
   "inception": "2026-10-16",
   "last_rebalance": null,
-  "pending": {
-    "decided": "2026-10-30",
-    "targets": {
-      "SPY": {
-        "weight": 0.2,
-        "reason": "風險趨避環境下作為核心防禦部位取代個股曝險，但較前日小幅下修以提高現金緩衝因應VIX走高與殖利率壓力。"
-      },
-      "PSX": {
-        "weight": 0.035,
-        "reason": "Q3財報創紀錄獲利，估值具安全邊際，防禦性能源輪動受惠，風控核准買進但維持低水位（接近上限4%），嚴守停損267。",
-        "stop": 267.0,
-        "target": 297.0
-      },
-      "MU": {
-        "weight": 0.0,
-        "reason": "停損觸發（收盤 884.74 ≤ 900.00）",
-        "force": true
-      },
-      "AMD": {
-        "weight": 0.0,
-        "reason": "停損觸發（收盤 504.80 ≤ 516.00）",
-        "force": true
-      }
-    },
-    "ref": "reports/2026-10-30/summary.md"
-  }
+  "pending": null
 }

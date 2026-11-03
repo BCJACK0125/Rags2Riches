@@ -14,9 +14,9 @@ p-50a5f8,2026-10-22,HUBB,avoid,down,3,15,445.8,,,"大師評審團 buf:avoid,lyn:
 p-e8166a,2026-10-26,MRNA,avoid,down,2,15,198.85,175.0,175.63,MRNA基本面獲利結構嚴峻、估值過高，技術面動能轉弱且財報前波動劇烈，風險報酬不佳，應避開等待財報後訊號釐清,open,,,,,,,manager
 p-acba1a,2026-10-26,MRNA,avoid,down,3,15,198.85,,,"大師評審團 buf:avoid,lyn:avoid,dru:avoid,bur:avoid",open,,,,,,,panel
 p-42472f,2026-10-26,VLO,avoid,down,3,20,426.76,,,"大師評審團 buf:hold,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
-p-1c590a,2026-10-26,ILMN,avoid,down,2,5,271.04,255.0,244.12,財報(10/29)前估值與獲利成長嚴重脫節，加上宏觀資金撤離科技股，風險報酬比不佳，應觀望至財報後確認獲利是否止跌。,open,,,,,,,manager
-p-ca0e1d,2026-10-26,ILMN,avoid,down,3,5,271.04,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
-p-87c997,2026-10-26,INTC,avoid,down,3,5,90.47,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-1c590a,2026-10-26,ILMN,avoid,down,2,5,271.04,255.0,244.12,財報(10/29)前估值與獲利成長嚴重脫節，加上宏觀資金撤離科技股，風險報酬比不佳，應觀望至財報後確認獲利是否止跌。,resolved,2026-11-02,226.58,-0.164,-0.0173,-0.1467,True,manager
+p-ca0e1d,2026-10-26,ILMN,avoid,down,3,5,271.04,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",resolved,2026-11-02,226.58,-0.164,-0.0173,-0.1467,True,panel
+p-87c997,2026-10-26,INTC,avoid,down,3,5,90.47,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",resolved,2026-11-02,59.97,-0.3371,-0.0173,-0.3198,True,panel
 p-7859cd,2026-10-26,CRL,avoid,down,3,15,357.27,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
 p-695c33,2026-10-27,MRVL,buy,up,1,20,243.57,265.0,223.5,MRVL站稳50日均線並觸發轉強訊號，基本面成長強勁、PEG合理支撐估值，但在總經防禦性輪動與量能不足背景下，僅以小倉位、嚴格停損進行波段操作，財報前不重倉。,open,,,,,,,manager
 p-3085f4,2026-10-27,VLO,avoid,down,2,15,387.34,370.72,,估值雖便宜但獲利成長與產業利潤率轉弱疊加技術面動能未衰竭，短線續跌風險高於反彈機會，應觀望等待企穩訊號。,open,,,,,,,manager

@@ -956,8 +956,10 @@
   - type: date
     value: '2026-11-06'
   expires: null
-  status: active
+  status: triggered
   source: 研究主管
+  triggered: '2026-11-02'
+  trigger_note: 收盤 684.40 ≤ 840.00
 - id: w-86f777
   ticker: RVTY
   added: '2026-10-29'
@@ -968,8 +970,10 @@
   - type: date
     value: '2026-11-04'
   expires: null
-  status: active
+  status: triggered
   source: 研究主管
+  triggered: '2026-11-02'
+  trigger_note: 收盤 151.60 ≤ 156.22
 - id: w-2b3e1d
   ticker: MRVL
   added: '2026-10-29'
@@ -1092,8 +1096,10 @@
   - type: date
     value: '2026-12-23'
   expires: null
-  status: active
+  status: triggered
   source: 研究主管
+  triggered: '2026-11-02'
+  trigger_note: 收盤 833.59 ≤ 856.00
 - id: w-7600ff
   ticker: MPC
   added: '2026-10-30'
@@ -1162,8 +1168,10 @@
   - type: date
     value: '2026-11-05'
   expires: null
-  status: active
+  status: triggered
   source: 研究主管
+  triggered: '2026-11-02'
+  trigger_note: 收盤 48.82 ≤ 50.00
 - id: w-b75a2b
   ticker: MRVL
   added: '2026-10-30'
@@ -1176,8 +1184,10 @@
   - type: date
     value: '2026-12-01'
   expires: null
-  status: active
+  status: triggered
   source: 研究主管
+  triggered: '2026-11-02'
+  trigger_note: 收盤 171.41 ≤ 182.55
 - id: w-fba009
   ticker: DELL
   added: '2026-10-30'
