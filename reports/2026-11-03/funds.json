@@ -1,0 +1,96 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-03",
+      "days": 13,
+      "nav": 98763.56,
+      "total_return": -0.012364400000000053,
+      "ret_1d": 0.00027852032985720143,
+      "max_drawdown": -0.012639400000000078,
+      "current_drawdown": -0.012364400000000053,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.01166070000000008,
+      "excess_return": -0.0007036999999999738
+    },
+    "stats": {
+      "n_trades": 18,
+      "n_closed": 8,
+      "win_rate": 0.25,
+      "avg_win": 82.32,
+      "avg_loss": -160.30999999999997,
+      "realized_pnl": -797.22,
+      "costs": 30.69,
+      "turnover": null
+    },
+    "weights": {
+      "SPY": 0.19858639509786216,
+      "PSX": 0.02753444713764512
+    },
+    "cash_weight": 0.7738791584669488,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-03",
+      "days": 13,
+      "nav": 97556.78,
+      "total_return": -0.024432200000000015,
+      "ret_1d": 0.020621289716200142,
+      "max_drawdown": -0.04414320000000005,
+      "current_drawdown": -0.024432200000000015,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.01166070000000008,
+      "excess_return": -0.012771499999999936
+    },
+    "stats": {
+      "n_trades": 10,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 49.150000000000006,
+      "turnover": null
+    },
+    "weights": {
+      "MU": 0.09641666583462015,
+      "MPC": 0.09636931072637443,
+      "DELL": 0.09628443646573355,
+      "VLO": 0.09933958013798033,
+      "CRL": 0.09738420631685332,
+      "PSX": 0.09756266871359777,
+      "ILMN": 0.10255381522678232,
+      "MRNA": 0.10303086893932123,
+      "EXPD": 0.10261910641620998,
+      "MRVL": 0.09166394998597958
+    },
+    "cash_weight": 0.016775391725721164,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]

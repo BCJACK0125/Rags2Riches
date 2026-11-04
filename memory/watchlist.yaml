@@ -786,8 +786,10 @@
   - type: price_below
     value: 402.45
   expires: '2026-11-30'
-  status: active
+  status: triggered
   source: CIO
+  triggered: '2026-11-03'
+  trigger_note: 收盤 449.27 ≥ 447.00
 - id: w-af88ef
   ticker: MRNA
   added: '2026-10-28'
