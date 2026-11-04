@@ -1,0 +1,68 @@
+{
+ "fired": [
+  {
+   "id": "w-5a206c",
+   "ticker": "HUBB",
+   "added": "2026-10-28",
+   "reason": "財報後技術面全面破位但基本面仍佳，追蹤超賣反彈或跌破52週低點402.45確認空頭延續",
+   "triggers": [
+    {
+     "type": "price_above",
+     "value": 447
+    },
+    {
+     "type": "price_below",
+     "value": 402.45
+    }
+   ],
+   "expires": "2026-11-30",
+   "status": "triggered",
+   "source": "CIO",
+   "triggered": "2026-11-03",
+   "trigger_note": "收盤 449.27 ≥ 447.00"
+  }
+ ],
+ "due": [
+  {
+   "id": "t-d26507",
+   "created": "2026-10-16",
+   "due": "2026-11-03",
+   "task": "MPC財報後檢視：若回測支撐且基本面無虞，評估小倉位逢低介入",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-1a0062",
+   "created": "2026-10-27",
+   "due": "2026-11-03",
+   "task": "檢視AMD（已降至2%）與MPC財報反應，依停損/停利調整部位",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-32f289",
+   "created": "2026-10-28",
+   "due": "2026-11-03",
+   "task": "AMD與MPC財報公布，檢視是否觸及stop/target並決定部位去留",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-6f9723",
+   "created": "2026-10-29",
+   "due": "2026-11-03",
+   "task": "檢視AMD、MPC、RVTY財報結果，依既有停損/目標與watchlist條件重新評估部位",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-5e0103",
+   "created": "2026-10-30",
+   "due": "2026-11-03",
+   "task": "檢視MPC財報結果，若站穩20日線且獲利未惡化可評估逢低介入，否則維持avoid",
+   "status": "open",
+   "source": "CIO"
+  }
+ ],
+ "resolved": []
+}
