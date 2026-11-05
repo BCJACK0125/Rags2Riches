@@ -2,5 +2,19 @@
   "cash": 76431.0607,
   "inception": "2026-10-16",
   "last_rebalance": null,
-  "pending": null
+  "pending": {
+    "decided": "2026-11-04",
+    "targets": {
+      "SPY": {
+        "weight": 0.2014568447776956,
+        "reason": "維持"
+      },
+      "PSX": {
+        "weight": 0.0,
+        "reason": "停損觸發（收盤 259.63 ≤ 267.00）",
+        "force": true
+      }
+    },
+    "ref": "stop"
+  }
 }
