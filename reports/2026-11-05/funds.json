@@ -1,0 +1,108 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-05",
+      "days": 15,
+      "nav": 98102.75,
+      "total_return": -0.018972499999999948,
+      "ret_1d": -0.008706866568813254,
+      "max_drawdown": -0.018972499999999948,
+      "current_drawdown": -0.018972499999999948,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.03963309999999998,
+      "excess_return": 0.02066060000000003
+    },
+    "stats": {
+      "n_trades": 19,
+      "n_closed": 9,
+      "win_rate": 0.2222222222222222,
+      "avg_win": 82.32,
+      "avg_loss": -158.4085714285714,
+      "realized_pnl": -944.22,
+      "costs": 32.0,
+      "turnover": null
+    },
+    "weights": {
+      "SPY": 0.19426569977243002
+    },
+    "cash_weight": 0.8057343265097054,
+    "fills": [
+      {
+        "date": "2026-11-05",
+        "ticker": "PSX",
+        "side": "SELL",
+        "shares": 10,
+        "price": 261.5,
+        "value": 2615.0,
+        "cost": 1.31,
+        "realized_pnl": -147.0,
+        "reason": "停損觸發（收盤 259.63 ≤ 267.00）",
+        "ref": "stop"
+      }
+    ],
+    "pending": [],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-05",
+      "days": 15,
+      "nav": 85884.97,
+      "total_return": -0.14115029999999995,
+      "ret_1d": -0.08141970839651236,
+      "max_drawdown": -0.14115029999999995,
+      "current_drawdown": -0.14115029999999995,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.03963309999999998,
+      "excess_return": -0.10151719999999997
+    },
+    "stats": {
+      "n_trades": 10,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 49.150000000000006,
+      "turnover": null
+    },
+    "weights": {
+      "MU": 0.08406930643950704,
+      "MPC": 0.09665299780188329,
+      "DELL": 0.0848685140336533,
+      "VLO": 0.10223849307092236,
+      "CRL": 0.09840533626099118,
+      "PSX": 0.10067418555509314,
+      "ILMN": 0.10171744412835435,
+      "MRNA": 0.12370313285881335,
+      "EXPD": 0.10775609954405893,
+      "MRVL": 0.08085931531999242
+    },
+    "cash_weight": 0.01905517577755456,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]
