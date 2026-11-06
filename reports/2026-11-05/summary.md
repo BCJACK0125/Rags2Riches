@@ -22,12 +22,6 @@
 
 Sharpe 等比率需累積至少 20 個交易日才會顯示。
 
-### AI 基金：今日開盤成交
-
-| 代號 | 買賣 | 股數 | 價格 | 金額 | 已實現損益 | 理由 |
-|---|---|---:|---:|---:|---:|---|
-| PSX | SELL | 10 | 261.50 | $2,615 | $-147 | 停損觸發（收盤 259.63 ≤ 267.00） |
-
 ## 記憶與待辦
 
 **觀察名單觸發**
@@ -116,4 +110,4 @@ Sharpe 等比率需累積至少 20 個交易日才會顯示。
 - ML 分數：無法取得（could not download output of imbcjack/rags2riches-ml: Traceback (most recent call last): File "<frozen runpy>", line 189, in _run_module_as_main File "<frozen runpy>", line 148, in _get_module_details）
 
 ---
-產生時間：2026-11-06 02:42 UTC
+產生時間：2026-11-06 07:07 UTC

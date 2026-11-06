@@ -37,20 +37,7 @@
       "SPY": 0.19426569977243002
     },
     "cash_weight": 0.8057343265097054,
-    "fills": [
-      {
-        "date": "2026-11-05",
-        "ticker": "PSX",
-        "side": "SELL",
-        "shares": 10,
-        "price": 261.5,
-        "value": 2615.0,
-        "cost": 1.31,
-        "realized_pnl": -147.0,
-        "reason": "停損觸發（收盤 259.63 ≤ 267.00）",
-        "ref": "stop"
-      }
-    ],
+    "fills": [],
     "pending": [],
     "inception": "2026-10-16"
   },

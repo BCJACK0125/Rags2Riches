@@ -1,0 +1,205 @@
+{
+ "fired": [
+  {
+   "id": "w-3293ef",
+   "ticker": "CRWD",
+   "added": "2026-10-30",
+   "reason": "若股價回測SMA50(240.25)附近獲得有效支撐且RSI降溫至40-50區間並企穩，或財報後營益率明確轉正伴隨估值消化，可重新評估多方佈局",
+   "triggers": [
+    {
+     "type": "price_below",
+     "value": 236.8
+    },
+    {
+     "type": "price_above",
+     "value": 278.86
+    },
+    {
+     "type": "date",
+     "value": "2026-12-01"
+    }
+   ],
+   "expires": null,
+   "status": "triggered",
+   "source": "研究主管",
+   "triggered": "2026-11-05",
+   "trigger_note": "收盤 217.20 ≤ 236.80"
+  },
+  {
+   "id": "w-635728",
+   "ticker": "ILMN",
+   "added": "2026-10-30",
+   "reason": "若股價跌破219.4支撐且基本面沒有進一步惡化，可留意超跌反彈機會；或站穩250以上確認止跌訊號",
+   "triggers": [
+    {
+     "type": "price_below",
+     "value": 219.4
+    },
+    {
+     "type": "price_above",
+     "value": 250.0
+    },
+    {
+     "type": "date",
+     "value": "2026-11-15"
+    }
+   ],
+   "expires": null,
+   "status": "triggered",
+   "source": "研究主管",
+   "triggered": "2026-11-05",
+   "trigger_note": "收盤 208.00 ≤ 219.40"
+  },
+  {
+   "id": "w-3a7ce5",
+   "ticker": "VLO",
+   "added": "2026-10-30",
+   "reason": "若站穩SMA20上方顯示動能反轉，或跌破365出現真正超賣修正後止穩，可重新評估進場",
+   "triggers": [
+    {
+     "type": "price_below",
+     "value": 365.0
+    },
+    {
+     "type": "price_above",
+     "value": 413.86
+    },
+    {
+     "type": "date",
+     "value": "2026-11-10"
+    }
+   ],
+   "expires": null,
+   "status": "triggered",
+   "source": "研究主管",
+   "triggered": "2026-11-05",
+   "trigger_note": "收盤 351.23 ≤ 365.00"
+  }
+ ],
+ "due": [
+  {
+   "id": "t-d26507",
+   "created": "2026-10-16",
+   "due": "2026-11-03",
+   "task": "MPC財報後檢視：若回測支撐且基本面無虞，評估小倉位逢低介入",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-30c98c",
+   "created": "2026-10-22",
+   "due": "2026-11-05",
+   "task": "檢視市場廣度指標是否回升（非0%）及VIX是否回落至15以下，評估是否重新建立個股部位",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-7934a8",
+   "created": "2026-10-26",
+   "due": "2026-11-05",
+   "task": "檢視10/29-11/3財報季結果（ILMN、INTC、MPC、MRNA、CRL），確認INTC（已出清轉watchlist）與CRL（降至1%觀察）財報後是否符合重新納入/加碼組合之條件，以及其餘避開部位的重新評估條件",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-1a0062",
+   "created": "2026-10-27",
+   "due": "2026-11-03",
+   "task": "檢視AMD（已降至2%）與MPC財報反應，依停損/停利調整部位",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-32f289",
+   "created": "2026-10-28",
+   "due": "2026-11-03",
+   "task": "AMD與MPC財報公布，檢視是否觸及stop/target並決定部位去留",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-038ce8",
+   "created": "2026-10-28",
+   "due": "2026-11-04",
+   "task": "追蹤市場廣度指標（50日/200日均線上股票比例）是否回升，作為重新布局個股的前提條件",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-6f9723",
+   "created": "2026-10-29",
+   "due": "2026-11-03",
+   "task": "檢視AMD、MPC、RVTY財報結果，依既有停損/目標與watchlist條件重新評估部位",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-22296e",
+   "created": "2026-10-29",
+   "due": "2026-11-04",
+   "task": "檢視CRL財報與PSX技術面：若確認守穩SMA50(263.44)則評估加碼至max_weight 5%；若確認跌破則減碼至2%或出場，不在技術面未明時提前調整",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-5e0103",
+   "created": "2026-10-30",
+   "due": "2026-11-03",
+   "task": "檢視MPC財報結果，若站穩20日線且獲利未惡化可評估逢低介入，否則維持avoid",
+   "status": "open",
+   "source": "CIO"
+  },
+  {
+   "id": "t-2b057a",
+   "created": "2026-10-30",
+   "due": "2026-11-04",
+   "task": "檢視APA、CRL財報反應，確認是否觸發停損或轉機訊號",
+   "status": "open",
+   "source": "CIO"
+  }
+ ],
+ "resolved": [
+  {
+   "id": "p-7e4987",
+   "date": "2026-10-27",
+   "ticker": "ILMN",
+   "rating": "avoid",
+   "direction": "down",
+   "conviction": 2,
+   "horizon_days": 7,
+   "entry_price": 279.47,
+   "target_price": 262.0,
+   "stop_price": 252.51,
+   "thesis": "財報(10/29)前估值與獲利成長嚴重脫鉤，技術面雖強但量能不足且乖離過大，風險報酬比不佳，應觀望至財報後確認獲利是否止跌。",
+   "status": "resolved",
+   "resolve_date": "2026-11-05",
+   "exit_price": 208.0,
+   "return": -0.2557,
+   "bench_return": -0.0476,
+   "excess_return": -0.2081,
+   "hit": true,
+   "source": "manager"
+  },
+  {
+   "id": "p-b63a35",
+   "date": "2026-10-27",
+   "ticker": "ILMN",
+   "rating": "avoid",
+   "direction": "down",
+   "conviction": 3,
+   "horizon_days": 7,
+   "entry_price": 279.47,
+   "target_price": NaN,
+   "stop_price": NaN,
+   "thesis": "大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",
+   "status": "resolved",
+   "resolve_date": "2026-11-05",
+   "exit_price": 208.0,
+   "return": -0.2557,
+   "bench_return": -0.0476,
+   "excess_return": -0.2081,
+   "hit": true,
+   "source": "panel"
+  }
+ ]
+}

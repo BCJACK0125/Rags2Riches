@@ -1,0 +1,105 @@
+{
+ "session": "2026-11-05",
+ "indexes": {
+  "SPY": {
+   "close": 733.0,
+   "ret_1d": -0.0441,
+   "ret_5d": -0.0473,
+   "ret_1m": -0.0569,
+   "ret_3m": -0.0497,
+   "gap_to_sma200": 0.0077,
+   "pct_from_52w_high": -0.0592
+  },
+  "QQQ": {
+   "close": 647.05,
+   "ret_1d": -0.0649,
+   "ret_5d": -0.0955,
+   "ret_1m": -0.1461,
+   "ret_3m": -0.1042,
+   "gap_to_sma200": -0.0479,
+   "pct_from_52w_high": -0.1482
+  }
+ },
+ "breadth": {
+  "pct_above_50d": 0.616,
+  "pct_above_200d": 0.597,
+  "pct_up_1m": 0.693,
+  "pct_within_5pct_of_52w_high": 0.266,
+  "pct_20pct_below_52w_high": 0.336,
+  "n": 518
+ },
+ "sectors": {
+  "Consumer Staples": {
+   "n": 34,
+   "median_ret_1m": 0.1389,
+   "median_ret_3m": 0.0631
+  },
+  "Consumer Discretionary": {
+   "n": 47,
+   "median_ret_1m": 0.1344,
+   "median_ret_3m": 0.0038
+  },
+  "Real Estate": {
+   "n": 30,
+   "median_ret_1m": 0.104,
+   "median_ret_3m": -0.039
+  },
+  "Materials": {
+   "n": 24,
+   "median_ret_1m": 0.0973,
+   "median_ret_3m": -0.0086
+  },
+  "Health Care": {
+   "n": 60,
+   "median_ret_1m": 0.0898,
+   "median_ret_3m": 0.1151
+  },
+  "Utilities": {
+   "n": 31,
+   "median_ret_1m": 0.0885,
+   "median_ret_3m": 0.0237
+  },
+  "Financials": {
+   "n": 76,
+   "median_ret_1m": 0.0809,
+   "median_ret_3m": -0.0245
+  },
+  "Industrials": {
+   "n": 83,
+   "median_ret_1m": 0.0597,
+   "median_ret_3m": -0.051
+  },
+  "Communication Services": {
+   "n": 22,
+   "median_ret_1m": -0.0094,
+   "median_ret_3m": -0.0366
+  },
+  "Energy": {
+   "n": 21,
+   "median_ret_1m": -0.0315,
+   "median_ret_3m": 0.0092
+  },
+  "Information Technology": {
+   "n": 75,
+   "median_ret_1m": -0.1846,
+   "median_ret_3m": -0.1518
+  },
+  "Unknown": {
+   "n": 15,
+   "median_ret_1m": -0.2151,
+   "median_ret_3m": -0.1896
+  }
+ },
+ "vix": {
+  "last": 28.18,
+  "chg_5d": 10.98,
+  "chg_1m": 13.1,
+  "pct_of_6m_range": 1.0
+ },
+ "us10y_pct": {
+  "last": 4.84,
+  "chg_5d": -0.15,
+  "chg_1m": -0.44,
+  "pct_of_6m_range": 0.5
+ }
+}
