@@ -110,4 +110,4 @@ Sharpe 等比率需累積至少 20 個交易日才會顯示。
 - ML 分數：無法取得（could not download output of imbcjack/rags2riches-ml: Traceback (most recent call last): File "<frozen runpy>", line 189, in _run_module_as_main File "<frozen runpy>", line 148, in _get_module_details）
 
 ---
-產生時間：2026-11-06 09:39 UTC
+產生時間：2026-11-06 12:25 UTC
