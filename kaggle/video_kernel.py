@@ -172,7 +172,9 @@ def render(props):
     if sh("npm ci --no-audit --no-fund", cwd=video, timeout=900)[0]:
         return False
     sh("npx remotion browser ensure", cwd=video, timeout=600)
-    json.dump(props, open(f"{video}/props.json", "w", encoding="utf-8"), ensure_ascii=False)
+    # 先把輸出改成嚴格模式，讓程式直接指出是否有非標準數值
+    # json.dump(props, open(f"{video}/props.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(props, open(props_path, "w", encoding="utf-8"), ensure_ascii=False, allow_nan=False)
     t = time.time()
     rc, o = sh(f"npx remotion render Daily out/daily.mp4 --props=props.json --concurrency={os.cpu_count()} --log=info",
                cwd=video, timeout=4500)
