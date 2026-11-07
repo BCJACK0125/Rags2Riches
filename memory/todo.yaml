@@ -19,8 +19,10 @@
   created: '2026-10-16'
   due: '2026-11-03'
   task: MPC財報後檢視：若回測支撐且基本面無虞，評估小倉位逢低介入
-  status: open
+  status: done
   source: CIO
+  done_note: MPC財報後技術面仍未止穩，維持觀望，不介入
+  done: '2026-11-06'
 - id: t-45a39c
   created: '2026-10-16'
   due: '2026-11-27'
@@ -63,8 +65,10 @@
   created: '2026-10-22'
   due: '2026-11-05'
   task: 檢視市場廣度指標是否回升（非0%）及VIX是否回落至15以下，評估是否重新建立個股部位
-  status: open
+  status: done
   source: CIO
+  done_note: 廣度57%高於200MA尚可，但VIX仍25.64高於15門檻，暫不重新建立個股部位
+  done: '2026-11-06'
 - id: t-f9d724
   created: '2026-10-22'
   due: '2026-11-15'
@@ -83,8 +87,10 @@
   created: '2026-10-26'
   due: '2026-11-05'
   task: 檢視10/29-11/3財報季結果（ILMN、INTC、MPC、MRNA、CRL），確認INTC（已出清轉watchlist）與CRL（降至1%觀察）財報後是否符合重新納入/加碼組合之條件，以及其餘避開部位的重新評估條件
-  status: open
+  status: done
   source: CIO
+  done_note: 已檢視MPC/MRNA/CRL財報結果，均維持hold觀望，未達加碼條件
+  done: '2026-11-06'
 - id: t-6a2423
   created: '2026-10-26'
   due: '2026-11-27'
@@ -109,8 +115,10 @@
   created: '2026-10-27'
   due: '2026-11-03'
   task: 檢視AMD（已降至2%）與MPC財報反應，依停損/停利調整部位
-  status: open
+  status: done
   source: CIO
+  done_note: AMD財報後暴漲但均線空頭未解，MPC未站穩支撐，維持觀望
+  done: '2026-11-06'
 - id: t-95fef2
   created: '2026-10-27'
   due: '2026-11-20'
@@ -129,38 +137,50 @@
   created: '2026-10-28'
   due: '2026-11-03'
   task: AMD與MPC財報公布，檢視是否觸及stop/target並決定部位去留
-  status: open
+  status: done
   source: CIO
+  done_note: AMD/MPC均未觸及停損/停利，維持觀望不持倉
+  done: '2026-11-06'
 - id: t-038ce8
   created: '2026-10-28'
   due: '2026-11-04'
   task: 追蹤市場廣度指標（50日/200日均線上股票比例）是否回升，作為重新布局個股的前提條件
-  status: open
+  status: done
   source: CIO
+  done_note: 廣度指標57%，優於全面崩壞但科技股持續弱勢，暫不改變現金水位
+  done: '2026-11-06'
 - id: t-d9964f
   created: '2026-10-28'
   due: '2026-11-06'
   task: LITE財報與併購傳聞結果確認，依watchlist決定是否建倉
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無LITE新研究資料，暫移出觀察名單待後續重新評估
+  done: '2026-11-06'
 - id: t-6f9723
   created: '2026-10-29'
   due: '2026-11-03'
   task: 檢視AMD、MPC、RVTY財報結果，依既有停損/目標與watchlist條件重新評估部位
-  status: open
+  status: done
   source: CIO
+  done_note: AMD/MPC/RVTY財報後均維持hold，未達進場條件
+  done: '2026-11-06'
 - id: t-22296e
   created: '2026-10-29'
   due: '2026-11-04'
   task: 檢視CRL財報與PSX技術面：若確認守穩SMA50(263.44)則評估加碼至max_weight 5%；若確認跌破則減碼至2%或出場，不在技術面未明時提前調整
-  status: open
+  status: done
   source: CIO
+  done_note: CRL與PSX均未確認止穩，維持2-3%極低觀察水位，不加碼
+  done: '2026-11-06'
 - id: t-81dd55
   created: '2026-10-29'
   due: '2026-11-06'
   task: 檢視MRNA與LITE財報結果，確認是否觸發watchlist條件
-  status: open
+  status: done
   source: CIO
+  done_note: MRNA財報利多已反映估值泡沫化，維持hold觀望；LITE無新資料
+  done: '2026-11-06'
 - id: t-ba7f10
   created: '2026-10-29'
   due: '2026-11-07'
@@ -171,23 +191,53 @@
   created: '2026-10-30'
   due: '2026-11-03'
   task: 檢視MPC財報結果，若站穩20日線且獲利未惡化可評估逢低介入，否則維持avoid
-  status: open
+  status: done
   source: CIO
+  done_note: MPC未站穩20日線，維持avoid/觀望
+  done: '2026-11-06'
 - id: t-2b057a
   created: '2026-10-30'
   due: '2026-11-04'
   task: 檢視APA、CRL財報反應，確認是否觸發停損或轉機訊號
-  status: open
+  status: done
   source: CIO
+  done_note: APA與CRL均未觸發明確轉機訊號，維持低水位觀察
+  done: '2026-11-06'
 - id: t-9af86b
   created: '2026-10-30'
   due: '2026-11-06'
   task: 檢視MRNA財報(RSV/流感數據)結果，決定是否解除avoid評等
-  status: open
+  status: done
   source: CIO
+  done_note: MRNA維持hold評等，估值風險高於報酬潛力，不解除保守立場
+  done: '2026-11-06'
 - id: t-e0d893
   created: '2026-10-30'
   due: '2026-11-24'
   task: 檢視DELL財報，確認毛利率與訂單能見度，決定是否重新建倉
+  status: open
+  source: CIO
+- id: t-f64150
+  created: '2026-11-06'
+  due: '2026-11-24'
+  task: DELL 財報前重新研究，評估技術結構與毛利率/訂單是否轉佳，決定是否納入組合
+  status: open
+  source: CIO
+- id: t-9266c1
+  created: '2026-11-06'
+  due: '2026-11-10'
+  task: 檢視AMD是否站回548(SMA50)，依watchlist w-0a8023條件決定是否加碼
+  status: open
+  source: CIO
+- id: t-8cee1e
+  created: '2026-11-06'
+  due: '2026-11-13'
+  task: 檢視VIX是否回落至20以下及科技股止穩訊號，評估逐步恢復個股部位、降低現金水位
+  status: open
+  source: CIO
+- id: t-1e5a1e
+  created: '2026-11-06'
+  due: '2026-11-10'
+  task: 每日監控SPY是否失守200日均線；若失守，啟動防禦升級機制，將SPY權重下修至約10%、現金提升至90%
   status: open
   source: CIO

@@ -2,5 +2,14 @@
   "cash": 79044.7532,
   "inception": "2026-10-16",
   "last_rebalance": null,
-  "pending": null
+  "pending": {
+    "decided": "2026-11-06",
+    "targets": {
+      "SPY": {
+        "weight": 0.195,
+        "reason": "維持核心大盤部位取代閒置現金；SPY 技術面仍優於科技股，作為風險趨避環境下的穩健曝險來源，權重變動 <2% 不做調整以避免無謂交易成本。"
+      }
+    },
+    "ref": "reports/2026-11-06/summary.md"
+  }
 }

@@ -786,7 +786,7 @@
   - type: price_below
     value: 402.45
   expires: '2026-11-30'
-  status: triggered
+  status: removed
   source: CIO
   triggered: '2026-11-03'
   trigger_note: 收盤 449.27 ≥ 447.00
@@ -958,7 +958,7 @@
   - type: date
     value: '2026-11-06'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-02'
   trigger_note: 收盤 684.40 ≤ 840.00
@@ -972,7 +972,7 @@
   - type: date
     value: '2026-11-04'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-02'
   trigger_note: 收盤 151.60 ≤ 156.22
@@ -1042,7 +1042,7 @@
   - type: date
     value: '2026-12-01'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-05'
   trigger_note: 收盤 217.20 ≤ 236.80
@@ -1086,7 +1086,7 @@
   - type: date
     value: '2026-11-15'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-05'
   trigger_note: 收盤 208.00 ≤ 219.40
@@ -1102,7 +1102,7 @@
   - type: date
     value: '2026-12-23'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-02'
   trigger_note: 收盤 833.59 ≤ 856.00
@@ -1118,7 +1118,7 @@
   - type: date
     value: '2026-11-04'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-04'
   trigger_note: 收盤 392.68 ≤ 410.00；到達日期 2026-11-04
@@ -1134,7 +1134,7 @@
   - type: date
     value: '2026-11-10'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-05'
   trigger_note: 收盤 351.23 ≤ 365.00
@@ -1150,7 +1150,7 @@
   - type: date
     value: '2026-11-07'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-04'
   trigger_note: 收盤 258.38 ≥ 245.81
@@ -1166,7 +1166,7 @@
   - type: date
     value: '2026-11-04'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-04'
   trigger_note: 收盤 326.29 ≤ 330.00；到達日期 2026-11-04
@@ -1182,7 +1182,7 @@
   - type: date
     value: '2026-11-05'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-02'
   trigger_note: 收盤 48.82 ≤ 50.00
@@ -1198,7 +1198,7 @@
   - type: date
     value: '2026-12-01'
   expires: null
-  status: triggered
+  status: removed
   source: 研究主管
   triggered: '2026-11-02'
   trigger_note: 收盤 171.41 ≤ 182.55
@@ -1214,7 +1214,7 @@
   - type: date
     value: '2026-11-24'
   expires: '2026-12-01'
-  status: triggered
+  status: removed
   source: CIO
   triggered: '2026-11-04'
   trigger_note: 收盤 372.36 ≤ 388.00
@@ -1228,5 +1228,243 @@
   - type: date
     value: '2026-11-10'
   expires: '2026-11-30'
+  status: replaced
+  source: CIO
+- id: w-6ded7f
+  ticker: MPC
+  added: '2026-11-06'
+  reason: 若股價站穩400以上且MACD轉為收斂/翻正，顯示下跌動能緩解，可考慮逢低介入；若跌破345確認支撐失守則應避開等待200日線附近再評估
+  triggers:
+  - type: price_below
+    value: 345
+  - type: price_above
+    value: 400
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-c15c31
+  ticker: VLO
+  added: '2026-11-06'
+  reason: 若股價跌破341.7支撐後出現止穩訊號，或站穩SMA20顯示動能反轉，可重新評估進場
+  triggers:
+  - type: price_below
+    value: 335.0
+  - type: price_above
+    value: 365.0
+  - type: date
+    value: '2026-11-20'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-1934ff
+  ticker: MRNA
+  added: '2026-11-06'
+  reason: 若股價跌破SMA20支撐(224.85)或觸及ATR停損位(230.5)，確認動能衰竭轉為偏空；若站穩並有效突破258.38新高且乖離率收斂，可重新評估偏多介入
+  triggers:
+  - type: price_below
+    value: 224.85
+  - type: price_above
+    value: 258.38
+  - type: date
+    value: '2026-11-20'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-bbc4e6
+  ticker: PSX
+  added: '2026-11-06'
+  reason: 若股價於240心理關卡附近止跌並重新站上SMA20(279)，或MACD柱狀體收斂顯示賣壓減緩，可重新評估加碼買進；若跌破228.5停損則應確認趨勢轉空，避免接刀。
+  triggers:
+  - type: price_below
+    value: 228.5
+  - type: price_above
+    value: 268.16
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-20cb9f
+  ticker: RVTY
+  added: '2026-11-06'
+  reason: 若股價站穩157(20日線)且量能延續，顯示買盤重新主導，可重新評估買入；若跌破150.8支撐，則技術面轉弱風險加大，應避開
+  triggers:
+  - type: price_below
+    value: 150.8
+  - type: price_above
+    value: 157.0
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-bdd31c
+  ticker: CRL
+  added: '2026-11-06'
+  reason: 若股價站穩350以上且搭配獲利能力改善（淨利率/ROE回升）訊號，可重新評估轉偏多；若跌破313前低且伴隨基本面進一步惡化，應轉為規避
+  triggers:
+  - type: price_below
+    value: 313.0
+  - type: price_above
+    value: 359.4
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-63693f
+  ticker: APA
+  added: '2026-11-06'
+  reason: 若股價回測支撐後止穩並站回43.48以上伴隨量縮，或突破49確認反彈動能，可重新評估買進；若跌破42則確認弱勢，應避開
+  triggers:
+  - type: price_below
+    value: 42.0
+  - type: price_above
+    value: 49.0
+  - type: date
+    value: '2026-12-05'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-afa411
+  ticker: AMD
+  added: '2026-11-06'
+  reason: 若股價站穩504.8且20日均線轉為上升，顯示資金回流確立反轉；或回測200日線416企穩不破，可重新評估逢低布局
+  triggers:
+  - type: price_below
+    value: 404.0
+  - type: price_above
+    value: 504.8
+  - type: date
+    value: '2026-11-20'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-67e718
+  ticker: MU
+  added: '2026-11-06'
+  reason: 若股價在656-690區間止穩量縮、或站回757(SMA200)確立反轉動能，或財報後確認AI需求無虞，可重新評估買進；跌破631則確認弱勢結構延續
+  triggers:
+  - type: price_below
+    value: 631
+  - type: price_above
+    value: 757
+  - type: date
+    value: '2026-12-23'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-deb3f1
+  ticker: MPC
+  added: '2026-11-06'
+  reason: 技術面未止穩，觀察跌破345停損或站穩400目標區
+  triggers:
+  - type: price_below
+    value: 345
+  - type: price_above
+    value: 400
+  expires: '2026-12-06'
+  status: active
+  source: CIO
+- id: w-9ba016
+  ticker: VLO
+  added: '2026-11-06'
+  reason: 監管利空技術性潰散未止穩，觀察進一步破位或站穩反轉訊號
+  triggers:
+  - type: price_below
+    value: 320
+  - type: price_above
+    value: 365
+  expires: '2026-12-06'
+  status: active
+  source: CIO
+- id: w-ab869e
+  ticker: MRNA
+  added: '2026-11-06'
+  reason: 估值泡沫化風險高，股價乖離均線達177%屬極端情緒推升，觀察跌破230.5停損或突破258.38高點動能延續方可重新評估
+  triggers:
+  - type: price_below
+    value: 230.5
+  - type: price_above
+    value: 258.38
+  expires: '2026-11-20'
+  status: active
+  source: CIO
+- id: w-f055db
+  ticker: CRL
+  added: '2026-11-06'
+  reason: 財報利多被實驗鼠需求疑慮抵銷，觀察313支撐或359壓力突破
+  triggers:
+  - type: price_below
+    value: 313
+  - type: price_above
+    value: 359
+  expires: '2026-12-06'
+  status: active
+  source: CIO
+- id: w-d62d05
+  ticker: APA
+  added: '2026-11-06'
+  reason: 基本面便宜但技術破位，觀察42停損或48.5目標突破
+  triggers:
+  - type: price_below
+    value: 42
+  - type: price_above
+    value: 48.5
+  expires: '2026-11-21'
+  status: active
+  source: CIO
+- id: w-01f4de
+  ticker: RVTY
+  added: '2026-11-06'
+  reason: PEG便宜(0.73)且醫療板塊資金輪動具優勢，但短線未確認止穩，須待站回157元確認動能後才建立基本部位，不宜搶跑；觀察146.5停損
+  triggers:
+  - type: price_below
+    value: 146.5
+  - type: price_above
+    value: 157
+  expires: '2026-12-06'
+  status: active
+  source: CIO
+- id: w-984e54
+  ticker: MU
+  added: '2026-11-06'
+  reason: 估值便宜但結構性破壞未解，觀察631停損或728目標突破
+  triggers:
+  - type: price_below
+    value: 631
+  - type: price_above
+    value: 728
+  expires: '2026-12-06'
+  status: active
+  source: CIO
+- id: w-b4bf9b
+  ticker: PSX
+  added: '2026-11-06'
+  reason: 自由落體修正未止穩，能源股估值具吸引力但入場等同接刀，觀察228.5停損或262目標突破後再分批布局
+  triggers:
+  - type: price_below
+    value: 228.5
+  - type: price_above
+    value: 262
+  expires: '2026-12-06'
+  status: active
+  source: CIO
+- id: w-6d80c4
+  ticker: AMD
+  added: '2026-11-06'
+  reason: 財報後暴漲但均線空頭排列未解，觀察404停損或490目標突破
+  triggers:
+  - type: price_below
+    value: 404
+  - type: price_above
+    value: 490
+  expires: '2026-11-21'
+  status: active
+  source: CIO
+- id: w-3b56b3
+  ticker: CPAY
+  added: '2026-11-06'
+  reason: 財報動能強且為研究結論唯一Buy評等，但RSI達76嚴重超買、債務權益比高達306%，信用環境波動下回撤風險高，須待回檔至425支撐確認或突破478動能延續後再評估進場，不宜因單一Buy評等搶進
+  triggers:
+  - type: price_below
+    value: 425
+  - type: price_above
+    value: 478
+  expires: '2026-12-06'
   status: active
   source: CIO
