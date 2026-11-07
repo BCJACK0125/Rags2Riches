@@ -7,4 +7,5 @@ markdown>=3.6
 lxml>=5.0
 requests>=2.32
 kaggle>=2.0
+six>=1.16.0
 matplotlib>=3.8
