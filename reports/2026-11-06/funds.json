@@ -1,0 +1,156 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-06",
+      "days": 16,
+      "nav": 98162.29,
+      "total_return": -0.018377100000000035,
+      "ret_1d": 0.0006069146889358112,
+      "max_drawdown": -0.018972499999999948,
+      "current_drawdown": -0.018377100000000035,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.03663280000000002,
+      "excess_return": 0.018255699999999986
+    },
+    "stats": {
+      "n_trades": 19,
+      "n_closed": 9,
+      "win_rate": 0.2222222222222222,
+      "avg_win": 82.32,
+      "avg_loss": -158.4085714285714,
+      "realized_pnl": -944.22,
+      "costs": 32.0,
+      "turnover": null
+    },
+    "weights": {
+      "SPY": 0.1947544104437446
+    },
+    "cash_weight": 0.8052456111201156,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-06",
+      "days": 16,
+      "nav": 87100.44,
+      "total_return": -0.1289956,
+      "ret_1d": 0.014152301619247298,
+      "max_drawdown": -0.14115029999999995,
+      "current_drawdown": -0.1289956,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.03663280000000002,
+      "excess_return": -0.09236279999999997
+    },
+    "stats": {
+      "n_trades": 10,
+      "n_closed": 0,
+      "win_rate": null,
+      "avg_win": null,
+      "avg_loss": null,
+      "realized_pnl": 0.0,
+      "costs": 49.150000000000006,
+      "turnover": null
+    },
+    "weights": {
+      "MU": NaN,
+      "MPC": NaN,
+      "DELL": NaN,
+      "VLO": NaN,
+      "CRL": NaN,
+      "PSX": NaN,
+      "ILMN": NaN,
+      "MRNA": NaN,
+      "EXPD": NaN,
+      "MRVL": NaN
+    },
+    "cash_weight": 0.01878926443999594,
+    "fills": [],
+    "pending": [
+      {
+        "ticker": "RVTY",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #3"
+      },
+      {
+        "ticker": "APA",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #5"
+      },
+      {
+        "ticker": "AMD",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #7"
+      },
+      {
+        "ticker": "CPAY",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #8"
+      },
+      {
+        "ticker": "KDP",
+        "from": 0.0,
+        "to": 0.1,
+        "reason": "量化排名 #11"
+      },
+      {
+        "ticker": "MU",
+        "from": NaN,
+        "to": 0.0,
+        "reason": "不在目標組合"
+      },
+      {
+        "ticker": "DELL",
+        "from": NaN,
+        "to": 0.0,
+        "reason": "不在目標組合"
+      },
+      {
+        "ticker": "PSX",
+        "from": NaN,
+        "to": 0.0,
+        "reason": "不在目標組合"
+      },
+      {
+        "ticker": "MRNA",
+        "from": NaN,
+        "to": 0.0,
+        "reason": "不在目標組合"
+      },
+      {
+        "ticker": "MRVL",
+        "from": NaN,
+        "to": 0.0,
+        "reason": "不在目標組合"
+      }
+    ],
+    "inception": "2026-10-16"
+  }
+]

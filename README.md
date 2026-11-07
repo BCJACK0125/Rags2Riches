@@ -4,13 +4,13 @@
 
 > 僅供研究與紙上交易，不構成投資建議。
 
-## 基金績效（更新至 2026-11-05，成立 2026-10-16）
+## 基金績效（更新至 2026-11-06，成立 2026-10-16）
 
 | 基金 | 淨值 | 成立以來 | 超額報酬 | 最大回撤 | Sharpe | Beta | 勝率 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| AI 基金 | $98,103 | -1.9% | +2.1% | -1.9% | — | — | 22.2% |
-| 純量化基金 | $85,885 | -14.1% | -10.2% | -14.1% | — | — | — |
-| SPY | — | -4.0% | — | — | — | 1.00 | — |
+| AI 基金 | $98,162 | -1.8% | +1.8% | -1.9% | — | — | 22.2% |
+| 純量化基金 | $87,100 | -12.9% | -9.2% | -14.1% | — | — | — |
+| SPY | — | -3.7% | — | — | — | 1.00 | — |
 
 ![淨值與回撤](reports/dashboard/nav.png)
 
@@ -18,11 +18,11 @@
 
 **AI 基金**：SPY 19%
 
-**純量化基金**：MRNA 12%、EXPD 11%、VLO 10%、ILMN 10%、PSX 10%、CRL 10%、MPC 10%、DELL 8%、MU 8%、MRVL 8%
+**純量化基金**：MU nan%、MPC nan%、DELL nan%、VLO nan%、CRL nan%、PSX nan%、ILMN nan%、MRNA nan%、EXPD nan%、MRVL nan%
 
 ## 連結
 
-- [最新每日報告](reports/2026-11-05/summary.md)
+- [最新每日報告](reports/2026-11-06/summary.md)
 - [待辦事項](memory/todo.md) · [觀察名單](memory/watchlist.yaml) · [教訓](memory/lessons.md)
 - [致投資人信](reports/monthly/) · [因子挖掘](reports/factor_mining/) · [交易紀錄](fund/ai/ledger.csv)
 - [設定與機密](docs/SETUP.md)
