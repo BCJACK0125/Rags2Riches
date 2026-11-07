@@ -1,82 +1,82 @@
 {
   "session": "2026-11-06",
-  "generated": "2026-11-07 02:10 UTC",
+  "generated": "2026-11-07 06:20 UTC",
   "stage": "quant_screen",
   "picks": [
     {
       "ticker": "MPC",
       "rank": 1,
-      "score": 1.4891
+      "score": 1.1392
     },
     {
       "ticker": "VLO",
       "rank": 2,
-      "score": 1.3503
+      "score": 1.1079
+    },
+    {
+      "ticker": "MRNA",
+      "rank": 3,
+      "score": 1.0217
+    },
+    {
+      "ticker": "PSX",
+      "rank": 4,
+      "score": 0.9428
     },
     {
       "ticker": "RVTY",
-      "rank": 3,
-      "score": 1.1872
+      "rank": 5,
+      "score": 0.8464
     },
     {
       "ticker": "CRL",
-      "rank": 4,
-      "score": 1.1061
+      "rank": 6,
+      "score": 0.824
     },
     {
       "ticker": "APA",
-      "rank": 5,
-      "score": 1.0881
-    },
-    {
-      "ticker": "VTRS",
-      "rank": 6,
-      "score": 0.9685
+      "rank": 7,
+      "score": 0.7402
     },
     {
       "ticker": "AMD",
-      "rank": 7,
-      "score": 0.9245
+      "rank": 8,
+      "score": 0.713
     },
     {
       "ticker": "CPAY",
-      "rank": 8,
-      "score": 0.9174
-    },
-    {
-      "ticker": "ILMN",
       "rank": 9,
-      "score": 0.8364
+      "score": 0.6781
     },
     {
-      "ticker": "BDX",
+      "ticker": "MU",
       "rank": 10,
-      "score": 0.8008
+      "score": 0.6732
+    },
+    {
+      "ticker": "VTRS",
+      "rank": 11,
+      "score": 0.6541
+    },
+    {
+      "ticker": "HPE",
+      "rank": 12,
+      "score": 0.6421
     },
     {
       "ticker": "KDP",
-      "rank": 11,
-      "score": 0.7789
-    },
-    {
-      "ticker": "CNC",
-      "rank": 12,
-      "score": 0.7751
-    },
-    {
-      "ticker": "HUM",
       "rank": 13,
-      "score": 0.743
+      "score": 0.5967
+    },
+    {
+      "ticker": "BDX",
+      "rank": 14,
+      "score": 0.592
     },
     {
       "ticker": "WST",
-      "rank": 14,
-      "score": 0.7413
-    },
-    {
-      "ticker": "HST",
       "rank": 15,
-      "score": 0.7091
+      "score": 0.5651
     }
   ]
 }

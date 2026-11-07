@@ -18,7 +18,7 @@
 
 **AI 基金**：SPY 19%
 
-**純量化基金**：MU nan%、MPC nan%、DELL nan%、VLO nan%、CRL nan%、PSX nan%、ILMN nan%、MRNA nan%、EXPD nan%、MRVL nan%
+**純量化基金**：MRNA 13%、CRL 10%、EXPD 10%、ILMN 10%、VLO 10%、PSX 10%、MPC 9%、MU 9%、DELL 9%、MRVL 8%
 
 ## 連結
 

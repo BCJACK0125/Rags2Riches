@@ -31,11 +31,11 @@ Sharpe 等比率需累積至少 20 個交易日才會顯示。
 | AMD | 0.0% | 10.0% | 量化排名 #7 |
 | CPAY | 0.0% | 10.0% | 量化排名 #8 |
 | KDP | 0.0% | 10.0% | 量化排名 #11 |
-| MU | — | 0.0% | 不在目標組合 |
-| DELL | — | 0.0% | 不在目標組合 |
-| PSX | — | 0.0% | 不在目標組合 |
-| MRNA | — | 0.0% | 不在目標組合 |
-| MRVL | — | 0.0% | 不在目標組合 |
+| MU | 8.6% | 0.0% | 不在目標組合 |
+| DELL | 8.6% | 0.0% | 不在目標組合 |
+| PSX | 9.8% | 0.0% | 不在目標組合 |
+| MRNA | 12.7% | 0.0% | 不在目標組合 |
+| MRVL | 8.4% | 0.0% | 不在目標組合 |
 
 ## 記憶與待辦
 
@@ -80,48 +80,48 @@ Sharpe 等比率需累積至少 20 個交易日才會顯示。
 
 ## 量化初篩 Top 30
 
-前 15 檔的產業分布：Health Care 8、Energy 3、Information Technology 1、Financials 1、Consumer Staples 1、Real Estate 1。
+前 15 檔的產業分布：Health Care 6、Energy 4、Information Technology 3、Financials 1、Consumer Staples 1。
 
 | # | 代號 | 公司 | 產業 | 分數 | 收盤 | 1 日 | 1 月 | 3 月 | 12-1 月 | 年化波動 | RSI |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | **MPC** | Marathon Petroleum | Energy | 1.49 | 372.74 | -1.2% | -19.6% | +16.7% | +153.0% | 40% | 30 |
-| 2 | **VLO** | Valero Energy | Energy | 1.35 | 346.45 | -1.4% | -21.9% | +10.0% | +166.4% | 42% | 31 |
-| 3 | **RVTY** | Revvity | Health Care | 1.19 | 155.11 | +2.8% | +2.0% | +33.8% | +64.7% | 43% | 51 |
-| 4 | **CRL** | Charles River Laboratories | Health Care | 1.11 | 337.52 | +7.8% | +13.3% | +21.8% | +77.7% | 48% | 54 |
-| 5 | **APA** | APA Corporation | Energy | 1.09 | 44.63 | +2.6% | -1.4% | +9.4% | +114.8% | 42% | 42 |
-| 6 | **VTRS** | Viatris | Health Care | 0.97 | 19.91 | +5.0% | +14.2% | +23.2% | +68.0% | 26% | 68 |
-| 7 | **AMD** | Advanced Micro Devices | Information Technology | 0.92 | 449.04 | +11.0% | -27.7% | -4.4% | +142.1% | 75% | 38 |
-| 8 | **CPAY** | Corpay | Financials | 0.92 | 455.16 | +1.8% | +13.2% | +13.5% | +53.6% | 25% | 76 |
-| 9 | **ILMN** | Illumina, Inc. | Health Care | 0.84 | 213.13 | +2.5% | -19.4% | +11.1% | +116.1% | 71% | 35 |
-| 10 | **BDX** | Becton Dickinson | Health Care | 0.80 | 211.88 | -0.8% | +15.9% | +18.6% | +35.1% | 25% | 75 |
-| 11 | **KDP** | Keurig Dr Pepper | Consumer Staples | 0.78 | 36.63 | -0.7% | +17.2% | +25.9% | +20.7% | 30% | 64 |
-| 12 | **CNC** | Centene Corporation | Health Care | 0.78 | 69.74 | -6.0% | +8.1% | +4.8% | +75.2% | 41% | 53 |
-| 13 | **HUM** | Humana | Health Care | 0.74 | 433.74 | +5.3% | +12.3% | +12.7% | +47.7% | 37% | 61 |
-| 14 | **WST** | West Pharmaceutical Services | Health Care | 0.74 | 399.81 | +1.9% | +10.1% | +13.5% | +28.5% | 22% | 58 |
-| 15 | **HST** | Host Hotels & Resorts | Real Estate | 0.71 | 24.62 | -0.0% | +9.2% | +9.6% | +50.1% | 22% | 53 |
-| 16 | **TXN** | Texas Instruments | Information Technology | 0.70 | 277.36 | -0.3% | -3.3% | -0.6% | +79.2% | 38% | 43 |
-| 17 | **COP** | ConocoPhillips | Energy | 0.70 | 136.27 | +0.6% | +1.6% | +11.5% | +57.8% | 32% | 43 |
-| 18 | **TRGP** | Targa Resources | Energy | 0.67 | 264.59 | -2.7% | -7.9% | -0.2% | +79.9% | 35% | 35 |
-| 19 | **EXPD** | Expeditors International | Industrials | 0.67 | 184.61 | -2.3% | -4.7% | +3.1% | +41.9% | 21% | 36 |
-| 20 | **GILD** | Gilead Sciences | Health Care | 0.65 | 166.89 | -0.4% | +13.5% | +26.1% | +23.0% | 28% | 60 |
-| 21 | **TGT** | Target Corporation | Consumer Staples | 0.65 | 158.41 | +0.3% | +2.4% | +5.0% | +75.1% | 32% | 54 |
-| 22 | **MRK** | Merck & Co. | Health Care | 0.64 | 146.73 | -0.1% | +3.1% | +12.7% | +73.7% | 37% | 51 |
-| 23 | **BIIB** | Biogen | Health Care | 0.63 | 248.35 | +1.8% | +13.7% | +19.9% | +42.4% | 30% | 57 |
-| 24 | **AAPL** | Apple Inc. | Information Technology | 0.62 | 342.37 | -0.5% | +0.6% | +11.1% | +26.5% | 22% | 50 |
-| 25 | **SWK** | Stanley Black & Decker | Industrials | 0.62 | 114.85 | -0.4% | +28.8% | +12.9% | +33.6% | 37% | 75 |
-| 26 | **MAR** | Marriott International | Consumer Discretionary | 0.62 | 416.47 | -0.2% | +15.3% | +19.8% | +28.6% | 22% | 69 |
-| 27 | **KO** | Coca-Cola Company (The) | Consumer Staples | 0.62 | 95.67 | -0.1% | +9.0% | +10.8% | +31.5% | 18% | 64 |
-| 28 | **GWW** | W. W. Grainger | Industrials | 0.58 | 1,440.70 | -0.7% | +13.6% | +11.0% | +32.9% | 23% | 67 |
-| 29 | **MO** | Altria | Consumer Staples | 0.57 | 76.12 | -1.9% | +6.6% | +18.0% | +33.4% | 23% | 59 |
-| 30 | **XOM** | ExxonMobil | Energy | 0.55 | 165.87 | +0.3% | -1.6% | +4.5% | +52.5% | 27% | 39 |
+| 1 | **MPC** | Marathon Petroleum | Energy | 1.14 | 372.74 | -1.2% | -19.6% | +16.7% | +153.0% | 40% | 30 |
+| 2 | **VLO** | Valero Energy | Energy | 1.11 | 346.45 | -1.4% | -21.9% | +10.0% | +166.4% | 42% | 31 |
+| 3 | **MRNA** | Moderna | Health Care | 1.02 | 254.19 | +5.3% | +29.0% | +325.0% | +736.2% | 234% | 64 |
+| 4 | **PSX** | Phillips 66 | Energy | 0.94 | 245.72 | -0.5% | -12.7% | +14.6% | +113.3% | 34% | 33 |
+| 5 | **RVTY** | Revvity | Health Care | 0.85 | 155.11 | +2.8% | +2.0% | +33.8% | +64.7% | 43% | 51 |
+| 6 | **CRL** | Charles River Laboratories | Health Care | 0.82 | 337.52 | +7.8% | +13.3% | +21.8% | +77.7% | 48% | 54 |
+| 7 | **APA** | APA Corporation | Energy | 0.74 | 44.63 | +2.6% | -1.4% | +9.4% | +114.8% | 42% | 42 |
+| 8 | **AMD** | Advanced Micro Devices | Information Technology | 0.71 | 449.04 | +11.0% | -27.7% | -4.4% | +142.1% | 75% | 38 |
+| 9 | **CPAY** | Corpay | Financials | 0.68 | 455.16 | +1.8% | +13.2% | +13.5% | +53.6% | 25% | 76 |
+| 10 | **MU** | Micron Technology | Information Technology | 0.67 | 690.00 | +5.1% | -33.4% | -19.8% | +336.6% | 69% | 31 |
+| 11 | **VTRS** | Viatris | Health Care | 0.65 | 19.91 | +5.0% | +14.2% | +23.2% | +68.0% | 26% | 68 |
+| 12 | **HPE** | Hewlett Packard Enterprise | Information Technology | 0.64 | 44.77 | +1.4% | -36.9% | -17.9% | +204.9% | 73% | 31 |
+| 13 | **KDP** | Keurig Dr Pepper | Consumer Staples | 0.60 | 36.63 | -0.7% | +17.2% | +25.9% | +20.7% | 30% | 64 |
+| 14 | **BDX** | Becton Dickinson | Health Care | 0.59 | 211.88 | -0.8% | +15.9% | +18.6% | +35.1% | 25% | 75 |
+| 15 | **WST** | West Pharmaceutical Services | Health Care | 0.57 | 399.81 | +1.9% | +10.1% | +13.5% | +28.5% | 22% | 58 |
+| 16 | **ABBV** | AbbVie | Health Care | 0.56 | 291.31 | +1.1% | +7.6% | +18.2% | +28.6% | 22% | 60 |
+| 17 | **CNC** | Centene Corporation | Health Care | 0.55 | 69.74 | -6.0% | +8.1% | +4.8% | +75.2% | 41% | 53 |
+| 18 | **HUM** | Humana | Health Care | 0.53 | 433.74 | +5.3% | +12.3% | +12.7% | +47.7% | 37% | 61 |
+| 19 | **ILMN** | Illumina, Inc. | Health Care | 0.53 | 213.13 | +2.5% | -19.4% | +11.1% | +116.1% | 71% | 35 |
+| 20 | **EXPD** | Expeditors International | Industrials | 0.52 | 184.61 | -2.3% | -4.7% | +3.1% | +41.9% | 21% | 36 |
+| 21 | **HST** | Host Hotels & Resorts | Real Estate | 0.51 | 24.62 | -0.0% | +9.2% | +9.6% | +50.1% | 22% | 53 |
+| 22 | **TXN** | Texas Instruments | Information Technology | 0.50 | 277.36 | -0.3% | -3.3% | -0.6% | +79.2% | 38% | 43 |
+| 23 | **COP** | ConocoPhillips | Energy | 0.49 | 136.27 | +0.6% | +1.6% | +11.5% | +57.8% | 32% | 43 |
+| 24 | **DELL** | Dell Technologies | Information Technology | 0.48 | 328.53 | +3.7% | -42.7% | -28.2% | +280.4% | 84% | 29 |
+| 25 | **AAPL** | Apple Inc. | Information Technology | 0.47 | 342.37 | -0.5% | +0.6% | +11.1% | +26.5% | 22% | 50 |
+| 26 | **SWK** | Stanley Black & Decker | Industrials | 0.47 | 114.85 | -0.4% | +28.8% | +12.9% | +33.6% | 37% | 75 |
+| 27 | **TRGP** | Targa Resources | Energy | 0.47 | 264.59 | -2.7% | -7.9% | -0.2% | +79.9% | 35% | 35 |
+| 28 | **GILD** | Gilead Sciences | Health Care | 0.47 | 166.89 | -0.4% | +13.5% | +26.1% | +23.0% | 28% | 60 |
+| 29 | **KO** | Coca-Cola Company (The) | Consumer Staples | 0.45 | 95.67 | -0.1% | +9.0% | +10.8% | +31.5% | 18% | 64 |
+| 30 | **MAR** | Marriott International | Consumer Discretionary | 0.44 | 416.47 | -0.2% | +15.3% | +19.8% | +28.6% | 22% | 69 |
 
 分數 = 各因子橫斷面 z-score 的加權和：mom_12_1 30%, mom_3m 20%, rev_1m 10%, low_vol 15%, trend 15%, volume_surge 10%。
 
 ## 資料品質
 
-- 股票池：520 檔；取得完整歷史：441 檔；通過流動性篩選：439 檔
+- 股票池：520 檔；取得完整歷史：515 檔；通過流動性篩選：513 檔
 - 篩選門檻：股價 ≥ $5，20 日平均成交金額 ≥ $20M
 - ML 分數：無法取得（could not download output of imbcjack/rags2riches-ml: Traceback (most recent call last): File "<frozen runpy>", line 189, in _run_module_as_main File "<frozen runpy>", line 148, in _get_module_details）
 
 ---
-產生時間：2026-11-07 02:10 UTC
+產生時間：2026-11-07 06:20 UTC
