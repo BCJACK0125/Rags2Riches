@@ -173,11 +173,24 @@ def render(props):
         return False
     sh("npx remotion browser ensure", cwd=video, timeout=600)
     # 先把輸出改成嚴格模式，讓程式直接指出是否有非標準數值
+    # try 1
     # json.dump(props, open(f"{video}/props.json", "w", encoding="utf-8"), ensure_ascii=False)
-    json.dump(props, open(props_path, "w", encoding="utf-8"), ensure_ascii=False, allow_nan=False)
-    t = time.time()
-    rc, o = sh(f"npx remotion render Daily out/daily.mp4 --props=props.json --concurrency={os.cpu_count()} --log=info",
-               cwd=video, timeout=4500)
+    # try 2
+    # json.dump(props, open(props_path, "w", encoding="utf-8"), ensure_ascii=False, allow_nan=False)
+    # t = time.time()
+    # rc, o = sh(f"npx remotion render Daily out/daily.mp4 --props=props.json --concurrency={os.cpu_count()} --log=info",
+    #            cwd=video, timeout=4500)
+    # try 3
+    props_path = os.path.abspath(f"{video}/props.json")
+    with open(props_path, "w", encoding="utf-8") as f:
+        json.dump(props, f, ensure_ascii=False, allow_nan=False)
+    
+    rc, o = sh(
+        f"npx remotion render Daily out/daily.mp4 --props={props_path} "
+        f"--concurrency={os.cpu_count()} --log=info",
+        cwd=video,
+        timeout=4500,
+    )
     REPORT["stages"]["render_s"] = round(time.time() - t)
     if rc or not os.path.exists(f"{video}/out/daily.mp4"):
         return False
