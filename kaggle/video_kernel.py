@@ -185,6 +185,7 @@ def render(props):
     with open(props_path, "w", encoding="utf-8") as f:
         json.dump(props, f, ensure_ascii=False, allow_nan=False)
     
+    t = time.time()
     rc, o = sh(
         f"npx remotion render Daily out/daily.mp4 --props={props_path} "
         f"--concurrency={os.cpu_count()} --log=info",
