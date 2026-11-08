@@ -7,6 +7,7 @@ but this version is what the video falls back to, so it must be complete on its 
 """
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -107,12 +108,34 @@ def _series(chart: dict, t: str, n: int = 60) -> list[float]:
     return (chart.get("close", {}).get(t) or [])[-n:]
 
 
+# def _nav_series(name: str) -> list[dict]:
+#     p = ROOT / "fund" / name / "nav.csv"
+#     if not p.exists():
+#         return []
+#     df = pd.read_csv(p)
+#     return [{"date": r.date, "nav": float(r.nav), "bench": float(r.bench_nav)} for r in df.itertuples()]
+
+
 def _nav_series(name: str) -> list[dict]:
     p = ROOT / "fund" / name / "nav.csv"
     if not p.exists():
         return []
+
     df = pd.read_csv(p)
-    return [{"date": r.date, "nav": float(r.nav), "bench": float(r.bench_nav)} for r in df.itertuples()]
+    rows = []
+    for r in df.itertuples():
+        try:
+            nav = float(r.nav)
+            bench = float(r.bench_nav)
+        except (TypeError, ValueError):
+            continue
+
+        # Remotion props 必須是標準 JSON 數值，不能含 NaN 或 Infinity。
+        if not math.isfinite(nav) or not math.isfinite(bench):
+            continue
+
+        rows.append({"date": r.date, "nav": nav, "bench": bench})
+    return rows
 
 
 def build(session: str) -> dict:
