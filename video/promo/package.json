@@ -1,0 +1,7 @@
+{
+  "name": "rags2riches-promo",
+  "private": true,
+  "description": "Project intro video: intro.html animation captured frame by frame into an MP4",
+  "scripts": { "render": "node render.js --site ../../site --out ../out/rags2riches-intro.mp4" },
+  "dependencies": { "playwright-core": "1.48.2" }
+}
