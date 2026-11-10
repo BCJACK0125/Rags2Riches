@@ -4,7 +4,7 @@ p-b47cc5,2026-10-16,DELL,avoid,down,3,20,451.71,,,"大師評審團 buf:avoid,lyn
 p-7910e5,2026-10-16,VLO,avoid,down,3,8,444.71,,,"大師評審團 buf:hold,lyn:hold,dru:avoid,bur:avoid",resolved,2026-10-28,388.48,-0.1264,0.0119,-0.1383,True,panel
 p-848125,2026-10-16,ILMN,avoid,down,3,15,262.54,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",resolved,2026-11-06,213.13,-0.1882,-0.0366,-0.1516,True,panel
 p-5393e3,2026-10-16,MPC,sell,down,2,20,478.07,440.0,445.19,MPC 技術面嚴重超買、估值已遠超分析師目標價，疊加大盤轉入風險趨避環境，短期回檔機率高於續創新高機率,open,,,,,,,manager
-p-63f1ef,2026-10-16,MRNA,avoid,down,3,15,218.01,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-63f1ef,2026-10-16,MRNA,avoid,down,3,15,218.01,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",resolved,2026-11-06,254.19,0.166,-0.0366,0.2026,False,panel
 p-58d311,2026-10-16,MRVL,sell,down,2,25,227.83,205.0,211.31,技術面已跌破關鍵均線與支撐，疊加大盤風險趨避與高Beta特性，短中期下行風險大於長期基本面優勢。,open,,,,,,,manager
 p-bf7ded,2026-10-16,LITE,avoid,down,3,20,824.13,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
 p-69762c,2026-10-21,HUBB,avoid,down,3,15,460.76,447.0,435.34,財報前夕技術面全面破位、槓桿偏高且大盤廣度歸零，風險報酬不利於在財報公布前承接,open,,,,,,,manager
@@ -31,8 +31,8 @@ p-1ae4d8,2026-10-27,CRL,avoid,down,2,8,358.84,320.0,332.42,技術面嚴重超買
 p-28a991,2026-10-27,CRL,avoid,down,3,8,358.84,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",resolved,2026-11-06,337.52,-0.0594,-0.0447,-0.0148,True,panel
 p-a2ae0d,2026-10-28,HUBB,avoid,down,2,15,434.28,410.0,402.45,財報利多已出盡，股價帶量跌破所有均線與前低支撐，動能未見底，籌碼面弱勢主導短期走勢，基本面雖佳但難抵技術性賣壓。,open,,,,,,,manager
 p-96a81c,2026-10-28,HUBB,avoid,down,3,15,434.28,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
-p-5ac278,2026-10-28,MRNA,avoid,down,2,7,214.16,196.0,189.34,估值與獲利結構嚴重脫節（P/S 38倍、營益率-558%），財報前(11/6)波動風險高，技術面動能轉弱，風險報酬不佳應避開。,open,,,,,,,manager
-p-66a167,2026-10-28,MRNA,avoid,down,3,7,214.16,,,"大師評審團 buf:avoid,lyn:avoid,dru:avoid,bur:avoid",open,,,,,,,panel
+p-5ac278,2026-10-28,MRNA,avoid,down,2,7,214.16,196.0,189.34,估值與獲利結構嚴重脫節（P/S 38倍、營益率-558%），財報前(11/6)波動風險高，技術面動能轉弱，風險報酬不佳應避開。,resolved,2026-11-06,254.19,0.1869,-0.0479,0.2348,False,manager
+p-66a167,2026-10-28,MRNA,avoid,down,3,7,214.16,,,"大師評審團 buf:avoid,lyn:avoid,dru:avoid,bur:avoid",resolved,2026-11-06,254.19,0.1869,-0.0479,0.2348,False,panel
 p-856ac8,2026-10-28,LITE,avoid,down,3,15,913.95,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
 p-e68b80,2026-10-28,MU,buy,up,3,35,983.23,1080.0,900.0,MU技術面突破950關鍵觀察位且基本面估值極低（PE 4.75/PEG 0.16），在財報前具備估值修復空間，但大盤輪動偏防禦使上檔空間受限，故採中等信心買進並嚴設停損。,open,,,,,,,manager
 p-989c8b,2026-10-28,MU,buy,up,3,35,983.23,,,"大師評審團 buf:buy,lyn:buy,dru:buy,bur:hold",open,,,,,,,panel
@@ -79,3 +79,8 @@ p-865f64,2026-11-06,VLO,avoid,down,2,20,346.45,370.0,326.6,監管利空引發的
 p-dbe29e,2026-11-06,VLO,avoid,down,3,20,346.45,,,"大師評審團 buf:hold,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
 p-5d2b03,2026-11-06,CRL,avoid,down,3,20,337.52,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
 p-ec1937,2026-11-06,CPAY,buy,up,2,20,455.16,478.0,425.0,基本面與Q3財報動能強勁、估值仍具吸引力，但股價已逼近共識目標價且技術面嚴重超買，短期上行空間有限、回調風險升高。,open,,,,,,,manager
+p-22f01c,2026-11-09,RVTY,buy,up,2,25,160.72,171.0,152.26,基本面成長與估值匹配（PEG 0.96）、財報優於預期且站穩SMA20觸發買入訊號，惟短線超漲需留意高檔震盪風險。,open,,,,,,,manager
+p-5bb27f,2026-11-09,MU,buy,up,1,25,733.15,790.0,656.4,估值處於歷史極端低位且TSMC退出記憶體競爭改善供需，今日放量大漲確認超賣反彈動能，但技術結構未完全轉強，故以小倉位參與等待12/23財報驗證估值修復。,open,,,,,,,manager
+p-4e124d,2026-11-09,AMD,buy,up,3,25,508.58,550.0,467.0,AMD在爆量V轉站穩500元關卡後，受惠Google Cloud採用EPYC與AI基建滲透率提升之基本面動能，短線具備挑戰SMA50壓力的機會，但須留意科技股資金輪動逆風限制漲幅。,open,,,,,,,manager
+p-dda899,2026-11-09,CRL,avoid,down,3,20,353.34,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
+p-6fff5d,2026-11-09,HUM,buy,up,2,30,423.22,450.0,403.0,星級評等回升與2026 EPS指引上調帶動基本面轉折，技術面健康回測支撐，中期偏多但需留意獲利品質疑慮限制漲幅。,open,,,,,,,manager

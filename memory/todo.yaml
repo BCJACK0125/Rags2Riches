@@ -185,8 +185,10 @@
   created: '2026-10-29'
   due: '2026-11-07'
   task: 財報季結果明朗後，重新評估現金水位（現67.6%）與SPY/個股配置方向，決定是否降低現金部位
-  status: open
+  status: done
   source: CIO
+  done_note: 財報季結果已明朗，市場廣度回升且波動降溫，將SPY提升至30%作核心曝險，並新增AMD/MU/RVTY/HUM共13.5%個股曝險，現金水位由80.2%降至56.5%
+  done: '2026-11-09'
 - id: t-5e0103
   created: '2026-10-30'
   due: '2026-11-03'
@@ -239,5 +241,29 @@
   created: '2026-11-06'
   due: '2026-11-10'
   task: 每日監控SPY是否失守200日均線；若失守，啟動防禦升級機制，將SPY權重下修至約10%、現金提升至90%
+  status: open
+  source: CIO
+- id: t-ffed0e
+  created: '2026-11-09'
+  due: '2026-11-23'
+  task: 檢視MU是否站穩SMA200(758)或臨近12/23財報前動能減弱，決定加碼至風控上限0.03或出場
+  status: open
+  source: CIO
+- id: t-2b51da
+  created: '2026-11-09'
+  due: '2026-11-30'
+  task: 檢視AMD是否站穩SMA50(547)壓力，或跌破467停損，依技術面決定加碼至0.05或減碼
+  status: open
+  source: CIO
+- id: t-7b7e5a
+  created: '2026-11-09'
+  due: '2026-11-16'
+  task: 提前檢視RVTY是否出現法人資金流出（委員會保守派提出但未經數據確認之疑慮），並觀察MACD是否翻正，決定維持3.5%或加碼至0.04上限／提前執行152.26停損
+  status: open
+  source: CIO
+- id: t-c383f5
+  created: '2026-11-09'
+  due: '2026-12-09'
+  task: 檢視HUM獲利品質（淨利率）是否改善及是否跌破410箱底，決定加碼或停損
   status: open
   source: CIO

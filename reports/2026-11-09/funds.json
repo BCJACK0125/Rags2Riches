@@ -1,0 +1,247 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-09",
+      "days": 17,
+      "nav": 98614.69,
+      "total_return": -0.013853099999999952,
+      "ret_1d": 0.00460869443856704,
+      "max_drawdown": -0.018972499999999948,
+      "current_drawdown": -0.013853099999999952,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.013835599999999948,
+      "excess_return": -1.7500000000003624e-05
+    },
+    "stats": {
+      "n_trades": 19,
+      "n_closed": 9,
+      "win_rate": 0.2222222222222222,
+      "avg_win": 82.32,
+      "avg_loss": -158.4085714285714,
+      "realized_pnl": -944.22,
+      "costs": 32.0,
+      "turnover": null
+    },
+    "weights": {
+      "SPY": 0.19844852136983307
+    },
+    "cash_weight": 0.8015515051560778,
+    "fills": [],
+    "pending": [
+      {
+        "ticker": "SPY",
+        "from": 0.19844852136983307,
+        "to": 0.3,
+        "reason": "核心市場曝險，取代閒置現金；廣度指標健康、殖利率回落支撐估值，財報季不確定性消退後逐步降低現金部位"
+      },
+      {
+        "ticker": "AMD",
+        "from": 0.0,
+        "to": 0.04,
+        "reason": "二審一致buy、爆量站穩500元關卡，EPYC雲端採用基本面動能強，但科技股資金撤出逆風仍在，故低於風控上限配置並嚴設467停損"
+      },
+      {
+        "ticker": "HUM",
+        "from": 0.0,
+        "to": 0.04,
+        "reason": "星級評等回升與EPS指引上調帶動基本面轉折，醫療防禦屬性契合當前輪動主題，惟獲利率偏低故控制部位"
+      },
+      {
+        "ticker": "RVTY",
+        "from": 0.0,
+        "to": 0.035,
+        "reason": "醫療板塊受惠資金輪動，PEG便宜且財報優於預期，惟乖離率已高，依風控上限小幅低配"
+      },
+      {
+        "ticker": "MU",
+        "from": 0.0,
+        "to": 0.02,
+        "reason": "估值極端低位疊加TSMC退出記憶體競爭的結構性利多，但技術面仍處SMA200下方、意見分歧，僅試單小倉位待站穩後再加碼"
+      }
+    ],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-09",
+      "days": 17,
+      "nav": 91011.82,
+      "total_return": -0.0898817999999999,
+      "ret_1d": 0.04490654697037133,
+      "max_drawdown": -0.14115029999999995,
+      "current_drawdown": -0.0898817999999999,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.013835599999999948,
+      "excess_return": -0.07604619999999995
+    },
+    "stats": {
+      "n_trades": 20,
+      "n_closed": 5,
+      "win_rate": 0.2,
+      "avg_win": 1482.58,
+      "avg_loss": -1948.1075,
+      "realized_pnl": -6309.85,
+      "costs": 92.48,
+      "turnover": null
+    },
+    "weights": {
+      "MPC": 0.09424446055708163,
+      "VLO": 0.09799551051449516,
+      "CRL": 0.1048235234545961,
+      "ILMN": 0.1018852243929033,
+      "EXPD": 0.102073660041942,
+      "AMD": 0.10058517141851457,
+      "CPAY": 0.09560768911887751,
+      "RVTY": 0.0988917684532847,
+      "APA": 0.09887836115694867,
+      "KDP": 0.09781739814915907
+    },
+    "cash_weight": 0.007197232932843149,
+    "fills": [
+      {
+        "date": "2026-11-09",
+        "ticker": "MRVL",
+        "side": "SELL",
+        "shares": 52,
+        "price": 143.75,
+        "value": 7475.0,
+        "cost": 3.74,
+        "realized_pnl": -2486.12,
+        "reason": "不在目標組合",
+        "ref": "reports/2026-11-06/summary.md"
+      },
+      {
+        "date": "2026-11-09",
+        "ticker": "MRNA",
+        "side": "SELL",
+        "shares": 44,
+        "price": 257.855,
+        "value": 11345.62,
+        "cost": 5.67,
+        "realized_pnl": 1482.58,
+        "reason": "不在目標組合",
+        "ref": "reports/2026-11-06/summary.md"
+      },
+      {
+        "date": "2026-11-09",
+        "ticker": "PSX",
+        "side": "SELL",
+        "shares": 35,
+        "price": 243.89,
+        "value": 8536.15,
+        "cost": 4.27,
+        "realized_pnl": -1275.4,
+        "reason": "不在目標組合",
+        "ref": "reports/2026-11-06/summary.md"
+      },
+      {
+        "date": "2026-11-09",
+        "ticker": "DELL",
+        "side": "SELL",
+        "shares": 23,
+        "price": 337.35,
+        "value": 7759.05,
+        "cost": 3.88,
+        "realized_pnl": -1969.95,
+        "reason": "不在目標組合",
+        "ref": "reports/2026-11-06/summary.md"
+      },
+      {
+        "date": "2026-11-09",
+        "ticker": "MU",
+        "side": "SELL",
+        "shares": 11,
+        "price": 703.18,
+        "value": 7734.98,
+        "cost": 3.87,
+        "realized_pnl": -2060.96,
+        "reason": "不在目標組合",
+        "ref": "reports/2026-11-06/summary.md"
+      },
+      {
+        "date": "2026-11-09",
+        "ticker": "AMD",
+        "side": "BUY",
+        "shares": 18,
+        "price": 473.39,
+        "value": 8521.02,
+        "cost": 4.26,
+        "realized_pnl": 0.0,
+        "reason": "量化排名 #7",
+        "ref": "reports/2026-11-06/summary.md"
+      },
+      {
+        "date": "2026-11-09",
+        "ticker": "CPAY",
+        "side": "BUY",
+        "shares": 19,
+        "price": 459.62,
+        "value": 8732.78,
+        "cost": 4.37,
+        "realized_pnl": 0.0,
+        "reason": "量化排名 #8",
+        "ref": "reports/2026-11-06/summary.md"
+      },
+      {
+        "date": "2026-11-09",
+        "ticker": "RVTY",
+        "side": "BUY",
+        "shares": 56,
+        "price": 157.44,
+        "value": 8816.64,
+        "cost": 4.41,
+        "realized_pnl": 0.0,
+        "reason": "量化排名 #3",
+        "ref": "reports/2026-11-06/summary.md"
+      },
+      {
+        "date": "2026-11-09",
+        "ticker": "APA",
+        "side": "BUY",
+        "shares": 202,
+        "price": 43.93,
+        "value": 8873.86,
+        "cost": 4.44,
+        "realized_pnl": 0.0,
+        "reason": "量化排名 #5",
+        "ref": "reports/2026-11-06/summary.md"
+      },
+      {
+        "date": "2026-11-09",
+        "ticker": "KDP",
+        "side": "BUY",
+        "shares": 241,
+        "price": 36.7,
+        "value": 8844.7,
+        "cost": 4.42,
+        "realized_pnl": 0.0,
+        "reason": "量化排名 #11",
+        "ref": "reports/2026-11-06/summary.md"
+      }
+    ],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]
