@@ -101,8 +101,10 @@
   created: '2026-10-26'
   due: '2026-11-10'
   task: 追蹤VIX與市場廣度（50日線以上個股比例、52週新高比例）是否實質轉強（而非單日反彈），若確認轉強可考慮加碼SPY或優質個股降低現金水位
-  status: open
+  status: done
   source: CIO
+  done_note: 今日市場環境報告已確認廣度正向背離（61.4%個股站上50日均線、62.5%個股近月上漲），顯示資金輪動而非全面性賣壓，暫不大幅加碼SPY，持續觀察。
+  done: '2026-11-10'
 - id: t-b9f43f
   created: '2026-10-27'
   due: '2026-10-28'
@@ -229,8 +231,10 @@
   created: '2026-11-06'
   due: '2026-11-10'
   task: 檢視AMD是否站回548(SMA50)，依watchlist w-0a8023條件決定是否加碼
-  status: open
+  status: done
   source: CIO
+  done_note: AMD收盤515.21，仍低於SMA50(548.6)，尚未觸發加碼條件，維持現有5%水位，繼續觀察。
+  done: '2026-11-10'
 - id: t-8cee1e
   created: '2026-11-06'
   due: '2026-11-13'
@@ -241,8 +245,10 @@
   created: '2026-11-06'
   due: '2026-11-10'
   task: 每日監控SPY是否失守200日均線；若失守，啟動防禦升級機制，將SPY權重下修至約10%、現金提升至90%
-  status: open
+  status: done
   source: CIO
+  done_note: SPY今日收盤749.92，尚未觸及200日均線警戒，防禦機制未啟動，持續每日監控。
+  done: '2026-11-10'
 - id: t-ffed0e
   created: '2026-11-09'
   due: '2026-11-23'
@@ -265,5 +271,35 @@
   created: '2026-11-09'
   due: '2026-12-09'
   task: 檢視HUM獲利品質（淨利率）是否改善及是否跌破410箱底，決定加碼或停損
+  status: open
+  source: CIO
+- id: t-b2c558
+  created: '2026-11-10'
+  due: '2026-11-17'
+  task: 複查市場廣度（50日線以上個股比例、52週新高比例）是否持續轉強，決定是否降低現金水位加碼SPY或個股
+  status: open
+  source: CIO
+- id: t-ba3e53
+  created: '2026-11-10'
+  due: '2026-11-17'
+  task: 檢視AMD是否站上SMA50(548.6)且科技股資金流出是否轉緩，若確認則評估回補至風控上限5%（需重新送審）
+  status: open
+  source: CIO
+- id: t-df249e
+  created: '2026-11-10'
+  due: '2026-11-11'
+  task: 每日監控SPY是否失守200日均線；若失守，啟動防禦升級機制，將SPY權重下修至約10%、現金提升至90%
+  status: open
+  source: CIO
+- id: t-251727
+  created: '2026-11-10'
+  due: '2026-11-24'
+  task: 追蹤HUM股價乖離200日均線(40%)是否收斂至合理區間，若收斂且基本面未惡化，評估回補至6%風控上限；若乖離持續擴大或財報轉差，評估進一步減碼
+  status: open
+  source: CIO
+- id: t-d7a3fa
+  created: '2026-11-10'
+  due: '2026-11-20'
+  task: 研究團隊就非必需消費與原物料板塊（市場環境報告顯示+11%/+10%領漲）提出具體Buy評級候選標的並完成雙審，評估是否納入觀察名單或目標組合
   status: open
   source: CIO

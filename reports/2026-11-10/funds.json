@@ -1,0 +1,167 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-10",
+      "days": 18,
+      "nav": 98723.55,
+      "total_return": -0.012764499999999956,
+      "ret_1d": 0.0011038923308483994,
+      "max_drawdown": -0.018972499999999948,
+      "current_drawdown": -0.012764499999999956,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.017464799999999947,
+      "excess_return": 0.004700299999999991
+    },
+    "stats": {
+      "n_trades": 24,
+      "n_closed": 9,
+      "win_rate": 0.2222222222222222,
+      "avg_win": 82.32,
+      "avg_loss": -158.4085714285714,
+      "realized_pnl": -944.22,
+      "costs": 42.949999999999996,
+      "turnover": null
+    },
+    "weights": {
+      "SPY": 0.2962502674448102,
+      "MU": 0.014689705840942759,
+      "AMD": 0.0365309999543738,
+      "HUM": 0.039935150331228166,
+      "RVTY": 0.03384298869102859
+    },
+    "cash_weight": 0.5787509123326033,
+    "fills": [
+      {
+        "date": "2026-11-10",
+        "ticker": "MU",
+        "side": "BUY",
+        "shares": 2,
+        "price": 717.45,
+        "value": 1434.9,
+        "cost": 0.72,
+        "realized_pnl": 0.0,
+        "reason": "估值極端低位疊加TSMC退出記憶體競爭的結構性利多，但技術面仍處SMA200下方、意見分歧，僅試單小倉位待站穩後再加碼",
+        "ref": "reports/2026-11-09/summary.md"
+      },
+      {
+        "date": "2026-11-10",
+        "ticker": "AMD",
+        "side": "BUY",
+        "shares": 7,
+        "price": 502.8,
+        "value": 3519.6,
+        "cost": 1.76,
+        "realized_pnl": 0.0,
+        "reason": "二審一致buy、爆量站穩500元關卡，EPYC雲端採用基本面動能強，但科技股資金撤出逆風仍在，故低於風控上限配置並嚴設467停損",
+        "ref": "reports/2026-11-09/summary.md"
+      },
+      {
+        "date": "2026-11-10",
+        "ticker": "HUM",
+        "side": "BUY",
+        "shares": 9,
+        "price": 425.36,
+        "value": 3828.24,
+        "cost": 1.91,
+        "realized_pnl": 0.0,
+        "reason": "星級評等回升與EPS指引上調帶動基本面轉折，醫療防禦屬性契合當前輪動主題，惟獲利率偏低故控制部位",
+        "ref": "reports/2026-11-09/summary.md"
+      },
+      {
+        "date": "2026-11-10",
+        "ticker": "SPY",
+        "side": "BUY",
+        "shares": 13,
+        "price": 747.94,
+        "value": 9723.22,
+        "cost": 4.86,
+        "realized_pnl": 0.0,
+        "reason": "核心市場曝險，取代閒置現金；廣度指標健康、殖利率回落支撐估值，財報季不確定性消退後逐步降低現金部位",
+        "ref": "reports/2026-11-09/summary.md"
+      },
+      {
+        "date": "2026-11-10",
+        "ticker": "RVTY",
+        "side": "BUY",
+        "shares": 21,
+        "price": 161.5,
+        "value": 3391.5,
+        "cost": 1.7,
+        "realized_pnl": 0.0,
+        "reason": "醫療板塊受惠資金輪動，PEG便宜且財報優於預期，惟乖離率已高，依風控上限小幅低配",
+        "ref": "reports/2026-11-09/summary.md"
+      }
+    ],
+    "pending": [
+      {
+        "ticker": "CNC",
+        "from": 0.0,
+        "to": 0.05,
+        "reason": "新進Buy部位，conviction 3、雙審一致，估值低廉（PEG 0.82）且政策面轉穩，受惠醫療保健資金輪動趨勢。積極派建議直接打滿至6%風控上限，惟此為今日新進部位，首日即滿倉不符合漸進建倉紀律，且同時段正在下修HUM曝險以控制醫療板塊整體乖離風險，故維持5%，待趨勢確認或回檔後再評估加碼。"
+      }
+    ],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-11-10",
+      "days": 18,
+      "nav": 90715.98,
+      "total_return": -0.09284020000000004,
+      "ret_1d": -0.0032505667945109673,
+      "max_drawdown": -0.14115029999999995,
+      "current_drawdown": -0.09284020000000004,
+      "cagr": null,
+      "volatility": null,
+      "sharpe": null,
+      "sortino": null,
+      "calmar": null,
+      "beta": null,
+      "alpha": null,
+      "tracking_error": null,
+      "information_ratio": null,
+      "bench_return": -0.017464799999999947,
+      "excess_return": -0.07537540000000009
+    },
+    "stats": {
+      "n_trades": 20,
+      "n_closed": 5,
+      "win_rate": 0.2,
+      "avg_win": 1482.58,
+      "avg_loss": -1948.1075,
+      "realized_pnl": -6309.85,
+      "costs": 92.48,
+      "turnover": null
+    },
+    "weights": {
+      "MPC": 0.09447177213437648,
+      "VLO": 0.09665055085772513,
+      "CRL": 0.10292121961387368,
+      "ILMN": 0.09949977717021431,
+      "EXPD": 0.10219048233746625,
+      "AMD": 0.1022287366311558,
+      "CPAY": 0.09626925633073412,
+      "RVTY": 0.09821422850077463,
+      "APA": 0.10047005414832524,
+      "KDP": 0.09986321789650439
+    },
+    "cash_weight": 0.007220704665264048,
+    "fills": [],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]

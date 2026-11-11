@@ -1408,7 +1408,7 @@
   - type: price_above
     value: 48.5
   expires: '2026-11-21'
-  status: active
+  status: replaced
   source: CIO
 - id: w-01f4de
   ticker: RVTY
@@ -1502,7 +1502,7 @@
   - type: date
     value: '2026-12-06'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-d4cf23
   ticker: VLO
@@ -1516,7 +1516,7 @@
   - type: date
     value: '2026-12-06'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-b16b5a
   ticker: PSX
@@ -1544,7 +1544,7 @@
   - type: date
     value: '2026-12-06'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-bd23ed
   ticker: VTRS
@@ -1556,7 +1556,7 @@
   - type: price_above
     value: 21.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-98ea28
   ticker: MRNA
@@ -1570,3 +1570,107 @@
   expires: '2026-11-30'
   status: active
   source: CIO
+- id: w-6b32aa
+  ticker: MU
+  added: '2026-11-10'
+  reason: 若股價站回SMA200(759.88)且量能確認止跌，或財報前出現企穩訊號，可重新評估轉為買進
+  triggers:
+  - type: price_below
+    value: 656.39
+  - type: price_above
+    value: 759.88
+  - type: date
+    value: '2026-12-23'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-9d1d61
+  ticker: RVTY
+  added: '2026-11-10'
+  reason: 若股價回測並站穩SMA20(157.47)或區間底150.8獲得支撐，或總經環境（殖利率、科技股廣度）改善，可重新評估加碼；若向上突破165.78新高且量能配合，亦可轉為積極買進
+  triggers:
+  - type: price_below
+    value: 150.8
+  - type: price_above
+    value: 166.0
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-b768b4
+  ticker: MPC
+  added: '2026-11-10'
+  reason: 若股價站穩400以上並突破422壓力，技術面轉強確認基本面優勢，可重新評估買進；若跌破345則視為趨勢確認下行，應持續避開
+  triggers:
+  - type: price_below
+    value: 345
+  - type: price_above
+    value: 400
+  - type: date
+    value: '2026-12-06'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-3074f8
+  ticker: VLO
+  added: '2026-11-10'
+  reason: 若股價站穩365以上且MACD轉正，顯示底部確立可轉多；若跌破320則趨勢惡化應持續觀望
+  triggers:
+  - type: price_below
+    value: 320
+  - type: price_above
+    value: 365
+  - type: date
+    value: '2026-12-06'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-ece2b8
+  ticker: VTRS
+  added: '2026-11-10'
+  reason: 若股價回測至 18.68-19.00 支撐區且 RSI/MACD 降溫至中性，同時基本面未進一步惡化，可重新評估逢低介入；若突破 21.5 並站穩，則動能延續可再評估追蹤
+  triggers:
+  - type: price_below
+    value: 19.0
+  - type: price_above
+    value: 21.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-33e7f8
+  ticker: APA
+  added: '2026-11-10'
+  reason: 若股價跌破42停損則出場觀望；若站上48.5壓力確認突破則轉為買進
+  triggers:
+  - type: price_below
+    value: 42
+  - type: price_above
+    value: 48.5
+  - type: date
+    value: '2026-11-21'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-9fbb32
+  ticker: CRL
+  added: '2026-11-10'
+  reason: 若股價有效突破並站穩359，顯示財報疑慮已消化，可轉為偏多；若跌破313則確認結構性疑慮主導，轉為規避
+  triggers:
+  - type: price_below
+    value: 313
+  - type: price_above
+    value: 359
+  - type: date
+    value: '2026-12-06'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-5bac21
+  ticker: ILMN
+  added: '2026-11-10'
+  reason: 若股價有效跌破205.1支撐並於178.6 SMA200止穩，且MACD出現底背離或量能放大轉為承接盤，可重新評估逢低布局；或若營收成長加速驗證估值合理性
+  triggers:
+  - type: price_below
+    value: 180.0
+  expires: null
+  status: active
+  source: 研究主管
