@@ -289,8 +289,10 @@
   created: '2026-11-10'
   due: '2026-11-11'
   task: 每日監控SPY是否失守200日均線；若失守，啟動防禦升級機制，將SPY權重下修至約10%、現金提升至90%
-  status: open
+  status: done
   source: CIO
+  done_note: 今日SPY強勁反彈，收盤未失守200日均線，暫不啟動防禦機制，持續每日監控
+  done: '2026-11-11'
 - id: t-251727
   created: '2026-11-10'
   due: '2026-11-24'
@@ -301,5 +303,41 @@
   created: '2026-11-10'
   due: '2026-11-20'
   task: 研究團隊就非必需消費與原物料板塊（市場環境報告顯示+11%/+10%領漲）提出具體Buy評級候選標的並完成雙審，評估是否納入觀察名單或目標組合
+  status: open
+  source: CIO
+- id: t-529c4b
+  created: '2026-11-11'
+  due: '2026-12-01'
+  task: OKTA財報後重新評估：若指引優於預期且站穩196以上可轉買進，反之維持觀望
+  status: open
+  source: CIO
+- id: t-5922a5
+  created: '2026-11-11'
+  due: '2026-12-23'
+  task: MU財報檢視HBM毛利率修復進度，決定是否加碼至更高權重或獲利了結
+  status: open
+  source: CIO
+- id: t-274c43
+  created: '2026-11-11'
+  due: '2026-11-21'
+  task: APA若跌破42停損出場觀望，若站上48.5轉為買進評估
+  status: open
+  source: CIO
+- id: t-d6c5e4
+  created: '2026-11-11'
+  due: '2026-11-12'
+  task: 持續每日監控SPY是否失守200日均線，若失守啟動防禦機制（SPY降至10%、現金升至90%）
+  status: open
+  source: CIO
+- id: t-f067a7
+  created: '2026-11-11'
+  due: '2026-11-25'
+  task: HUM追蹤股價是否回落至200日均線附近收斂乖離，若二審轉為一致且乖離修復，評估是否回補至0.04
+  status: open
+  source: CIO
+- id: t-453079
+  created: '2026-11-11'
+  due: '2026-11-20'
+  task: VLO持續觀望，若站上轉多門檻且二審意見轉為一致，再評估是否新建部位；目前不採納積極派提前建倉之建議
   status: open
   source: CIO
