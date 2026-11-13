@@ -327,8 +327,10 @@
   created: '2026-11-11'
   due: '2026-11-12'
   task: 持續每日監控SPY是否失守200日均線，若失守啟動防禦機制（SPY降至10%、現金升至90%）
-  status: open
+  status: done
   source: CIO
+  done_note: 今日檢查SPY未失守200日均線（近5日強彈3.29%），防禦機制未觸發，維持原SPY部位。
+  done: '2026-11-12'
 - id: t-f067a7
   created: '2026-11-11'
   due: '2026-11-25'
@@ -339,5 +341,35 @@
   created: '2026-11-11'
   due: '2026-11-20'
   task: VLO持續觀望，若站上轉多門檻且二審意見轉為一致，再評估是否新建部位；目前不採納積極派提前建倉之建議
+  status: open
+  source: CIO
+- id: t-3bd036
+  created: '2026-11-12'
+  due: '2026-11-13'
+  task: 持續監控SPY是否失守200日均線，若失守啟動防禦機制（SPY降至10%、現金升至90%）
+  status: open
+  source: CIO
+- id: t-45cba6
+  created: '2026-11-12'
+  due: '2026-11-20'
+  task: 檢視VLO能否突破393-405壓力區並站上20/50MA，確認中期修復格局是否成立；若跌破355停損出場
+  status: open
+  source: CIO
+- id: t-c5e284
+  created: '2026-11-12'
+  due: '2026-11-15'
+  task: 檢視PSX能否站穩20/50MA，若無法突破且回測245支撐失守則出場
+  status: open
+  source: CIO
+- id: t-6fc644
+  created: '2026-11-12'
+  due: '2026-11-18'
+  task: 檢視AMD是否快速回測SMA50(553)，若跌破則依停損出場並檢討動能股配置邏輯
+  status: open
+  source: CIO
+- id: t-b32165
+  created: '2026-11-12'
+  due: '2026-12-01'
+  task: 追蹤HUM基本面與財報品質，若獲利能見度改善且第二輪覆核轉為一致買進，再評估是否重新納入組合
   status: open
   source: CIO

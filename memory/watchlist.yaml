@@ -1688,7 +1688,7 @@
   - type: price_above
     value: 166.0
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-0d1854
   ticker: MRNA
@@ -1702,7 +1702,7 @@
   - type: date
     value: '2026-11-30'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-b736ce
   ticker: VLO
@@ -1716,8 +1716,10 @@
   - type: date
     value: '2026-12-06'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-11-12'
+  trigger_note: 收盤 374.95 ≥ 365.00
 - id: w-8c64a9
   ticker: PSX
   added: '2026-11-11'
@@ -1730,8 +1732,10 @@
   - type: date
     value: '2026-12-06'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-11-12'
+  trigger_note: 收盤 262.91 ≥ 262.00
 - id: w-f6362a
   ticker: OKTA
   added: '2026-11-11'
@@ -1744,7 +1748,7 @@
   - type: date
     value: '2026-12-01'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-29269f
   ticker: VTRS
@@ -1756,12 +1760,102 @@
   - type: price_above
     value: 21.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-ede698
   ticker: APA
   added: '2026-11-11'
   reason: 若站上20日線48.5確認突破轉強，或回測43.48支撐不破且企穩，可轉為買進；跌破42則出場觀望
+  triggers:
+  - type: price_below
+    value: 42
+  - type: price_above
+    value: 48.5
+  - type: date
+    value: '2026-11-21'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-b4ee1a
+  ticker: HUM
+  added: '2026-11-12'
+  reason: 若股價回檔至支撐區421-426且獲利品質疑慮緩解（如毛利率回升訊號），可重新評估買進；或若放量站穩455以上確認趨勢延續
+  triggers:
+  - type: price_below
+    value: 421.68
+  - type: price_above
+    value: 455.0
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-ae8359
+  ticker: RVTY
+  added: '2026-11-12'
+  reason: 若回測150.8支撐獲得站穩，或向上放量突破165.78新高，可重新評估轉為積極買進
+  triggers:
+  - type: price_below
+    value: 150.8
+  - type: price_above
+    value: 166.0
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-5df24d
+  ticker: CNC
+  added: '2026-11-12'
+  reason: 若股價站穩SMA20並確認量能回升，或回落至SMA50獲得支撐且估值更具吸引力，可重新評估買進
+  triggers:
+  - type: price_below
+    value: 67.0
+  - type: price_above
+    value: 76.0
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-3542a2
+  ticker: MRNA
+  added: '2026-11-12'
+  reason: 若股價放量站穩SMA20(230)並顯現基本面改善跡象(如FCF轉正訊號)，或放量突破269前高確立新趨勢，可重新評估方向性介入
+  triggers:
+  - type: price_below
+    value: 200.0
+  - type: price_above
+    value: 269.0
+  - type: date
+    value: '2026-11-30'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-7a7b21
+  ticker: OKTA
+  added: '2026-11-12'
+  reason: 若股價於168.7支撐企穩且財報後確認營收指引穩健、利潤率持續改善，可重新評估買進；若財報爆雷跌破167.6停損，則轉為規避
+  triggers:
+  - type: price_below
+    value: 168.0
+  - type: price_above
+    value: 197.3
+  - type: date
+    value: '2026-12-01'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-0b2a84
+  ticker: VTRS
+  added: '2026-11-12'
+  reason: 若回檔至19.0支撐且技術指標降溫（RSI回落），或站穩21.5以上顯示動能延續且無供應鏈利空擴大，可重新評估介入
+  triggers:
+  - type: price_below
+    value: 19.0
+  - type: price_above
+    value: 21.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-443dcc
+  ticker: APA
+  added: '2026-11-12'
+  reason: 若股價站穩48.5突破壓力，或回測43.48支撐不破且企穩，可轉為買進；跌破42則應放棄觀望
   triggers:
   - type: price_below
     value: 42
