@@ -1,0 +1,1410 @@
+{
+ "version": 1,
+ "date": "2026-11-12",
+ "significant": {
+  "flag": true,
+  "reasons": [
+   "AI 基金有交易",
+   "風險委員會調整了權重"
+  ]
+ },
+ "facts": [
+  "0.0",
+  "0.0007686535549398243",
+  "0.002880275410878541",
+  "0.00333720000000004",
+  "0.004694299999999929",
+  "0.00803149999999997",
+  "0.0178",
+  "0.01780662334046637",
+  "0.018972499999999948",
+  "0.02",
+  "0.03",
+  "0.0331",
+  "0.04",
+  "0.04935369906860436",
+  "0.058725977032195044",
+  "0.06",
+  "0.063",
+  "0.06338320000000008",
+  "0.07141470000000005",
+  "0.077",
+  "0.092",
+  "0.12",
+  "0.133",
+  "0.14115029999999995",
+  "0.2",
+  "0.23",
+  "0.25",
+  "0.2659",
+  "0.266",
+  "0.38461538461538464",
+  "0.489",
+  "0.5",
+  "0.511",
+  "0.5378689156500681",
+  "0.8062",
+  "0.81",
+  "0.8667",
+  "0.8924",
+  "0.93",
+  "0.9709",
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "09",
+  "1",
+  "1.0455",
+  "1.095",
+  "1.1264",
+  "1.2381",
+  "1.301",
+  "1.3071",
+  "1.5",
+  "1.78",
+  "10",
+  "100000.0",
+  "100277.76",
+  "100466.43",
+  "100800.52",
+  "100839.83",
+  "101187.03",
+  "11",
+  "118",
+  "12",
+  "12.094754205741419",
+  "13",
+  "142.415",
+  "148.5",
+  "1482.58",
+  "15",
+  "16",
+  "163.0",
+  "17.9",
+  "18",
+  "1948.1075",
+  "2",
+  "2.0",
+  "20",
+  "200",
+  "2026",
+  "245",
+  "245.0",
+  "26",
+  "26.59",
+  "26.66",
+  "27",
+  "278.0",
+  "28",
+  "29",
+  "3",
+  "3.0",
+  "3.73",
+  "30",
+  "31",
+  "355",
+  "355.0",
+  "391.6",
+  "392.0",
+  "393",
+  "4",
+  "4.0",
+  "4.94",
+  "40.8",
+  "405",
+  "405.0",
+  "421.68",
+  "423",
+  "430.0",
+  "431",
+  "44",
+  "44.73",
+  "459.0",
+  "46",
+  "49",
+  "5",
+  "5.1",
+  "5.87",
+  "50",
+  "51",
+  "52.589999999999996",
+  "553",
+  "553.0",
+  "57.5",
+  "6",
+  "6.668605280319132",
+  "6.7",
+  "6.72",
+  "60",
+  "60.46",
+  "630.0",
+  "6309.85",
+  "66",
+  "66.4",
+  "666",
+  "667.2",
+  "7",
+  "72",
+  "75",
+  "75.0",
+  "79",
+  "8",
+  "85884.97",
+  "859",
+  "87100.44",
+  "9",
+  "90715.98",
+  "91011.82",
+  "92",
+  "92.48",
+  "92591.84",
+  "92858.53",
+  "93497.51",
+  "94.424",
+  "95585.68",
+  "96036.69",
+  "96336.72",
+  "97556.78",
+  "98102.75",
+  "98162.29",
+  "98253.52",
+  "98539.14",
+  "98614.69",
+  "98616.44",
+  "98723.55",
+  "98736.06",
+  "98763.56",
+  "98833.93",
+  "98854.95",
+  "98964.42",
+  "99",
+  "99013.43",
+  "99196.85",
+  "99549.3",
+  "99589.73",
+  "99661.39",
+  "99666.28",
+  "99746.5",
+  "99940.67"
+ ],
+ "scenes": [
+  {
+   "id": "open",
+   "type": "open",
+   "chapter": "開場",
+   "visual": {
+    "date": "2026-11-12",
+    "mood": "中性",
+    "stance": "持股 46%",
+    "funds": [
+     {
+      "label": "AI 基金",
+      "nav": 99666.28,
+      "total_return": -0.00333720000000004,
+      "ret_1d": 0.0007686535549398243
+     },
+     {
+      "label": "純量化基金",
+      "nav": 92858.53,
+      "total_return": -0.07141470000000005,
+      "ret_1d": 0.002880275410878541
+     }
+    ],
+    "bench_return": -0.00803149999999997,
+    "reasons": [
+     "AI 基金有交易",
+     "風險委員會調整了權重"
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "早安，今天是11月12日的美股研究日報。",
+     "subtitle": "早安，今天是11月12日的美股研究日報。"
+    },
+    {
+     "speaker": "host",
+     "cue": "funds",
+     "text": "AI基金淨值99666元，今天決定持股46%，因為基金有交易，且風險委員會調整了權重。",
+     "subtitle": "AI基金淨值99666元，今天決定持股46%，因為基金有交易，且風險委員會調整了權重。"
+    }
+   ]
+  },
+  {
+   "id": "quant",
+   "type": "quant",
+   "chapter": "量化初篩",
+   "visual": {
+    "picks": [
+     {
+      "ticker": "MRNA",
+      "name": "Moderna",
+      "score": 1.3071,
+      "rank": 1
+     },
+     {
+      "ticker": "MPC",
+      "name": "Marathon Petroleum",
+      "score": 1.301,
+      "rank": 2
+     },
+     {
+      "ticker": "VLO",
+      "name": "Valero Energy",
+      "score": 1.2381,
+      "rank": 3
+     },
+     {
+      "ticker": "PSX",
+      "name": "Phillips 66",
+      "score": 1.1264,
+      "rank": 4
+     },
+     {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "score": 1.095,
+      "rank": 5
+     },
+     {
+      "ticker": "HUM",
+      "name": "Humana",
+      "score": 1.0455,
+      "rank": 6
+     },
+     {
+      "ticker": "OKTA",
+      "name": "Okta, Inc.",
+      "score": 0.9709,
+      "rank": 7
+     },
+     {
+      "ticker": "VTRS",
+      "name": "Viatris",
+      "score": 0.8924,
+      "rank": 8
+     },
+     {
+      "ticker": "APA",
+      "name": "APA Corporation",
+      "score": 0.8667,
+      "rank": 9
+     },
+     {
+      "ticker": "RVTY",
+      "name": "Revvity",
+      "score": 0.8062,
+      "rank": 10
+     }
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "量化初篩前三名是莫德納、馬拉松石油，還有瓦萊羅能源。這十檔交給分析師團隊逐檔辯論。",
+     "subtitle": "量化初篩前三名是莫德納、馬拉松石油，還有瓦萊羅能源。這十檔交給分析師團隊逐檔辯論。"
+    }
+   ]
+  },
+  {
+   "id": "debate-MPC",
+   "type": "debate",
+   "chapter": "Marathon Petroleum 焦點辯論",
+   "visual": {
+    "ticker": "MPC",
+    "name": "Marathon Petroleum",
+    "series": [],
+    "rating": "buy",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "中性（信心 3）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "偏多（信心 5）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "偏多（信心 4）"
+     }
+    ],
+    "conviction": 2,
+    "target": 430.0,
+    "stop": 392.0,
+    "horizon_days": 20,
+    "thesis": "MPC基本面估值明顯偏低（P/E 6.7、PEG 0.93、ROE 60%）且Q3財報強勁，技術面雖未放量突破壓力，但下殺動能已顯著減弱，隨市場資金輪動至週期股，具備修復至423-431壓力區的機會。",
+    "second": {
+     "rating": "hold",
+     "agreement": "partial"
+    },
+    "risk": {
+     "approved": true,
+     "max_weight": 0.03
+    },
+    "panel": {
+     "score": 0.0,
+     "members": [
+      {
+       "name": "巴菲特",
+       "rating": "hold"
+      },
+      {
+       "name": "林區",
+       "rating": "buy"
+      },
+      {
+       "name": "德魯肯米勒",
+       "rating": "hold"
+      },
+      {
+       "name": "貝瑞",
+       "rating": "avoid"
+      }
+     ]
+    },
+    "bull": "MPC 估值極具優勢（P/E 6.72, PEG 0.93），ROE 高達 60.46%，且 Q3 EPS $26.66 優於預期。",
+    "bear": "現在買入 MPC 風險極高，理由如下：\n\n1. 技術面假突破：目前股價仍受制於 20/50 日均線壓力（423-431）。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "Marathon Petroleum，代號MPC，現價413元。",
+     "subtitle": "Marathon Petroleum，代號MPC，現價413元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "tech",
+     "text": "技術面給中性，信心3。",
+     "subtitle": "技術面給中性，信心3。"
+    },
+    {
+     "speaker": "host",
+     "cue": "fund",
+     "text": "基本面偏多，信心5。",
+     "subtitle": "基本面偏多，信心5。"
+    },
+    {
+     "speaker": "host",
+     "cue": "news",
+     "text": "新聞面也偏多，信心4。",
+     "subtitle": "新聞面也偏多，信心4。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "我認為MPC估值划算，本益比只有6.7，PEG不到1。",
+     "subtitle": "我認為MPC估值划算，本益比只有6.7，PEG不到1。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "ROE高達60%，第三季EPS優於預期，動能正在轉強。",
+     "subtitle": "ROE高達60%，第三季EPS優於預期，動能正在轉強。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "我不同意，股價卡在423到431均線壓力，像假突破。",
+     "subtitle": "我不同意，股價卡在423到431均線壓力，像假突破。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "能源股逆風明顯，負債比115%在高利率下壓力沉重。",
+     "subtitle": "能源股逆風明顯，負債比115%在高利率下壓力沉重。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "研究結論是買進，信心2，估值偏低且財報強勁，下殺動能減弱。",
+     "subtitle": "研究結論是買進，信心2，估值偏低且財報強勁，下殺動能減弱。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "目標價430，停損392，看修復到423到431區間。",
+     "subtitle": "目標價430，停損392，看修復到423到431區間。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "二審看法部分分歧，風控核准上限3%。",
+     "subtitle": "二審看法部分分歧，風控核准上限3%。"
+    }
+   ]
+  },
+  {
+   "id": "debate-AMD",
+   "type": "debate",
+   "chapter": "Advanced Micro Devices 焦點辯論",
+   "visual": {
+    "ticker": "AMD",
+    "name": "Advanced Micro Devices",
+    "series": [],
+    "rating": "buy",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "偏多（信心 4）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "偏多（信心 5）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "偏多（信心 4）"
+     }
+    ],
+    "conviction": 3,
+    "target": 630.0,
+    "stop": 553.0,
+    "horizon_days": 20,
+    "thesis": "AMD在Nvidia領導層動盪引發的轉單預期、低PEG成長股定價與技術面V轉三重利多下仍具短期超額報酬空間，但近期漲幅已大、乖離過高，追價風險需嚴控。",
+    "second": {
+     "rating": "buy",
+     "agreement": "agree"
+    },
+    "risk": {
+     "approved": true,
+     "max_weight": 0.04
+    },
+    "panel": {
+     "score": 0.25,
+     "members": [
+      {
+       "name": "巴菲特",
+       "rating": "hold"
+      },
+      {
+       "name": "林區",
+       "rating": "buy"
+      },
+      {
+       "name": "德魯肯米勒",
+       "rating": "buy"
+      },
+      {
+       "name": "貝瑞",
+       "rating": "avoid"
+      }
+     ]
+    },
+    "bull": "AMD技術面放量V轉，站穩均線且RSI 57.5仍有空間。",
+    "bear": "身為空方研究員，我建議未來 1-3 個月應避開 AMD，理由如下：\n\n1.  情緒過熱且乖離過大： 股價 5 日內暴漲 44.73%。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "Advanced Micro Devices，代號AMD，現價585元。",
+     "subtitle": "Advanced Micro Devices，代號AMD，現價585元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "tech",
+     "text": "技術面：偏多，信心4。",
+     "subtitle": "技術面：偏多，信心4。"
+    },
+    {
+     "speaker": "host",
+     "cue": "fund",
+     "text": "基本面：偏多，信心5。",
+     "subtitle": "基本面：偏多，信心5。"
+    },
+    {
+     "speaker": "host",
+     "cue": "news",
+     "text": "新聞面：偏多，信心4。",
+     "subtitle": "新聞面：偏多，信心4。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "我認為AMD技術面放量V轉，站穩均線，RSI 57.5仍有上行空間。",
+     "subtitle": "我認為AMD技術面放量V轉，站穩均線，RSI 57.5仍有上行空間。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "獲利翻倍、PEG僅0.5，Nvidia轉單紅利還沒反映在股價裡。",
+     "subtitle": "獲利翻倍、PEG僅0.5，Nvidia轉單紅利還沒反映在股價裡。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "我不同意，股價5日內暴漲44.7%，乖離過大，獲利了結風險高。",
+     "subtitle": "我不同意，股價5日內暴漲44.7%，乖離過大，獲利了結風險高。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "TTM本益比118倍，加上10年殖利率5.1%，這只是情緒輪動。",
+     "subtitle": "TTM本益比118倍，加上10年殖利率5.1%，這只是情緒輪動。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "研究主管結論：買進，信心3。看好轉單與低PEG題材，但乖離過大需嚴控風險，目標630，停損553。",
+     "subtitle": "研究主管結論：買進，信心3。看好轉單與低PEG題材，但乖離過大需嚴控風險，目標630，停損553。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "二審一致，皆為買進。風控核准上限4.0%。",
+     "subtitle": "二審一致，皆為買進。風控核准上限4.0%。"
+    }
+   ]
+  },
+  {
+   "id": "debate-HUM",
+   "type": "debate",
+   "chapter": "Humana 焦點辯論",
+   "visual": {
+    "ticker": "HUM",
+    "name": "Humana",
+    "series": [],
+    "rating": "hold",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "偏多（信心 4）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "中性（信心 3）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "偏多（信心 4）"
+     }
+    ],
+    "conviction": 1,
+    "target": 459.0,
+    "stop": 421.68,
+    "horizon_days": 15,
+    "thesis": "HUM基本面轉折故事與消息面利多已大致反映於股價，但技術面乖離過大（40.8%）且獲利品質疑慮（淨利率僅0.81%、獲利-17.9%）尚未解除，短期風險報酬比不佳，建議觀望等待回測確認。",
+    "second": {
+     "rating": "buy",
+     "agreement": "partial"
+    },
+    "risk": {
+     "approved": true,
+     "max_weight": 0.02
+    },
+    "panel": {
+     "score": 0.25,
+     "members": [
+      {
+       "name": "巴菲特",
+       "rating": "hold"
+      },
+      {
+       "name": "林區",
+       "rating": "buy"
+      },
+      {
+       "name": "德魯肯米勒",
+       "rating": "buy"
+      },
+      {
+       "name": "貝瑞",
+       "rating": "avoid"
+      }
+     ]
+    },
+    "bull": "建議買進 HUM。",
+    "bear": "作為空方，我認為 HUM 未來 1-3 個月面臨劇烈回檔風險，理由如下：\n\n1.  技術面極度超買：股價與 200 日線乖離率高達 40.8。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "Humana，代號HUM，現價443.68元。",
+     "subtitle": "Humana，代號HUM，現價443.68元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "tech",
+     "text": "技術面分析師偏多，信心4，認為股價突破整理區，動能強勁。",
+     "subtitle": "技術面分析師偏多，信心4，認為股價突破整理區，動能強勁。"
+    },
+    {
+     "speaker": "host",
+     "cue": "fund",
+     "text": "基本面分析師中性，信心3，指出營收成長26%但獲利衰退17.9%。",
+     "subtitle": "基本面分析師中性，信心3，指出營收成長26%但獲利衰退17.9%。"
+    },
+    {
+     "speaker": "host",
+     "cue": "news",
+     "text": "新聞面分析師偏多，信心4，公司上修EPS指引，公允價值看475.54元。",
+     "subtitle": "新聞面分析師偏多，信心4，公司上修EPS指引，公允價值看475.54元。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "我認為HUM值得買進，技術面剛突破整理區，成交量放大1.68倍。",
+     "subtitle": "我認為HUM值得買進，技術面剛突破整理區，成交量放大1.68倍。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "EPS指引上修到9.5美元以上，加上251億現金儲備支撐基本面。",
+     "subtitle": "EPS指引上修到9.5美元以上，加上251億現金儲備支撐基本面。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "我不同意，股價與200日線乖離達40.8%，追高風險很高。",
+     "subtitle": "我不同意，股價與200日線乖離達40.8%，追高風險很高。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "淨利率只有0.81%，獲利衰退17.9%，獲利品質堪憂。",
+     "subtitle": "淨利率只有0.81%，獲利衰退17.9%，獲利品質堪憂。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "研究主管結論是持有觀望，信心1，目標價459元，停損421.68元。",
+     "subtitle": "研究主管結論是持有觀望，信心1，目標價459元，停損421.68元。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "核心論點是利多已反映股價，乖離過大且獲利品質疑慮未解。",
+     "subtitle": "核心論點是利多已反映股價，乖離過大且獲利品質疑慮未解。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "二審看法部分分歧，風控核准上限2%。",
+     "subtitle": "二審看法部分分歧，風控核准上限2%。"
+    }
+   ]
+  },
+  {
+   "id": "others",
+   "type": "others",
+   "chapter": "其餘標的",
+   "visual": {
+    "rows": [
+     {
+      "ticker": "VLO",
+      "name": "Valero Energy",
+      "rating": "buy",
+      "conviction": 3,
+      "approved": true,
+      "max_weight": 0.06
+     },
+     {
+      "ticker": "PSX",
+      "name": "Phillips 66",
+      "rating": "buy",
+      "conviction": 2,
+      "approved": true,
+      "max_weight": 0.03
+     },
+     {
+      "ticker": "RVTY",
+      "name": "Revvity",
+      "rating": "hold",
+      "conviction": 1,
+      "approved": true,
+      "max_weight": 0.04
+     },
+     {
+      "ticker": "CNC",
+      "name": "Centene Corporation",
+      "rating": "hold",
+      "conviction": 2,
+      "approved": true,
+      "max_weight": 0.03
+     },
+     {
+      "ticker": "MRNA",
+      "name": "Moderna",
+      "rating": "avoid",
+      "conviction": 2,
+      "approved": false,
+      "max_weight": 0.0
+     },
+     {
+      "ticker": "OKTA",
+      "name": "Okta, Inc.",
+      "rating": "hold",
+      "conviction": 1,
+      "approved": true,
+      "max_weight": 0.02
+     },
+     {
+      "ticker": "VTRS",
+      "name": "Viatris",
+      "rating": "hold",
+      "conviction": 2,
+      "approved": true,
+      "max_weight": 0.03
+     },
+     {
+      "ticker": "APA",
+      "name": "APA Corporation",
+      "rating": "hold",
+      "conviction": 2,
+      "approved": true,
+      "max_weight": 0.03
+     }
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "其餘8檔：Valero Energy買進；Phillips 66買進；Revvity持有觀望；Centene Corporation持有觀望；Moderna避開；Okta, Inc.持有觀望。",
+     "subtitle": "其餘8檔：Valero Energy買進；Phillips 66買進；Revvity持有觀望；Centene Corporation持有觀望；Moderna避開；Okta, Inc.持有觀望。"
+    }
+   ]
+  },
+  {
+   "id": "committee",
+   "type": "committee",
+   "chapter": "風險委員會",
+   "visual": {
+    "diag": {
+     "gross": 0.489,
+     "cash": 0.511,
+     "n_positions": 7,
+     "sector_weights": {
+      "ETF": 0.266,
+      "Energy": 0.12,
+      "Health Care": 0.063,
+      "Information Technology": 0.04
+     },
+     "top3_stock_weight": 0.133,
+     "weighted_beta": 0.5,
+     "avg_pairwise_corr": 0.23,
+     "est_annual_vol": 0.092,
+     "turnover": 0.077
+    },
+    "draft": [
+     {
+      "ticker": "SPY",
+      "weight": 0.2659,
+      "reason": "核心大盤曝險，取代閒置現金；尚未觸發200日均線防禦機制，維持原部位。",
+      "stop": null,
+      "target": null
+     },
+     {
+      "ticker": "VLO",
+      "weight": 0.06,
+      "reason": "止跌訊號確立、估值極低（P/E 7倍）且二審一致買進，給予風控上限滿額部位參與能源輪動修復。",
+      "stop": 355.0,
+      "target": 405.0
+     },
+     {
+      "ticker": "AMD",
+      "weight": 0.04,
+      "reason": "今日風控上限降至4%（原5.87%超限），短期漲幅已大、乖離過高，依新風控下修部位並上調停損至553以反映波動風險。",
+      "stop": 553.0,
+      "target": 630.0
+     },
+     {
+      "ticker": "PSX",
+      "weight": 0.03,
+      "reason": "觸發止跌訊號且二審一致買進，惟能源逆風與量能偏弱，採輕倉參與築底。",
+      "stop": 245.0,
+      "target": 278.0
+     },
+     {
+      "ticker": "MPC",
+      "weight": 0.03,
+      "reason": "估值極低、Q3財報強勁，但研究意見分歧且縮量反彈，依風控上限降至3%（原3.73%超限），上調停損至391.6。",
+      "stop": 391.6,
+      "target": 430.0
+     },
+     {
+      "ticker": "CNC",
+      "weight": 0.03,
+      "reason": "動能轉弱、風控上限降至3%（原4.94%超限），下修停損至66.4以符合最新風險評估，不再加碼。",
+      "stop": 66.4,
+      "target": 75.0
+     },
+     {
+      "ticker": "RVTY",
+      "weight": 0.0331,
+      "reason": "維持原部位，研究仍為觀望，更新停損/目標至今日風控建議區間。",
+      "stop": 148.5,
+      "target": 163.0
+     },
+     {
+      "ticker": "HUM",
+      "weight": 0.0178,
+      "reason": "技術乖離過大、獲利品質疑慮未解，低信心維持極小倉位觀望，不加碼。",
+      "stop": 421.68,
+      "target": 459.0
+     }
+    ],
+    "final": [
+     {
+      "ticker": "SPY",
+      "weight": 0.2659,
+      "reason": "核心大盤曝險，取代閒置現金；尚未觸發200日均線防禦機制，維持原部位。風險委員會建議下調至15-20%，惟目前無新二審一致之週期/消費標的可承接釋出資金，貿然下調將使資金閒置於現金而非真正參與廣度改善，故維持不變。",
+      "stop": null,
+      "target": null
+     },
+     {
+      "ticker": "VLO",
+      "weight": 0.06,
+      "reason": "止跌訊號確立、估值極低（P/E 7倍）且二審一致買進，給予風控上限滿額部位參與能源輪動修復。保守/中立派建議降至3-4%，惟ATR波動已反映於355-405停損/目標區間設計中，基本面與訊號未惡化，無新增風險證據支持下修，維持滿額。",
+      "stop": 355.0,
+      "target": 405.0
+     },
+     {
+      "ticker": "AMD",
+      "weight": 0.04,
+      "reason": "今日已依風控上限降至4%（原5.87%超限）並上調停損至553以反映乖離風險。積極派建議增至6%將重新超出今日風控上限，保守派建議降至2%或清倉則與3分信心之Buy評等及尚未跌破SMA50的訊號不符；現有4%部位搭配緊停損已充分反映PE 118倍、年化波動79%之風險，維持不變。",
+      "stop": 553.0,
+      "target": 630.0
+     },
+     {
+      "ticker": "PSX",
+      "weight": 0.03,
+      "reason": "觸發止跌訊號且二審一致買進，惟能源逆風與量能偏弱，採輕倉參與築底。",
+      "stop": 245.0,
+      "target": 278.0
+     },
+     {
+      "ticker": "MPC",
+      "weight": 0.03,
+      "reason": "估值極低、Q3財報強勁，但研究意見分歧且縮量反彈，今日已依風控上限降至3%（原3.73%超限）並上調停損至391.6。保守派建議再降至1.5%，惟理由與今日已執行之減碼及停損調整重複，無新增惡化證據，維持3%。",
+      "stop": 391.6,
+      "target": 430.0
+     },
+     {
+      "ticker": "CNC",
+      "weight": 0.03,
+      "reason": "動能轉弱、今日已依風控上限降至3%（原4.94%超限），下修停損至66.4。保守派建議再降至1.5%，理由與今日減碼重複，暫不進一步下修，持續觀察是否跌破均線。",
+      "stop": 66.4,
+      "target": 75.0
+     },
+     {
+      "ticker": "RVTY",
+      "weight": 0.0331,
+      "reason": "維持原部位，研究仍為觀望，更新停損/目標至今日風控建議區間。",
+      "stop": 148.5,
+      "target": 163.0
+     }
+    ],
+    "reviews": {
+     "aggressive": "現有初稿過於保守，近 50% 現金與 26% SPY 將嚴重拖累績效，完全浪費市場 72% 個股正報酬的「廣度紅利」。\n\n1.  **AMD**：研究評級為 Buy 且具轉單利多，3 分信心卻僅配 4% 過於畏縮，建議增至 **6%** 捕捉 V 轉動能。\n2.  **減少閒置**：市場環境顯示消費與金融領漲，組合卻掛零。應調降 **SPY 至 15%**，並釋放 **20% 現金** 積極配置領漲週期股。\n3.  **VLO**：估值極低（P/E 7x）且訊號確立，支持維持 **6%**。\n\n總曝險（Gross）僅 50% 無法達成超額報酬，應拉高至 75% 以上。",
+     "conservative": "作為風險委員會保守派，我對當前組合在「高利率環境」下的曝險表示高度擔憂：\n\n1.  **AMD (4%)：** 5日暴漲 44%，PE 高達 118 倍且年化波動 79%。在 10 年債殖利率 5.1% 下，任何情緒降溫將導致劇烈回撤，強烈建議將權重**降至 2% 或清倉**，優先鎖定利潤。\n2.  **能源過度集中 (12%)：** 能源為當前市場主要拖累，且 **VLO (6%)** ATR > 5% 波動極大，尚未站穩均線，建議**降至 3%**。**MPC (3%)** 槓桿過高且縮量反彈，建議**降至 1.5%**。\n3.  **弱勢醫療股：** **HUM (1.78%)** 獲利品質極差且技術面乖離過大，研究信心僅 1，應**直接清倉**。**CNC (3%)** 動能竭盡且有跌破均線風險，建議**降至 1.5%**。\n\n支持維持 49% 高現金比率，在殖利率未回落前，不應對高 Beta 或高槓桿標的給予風控上限部位。",
+     "neutral": "作為中立派，我認為目前組合在「極度保守」與「局部激進」間失衡。雖有 49% 高現金水位，但剩餘部位過度集中於當前弱勢的能源產業（12%）及高乖離的科技股。\n\n建議修改：\n1. **下調 SPY (26.59% → 20%)**：市場環境顯示「個股部位優於 SPY」，且廣度顯著改善，應縮減大盤曝險，將資金分批轉向具動能的週期或消費產業。\n2. **縮減 VLO (6% → 4%)**：能源為當前市場主要拖累且受高利壓制，VLO 雖估值低但尚未脫離中期修正，不應在逆風產業中壓滿 6% 風控上限。\n3. **維持 AMD 4% 但嚴守停損**：5 日飆漲 44% 且乖離率極高，在高殖利率環境下容錯率低，維持 4% 減重後的配置，不追價。\n\n此調整旨在平衡廣度改善的機會與能源/科技板塊的結構性風險。"
+    }
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "風險委員會檢視CIO草案，組合七檔持股，加權Beta零點五，現金占比51%。",
+     "subtitle": "風險委員會檢視CIO草案，組合七檔持股，加權Beta零點五，現金占比51%。"
+    },
+    {
+     "speaker": "host",
+     "text": "積極派批評現金太高，SPY占比太重，建議調降SPY釋出資金。",
+     "subtitle": "積極派批評現金太高，SPY占比太重，建議調降SPY釋出資金。"
+    },
+    {
+     "speaker": "host",
+     "text": "保守派擔心AMD評價過高，能源部位太重，主張大幅降低風險。",
+     "subtitle": "保守派擔心AMD評價過高，能源部位太重，主張大幅降低風險。"
+    },
+    {
+     "speaker": "host",
+     "text": "中立派建議調降SPY與VLO，但CIO僅清空HUM，其餘維持不變。",
+     "subtitle": "中立派建議調降SPY與VLO，但CIO僅清空HUM，其餘維持不變。"
+    }
+   ]
+  },
+  {
+   "id": "decision",
+   "type": "decision",
+   "chapter": "CIO 決策",
+   "visual": {
+    "target": [
+     {
+      "ticker": "SPY",
+      "weight": 0.2659
+     },
+     {
+      "ticker": "VLO",
+      "weight": 0.06
+     },
+     {
+      "ticker": "AMD",
+      "weight": 0.04
+     },
+     {
+      "ticker": "PSX",
+      "weight": 0.03
+     },
+     {
+      "ticker": "MPC",
+      "weight": 0.03
+     },
+     {
+      "ticker": "CNC",
+      "weight": 0.03
+     },
+     {
+      "ticker": "RVTY",
+      "weight": 0.0331
+     }
+    ],
+    "cash": 0.5378689156500681,
+    "pending": [
+     {
+      "ticker": "VLO",
+      "from": 0.0,
+      "to": 0.06,
+      "reason": "止跌訊號確立、估值極低（P/E 7倍）且二審一致買進，給予風控上限滿額部位參與能源輪動修復。保守/中立派建議降至3-4%，惟ATR波動已反映於355-405停損/目標區間設計中，基本面與訊號未惡化，無新增風險證據支持下修，維持滿額。"
+     },
+     {
+      "ticker": "AMD",
+      "from": 0.058725977032195044,
+      "to": 0.04,
+      "reason": "今日已依風控上限降至4%（原5.87%超限）並上調停損至553以反映乖離風險。積極派建議增至6%將重新超出今日風控上限，保守派建議降至2%或清倉則與3分信心之Buy評等及尚未跌破SMA50的訊號不符；現有4%部位搭配緊停損已充分反映PE 118倍、年化波動79%之風險，維持不變。"
+     },
+     {
+      "ticker": "PSX",
+      "from": 0.0,
+      "to": 0.03,
+      "reason": "觸發止跌訊號且二審一致買進，惟能源逆風與量能偏弱，採輕倉參與築底。"
+     },
+     {
+      "ticker": "CNC",
+      "from": 0.04935369906860436,
+      "to": 0.03,
+      "reason": "動能轉弱、今日已依風控上限降至3%（原4.94%超限），下修停損至66.4。保守派建議再降至1.5%，理由與今日減碼重複，暫不進一步下修，持續觀察是否跌破均線。"
+     },
+     {
+      "ticker": "HUM",
+      "from": 0.01780662334046637,
+      "to": 0.0,
+      "reason": "CIO 未列入目標組合"
+     }
+    ],
+    "stance": "持股 46%",
+    "view": "指數與廣度出現背離：SPY/QQQ 近5日強彈但月季報酬仍負，72%個股站上50日均線顯示資金輪動至消費、金融、工業等週期股；10年期公債殖利率維持5.1%高檔。"
+   },
+   "lines": [
+    {
+     "speaker": "cio",
+     "text": "我維持中性偏謹慎：保留SPY核心、調整AMD與CNC至風控上限，新增VLO、PSX參與能源輪動，清出HUM。",
+     "subtitle": "我維持中性偏謹慎：保留SPY核心、調整AMD與CNC至風控上限，新增VLO、PSX參與能源輪動，清出HUM。"
+    },
+    {
+     "speaker": "cio",
+     "text": "明天開盤依此調整五筆部位，現金維持約51%因應殖利率風險。",
+     "subtitle": "明天開盤依此調整五筆部位，現金維持約51%因應殖利率風險。"
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "type": "memory",
+   "chapter": "記憶與待辦",
+   "visual": {
+    "watchlist": [
+     {
+      "ticker": "HUM",
+      "reason": "因技術乖離過大、獲利品質疑慮未解且研究信心僅1分，採納保守派意見全數出清。",
+      "triggers": null,
+      "expires": null
+     }
+    ],
+    "todos": [
+     {
+      "due": "2026-11-13",
+      "task": "持續監控SPY是否失守200日均線，若失守啟動防禦機制（SPY降至10%。"
+     },
+     {
+      "due": "2026-11-20",
+      "task": "檢視VLO能否突破393-405壓力區並站上20/50MA。"
+     },
+     {
+      "due": "2026-11-15",
+      "task": "檢視PSX能否站穩20/50MA，若無法突破且回測245支撐失守則出場"
+     },
+     {
+      "due": "2026-11-18",
+      "task": "檢視AMD是否快速回測SMA50(553)。"
+     },
+     {
+      "due": "2026-12-01",
+      "task": "追蹤HUM基本面與財報品質，若獲利能見度改善且第二輪覆核轉為一致買進。"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "今天新增一檔觀察名單是漢威聯合，因訊號疑慮出清。待辦共五項，最近一項是11月13日追蹤SPY是否跌破200日均線。",
+     "subtitle": "今天新增一檔觀察名單是漢威聯合，因訊號疑慮出清。待辦共五項，最近一項是11月13日追蹤SPY是否跌破200日均線。"
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "type": "performance",
+   "chapter": "績效",
+   "visual": {
+    "funds": [
+     {
+      "label": "AI 基金",
+      "perf": {
+       "start": "2026-10-16",
+       "end": "2026-11-12",
+       "days": 20,
+       "nav": 99666.28,
+       "total_return": -0.00333720000000004,
+       "ret_1d": 0.0007686535549398243,
+       "max_drawdown": -0.018972499999999948,
+       "current_drawdown": -0.00333720000000004,
+       "cagr": null,
+       "volatility": null,
+       "sharpe": null,
+       "sortino": null,
+       "calmar": null,
+       "beta": null,
+       "alpha": null,
+       "tracking_error": null,
+       "information_ratio": null,
+       "bench_return": -0.00803149999999997,
+       "excess_return": 0.004694299999999929
+      },
+      "stats": {
+       "n_trades": 31,
+       "n_closed": 13,
+       "win_rate": 0.38461538461538464,
+       "avg_win": 94.424,
+       "avg_loss": -142.415,
+       "realized_pnl": -667.2,
+       "costs": 52.589999999999996,
+       "turnover": 6.668605280319132
+      }
+     },
+     {
+      "label": "純量化基金",
+      "perf": {
+       "start": "2026-10-16",
+       "end": "2026-11-12",
+       "days": 20,
+       "nav": 92858.53,
+       "total_return": -0.07141470000000005,
+       "ret_1d": 0.002880275410878541,
+       "max_drawdown": -0.14115029999999995,
+       "current_drawdown": -0.07141470000000005,
+       "cagr": null,
+       "volatility": null,
+       "sharpe": null,
+       "sortino": null,
+       "calmar": null,
+       "beta": null,
+       "alpha": null,
+       "tracking_error": null,
+       "information_ratio": null,
+       "bench_return": -0.00803149999999997,
+       "excess_return": -0.06338320000000008
+      },
+      "stats": {
+       "n_trades": 20,
+       "n_closed": 5,
+       "win_rate": 0.2,
+       "avg_win": 1482.58,
+       "avg_loss": -1948.1075,
+       "realized_pnl": -6309.85,
+       "costs": 92.48,
+       "turnover": 12.094754205741419
+      }
+     }
+    ],
+    "nav": {
+     "ai": [
+      {
+       "date": "2026-10-16",
+       "nav": 100000.0,
+       "bench": 100000.0
+      },
+      {
+       "date": "2026-10-26",
+       "nav": 100000.0,
+       "bench": 100277.76
+      },
+      {
+       "date": "2026-10-27",
+       "nav": 99746.5,
+       "bench": 100839.83
+      },
+      {
+       "date": "2026-10-28",
+       "nav": 99940.67,
+       "bench": 101187.03
+      },
+      {
+       "date": "2026-10-29",
+       "nav": 99661.39,
+       "bench": 100800.52
+      },
+      {
+       "date": "2026-10-30",
+       "nav": 98854.95,
+       "bench": 99013.43
+      },
+      {
+       "date": "2026-11-02",
+       "nav": 98736.06,
+       "bench": 98539.14
+      },
+      {
+       "date": "2026-11-03",
+       "nav": 98763.56,
+       "bench": 98833.93
+      },
+      {
+       "date": "2026-11-04",
+       "nav": 98964.42,
+       "bench": 100466.43
+      },
+      {
+       "date": "2026-11-05",
+       "nav": 98102.75,
+       "bench": 96036.69
+      },
+      {
+       "date": "2026-11-06",
+       "nav": 98162.29,
+       "bench": 96336.72
+      },
+      {
+       "date": "2026-11-09",
+       "nav": 98614.69,
+       "bench": 98616.44
+      },
+      {
+       "date": "2026-11-10",
+       "nav": 98723.55,
+       "bench": 98253.52
+      },
+      {
+       "date": "2026-11-11",
+       "nav": 99589.73,
+       "bench": 99549.3
+      },
+      {
+       "date": "2026-11-12",
+       "nav": 99666.28,
+       "bench": 99196.85
+      }
+     ],
+     "quant": [
+      {
+       "date": "2026-10-16",
+       "nav": 100000.0,
+       "bench": 100000.0
+      },
+      {
+       "date": "2026-10-26",
+       "nav": 100000.0,
+       "bench": 100277.76
+      },
+      {
+       "date": "2026-10-27",
+       "nav": 100000.0,
+       "bench": 100839.83
+      },
+      {
+       "date": "2026-10-28",
+       "nav": 100000.0,
+       "bench": 101187.03
+      },
+      {
+       "date": "2026-10-29",
+       "nav": 100000.0,
+       "bench": 100800.52
+      },
+      {
+       "date": "2026-10-30",
+       "nav": 100000.0,
+       "bench": 99013.43
+      },
+      {
+       "date": "2026-11-02",
+       "nav": 95585.68,
+       "bench": 98539.14
+      },
+      {
+       "date": "2026-11-03",
+       "nav": 97556.78,
+       "bench": 98833.93
+      },
+      {
+       "date": "2026-11-04",
+       "nav": 93497.51,
+       "bench": 100466.43
+      },
+      {
+       "date": "2026-11-05",
+       "nav": 85884.97,
+       "bench": 96036.69
+      },
+      {
+       "date": "2026-11-06",
+       "nav": 87100.44,
+       "bench": 96336.72
+      },
+      {
+       "date": "2026-11-09",
+       "nav": 91011.82,
+       "bench": 98616.44
+      },
+      {
+       "date": "2026-11-10",
+       "nav": 90715.98,
+       "bench": 98253.52
+      },
+      {
+       "date": "2026-11-11",
+       "nav": 92591.84,
+       "bench": 99549.3
+      },
+      {
+       "date": "2026-11-12",
+       "nav": 92858.53,
+       "bench": 99196.85
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "來看績效，AI基金上線20天，淨值約99666元，小跌0.3%，相對SPY超額0.5%。",
+     "subtitle": "來看績效，AI基金上線20天，淨值約99666元，小跌0.3%，相對SPY超額0.5%。"
+    },
+    {
+     "speaker": "host",
+     "text": "純量化基金同期淨值約92859元，跌了7.1%，落後大盤6.3%。",
+     "subtitle": "純量化基金同期淨值約92859元，跌了7.1%，落後大盤6.3%。"
+    },
+    {
+     "speaker": "host",
+     "text": "兩檔基金都成立不到一個月，數字還太早下定論，之後會持續追蹤。",
+     "subtitle": "兩檔基金都成立不到一個月，數字還太早下定論，之後會持續追蹤。"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "outro",
+   "chapter": "結尾",
+   "visual": {
+    "disclaimer": "本影片由程式自動產生，旁白為 AI 合成語音。僅供研究與紙上交易，不構成投資建議。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "以上就是今天的研究日報。這是紙上交易實驗，不構成投資建議，旁白由 AI 合成語音產生，提醒大家理性判斷。",
+     "subtitle": "以上就是今天的研究日報。這是紙上交易實驗，不構成投資建議，旁白由 AI 合成語音產生，提醒大家理性判斷。"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "reports": [
+   {
+    "scene": "open",
+    "source": "llm",
+    "attempts": 1
+   },
+   {
+    "scene": "quant",
+    "source": "llm",
+    "attempts": 1
+   },
+   {
+    "scene": "debate-MPC",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "debate-AMD",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "debate-HUM",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "others",
+    "source": "template",
+    "problems": [
+     "第 1 句長度 116 字，需在 5–60 字之間"
+    ]
+   },
+   {
+    "scene": "committee",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "decision",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "memory",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "performance",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "outro",
+    "source": "llm",
+    "attempts": 1
+   }
+  ],
+  "usage": {
+   "spent_usd": 0.3884,
+   "budget_usd": 1.0,
+   "calls": 23,
+   "by_provider": {
+    "kaggle": {
+     "calls": 23,
+     "input_tokens": 73365,
+     "output_tokens": 25824,
+     "cost_usd": 0.3883
+    }
+   }
+  }
+ }
+}
