@@ -1,6 +1,51 @@
 {
   "cash": 655.0333,
   "inception": "2026-10-16",
-  "last_rebalance": "2026-11-06",
-  "pending": null
+  "last_rebalance": "2026-11-13",
+  "pending": {
+    "decided": "2026-11-13",
+    "targets": {
+      "MPC": {
+        "weight": 0.1,
+        "reason": "量化排名 #2"
+      },
+      "VLO": {
+        "weight": 0.1,
+        "reason": "量化排名 #3"
+      },
+      "AMD": {
+        "weight": 0.1,
+        "reason": "量化排名 #8"
+      },
+      "RVTY": {
+        "weight": 0.1,
+        "reason": "量化排名 #9"
+      },
+      "APA": {
+        "weight": 0.1,
+        "reason": "量化排名 #10"
+      },
+      "CRL": {
+        "weight": 0.1,
+        "reason": "量化排名 #12"
+      },
+      "KDP": {
+        "weight": 0.1,
+        "reason": "量化排名 #13"
+      },
+      "EXPD": {
+        "weight": 0.1,
+        "reason": "量化排名 #28"
+      },
+      "ILMN": {
+        "weight": 0.1,
+        "reason": "量化排名 #30"
+      },
+      "OKTA": {
+        "weight": 0.1,
+        "reason": "量化排名 #7"
+      }
+    },
+    "ref": "reports/2026-11-13/summary.md"
+  }
 }

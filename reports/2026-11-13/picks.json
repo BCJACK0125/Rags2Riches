@@ -1,0 +1,82 @@
+{
+  "session": "2026-11-13",
+  "generated": "2026-11-14 02:42 UTC",
+  "stage": "quant_screen",
+  "picks": [
+    {
+      "ticker": "MRNA",
+      "rank": 1,
+      "score": 1.357
+    },
+    {
+      "ticker": "MPC",
+      "rank": 2,
+      "score": 1.2802
+    },
+    {
+      "ticker": "VLO",
+      "rank": 3,
+      "score": 1.1701
+    },
+    {
+      "ticker": "PSX",
+      "rank": 4,
+      "score": 1.0752
+    },
+    {
+      "ticker": "HUM",
+      "rank": 5,
+      "score": 1.0743
+    },
+    {
+      "ticker": "VTRS",
+      "rank": 6,
+      "score": 0.9423
+    },
+    {
+      "ticker": "OKTA",
+      "rank": 7,
+      "score": 0.9207
+    },
+    {
+      "ticker": "AMD",
+      "rank": 8,
+      "score": 0.8038
+    },
+    {
+      "ticker": "RVTY",
+      "rank": 9,
+      "score": 0.7923
+    },
+    {
+      "ticker": "APA",
+      "rank": 10,
+      "score": 0.7911
+    },
+    {
+      "ticker": "CNC",
+      "rank": 11,
+      "score": 0.7572
+    },
+    {
+      "ticker": "CRL",
+      "rank": 12,
+      "score": 0.75
+    },
+    {
+      "ticker": "KDP",
+      "rank": 13,
+      "score": 0.7412
+    },
+    {
+      "ticker": "COP",
+      "rank": 14,
+      "score": 0.6212
+    },
+    {
+      "ticker": "BDX",
+      "rank": 15,
+      "score": 0.6066
+    }
+  ]
+}

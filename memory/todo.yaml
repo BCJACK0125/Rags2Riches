@@ -239,8 +239,10 @@
   created: '2026-11-06'
   due: '2026-11-13'
   task: 檢視VIX是否回落至20以下及科技股止穩訊號，評估逐步恢復個股部位、降低現金水位
-  status: open
+  status: done
   source: CIO
+  done_note: VIX已回落至19.3（<20），但QQQ仍破200MA、科技股未止穩，經風險委員會複審後，AMD與RVTY全數出清轉入觀察名單，僅保留PSX/CNC/MPC/VLO防禦性與能源部位。
+  done: '2026-11-13'
 - id: t-1e5a1e
   created: '2026-11-06'
   due: '2026-11-10'
@@ -347,8 +349,10 @@
   created: '2026-11-12'
   due: '2026-11-13'
   task: 持續監控SPY是否失守200日均線，若失守啟動防禦機制（SPY降至10%、現金升至90%）
-  status: open
+  status: done
   source: CIO
+  done_note: 目前資料顯示SPY尚未明確跌破200日均線（5日內+2.59%），暫不啟動防禦機制，SPY部位維持26.6%不變，持續監控中。
+  done: '2026-11-13'
 - id: t-45cba6
   created: '2026-11-12'
   due: '2026-11-20'
@@ -371,5 +375,29 @@
   created: '2026-11-12'
   due: '2026-12-01'
   task: 追蹤HUM基本面與財報品質，若獲利能見度改善且第二輪覆核轉為一致買進，再評估是否重新納入組合
+  status: open
+  source: CIO
+- id: t-fe791b
+  created: '2026-11-13'
+  due: '2026-11-21'
+  task: 檢查QQQ是否重新站回200日均線，若站回可考慮將AMD由觀察名單重新建倉至正常權重
+  status: open
+  source: CIO
+- id: t-2d8b1e
+  created: '2026-11-13'
+  due: '2026-12-01'
+  task: OKTA財報公布，依結果決定是否解除觀望並評估進場（w-7a7b21條件）
+  status: open
+  source: CIO
+- id: t-1c1a48
+  created: '2026-11-13'
+  due: '2026-11-20'
+  task: 檢視10年期公債殖利率是否回落至5.0%以下，若回落可評估加碼能源以外的成長股，並重新檢視RVTY估值壓縮狀況
+  status: open
+  source: CIO
+- id: t-da497b
+  created: '2026-11-13'
+  due: '2026-11-25'
+  task: 若委員會持續提議納入APA、HUM等新標的，需先完成正式二審研究流程（含panel score與conviction評級）後再議，目前資料不足以支持納入
   status: open
   source: CIO
