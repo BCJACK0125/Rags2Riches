@@ -73,8 +73,10 @@
   created: '2026-10-22'
   due: '2026-11-15'
   task: 追蹤VLO是否回測SMA20支撐413.86企穩或跌破411，依風控上限2%評估小部位進場
-  status: open
+  status: done
   source: CIO
+  done_note: VLO未明顯回測SMA20支撐，依保守派/中立派建議從3.76%下修至2%，停損維持344.0
+  done: '2026-11-16'
 - id: t-6e1350
   created: '2026-10-22'
   due: '2026-10-28'
@@ -267,8 +269,10 @@
   created: '2026-11-09'
   due: '2026-11-16'
   task: 提前檢視RVTY是否出現法人資金流出（委員會保守派提出但未經數據確認之疑慮），並觀察MACD是否翻正，決定維持3.5%或加碼至0.04上限／提前執行152.26停損
-  status: open
+  status: done
   source: CIO
+  done_note: RVTY目前未持有部位，研究轉為sell評級且風控max_weight=0，無需加碼或停損動作，移至觀察名單追蹤反彈訊號
+  done: '2026-11-16'
 - id: t-c383f5
   created: '2026-11-09'
   due: '2026-12-09'
@@ -363,8 +367,10 @@
   created: '2026-11-12'
   due: '2026-11-15'
   task: 檢視PSX能否站穩20/50MA，若無法突破且回測245支撐失守則出場
-  status: open
+  status: done
   source: CIO
+  done_note: PSX未能站穩20/50MA，維持風控上限4%，停損維持245.5；保守派縮減建議未採納
+  done: '2026-11-16'
 - id: t-6fc644
   created: '2026-11-12'
   due: '2026-11-18'
@@ -399,5 +405,29 @@
   created: '2026-11-13'
   due: '2026-11-25'
   task: 若委員會持續提議納入APA、HUM等新標的，需先完成正式二審研究流程（含panel score與conviction評級）後再議，目前資料不足以支持納入
+  status: open
+  source: CIO
+- id: t-d8cd9f
+  created: '2026-11-16'
+  due: '2026-11-30'
+  task: 追蹤10年期殖利率是否回落至5%以下或VIX降至20以下，作為重新加碼風險性資產（含科技股、HUM等醫療標的）的訊號
+  status: open
+  source: CIO
+- id: t-c124e4
+  created: '2026-11-16'
+  due: '2026-12-01'
+  task: 檢視PSX能否站穩20/50MA並守住245.5支撐，若跌破則出清
+  status: open
+  source: CIO
+- id: t-7edac1
+  created: '2026-11-16'
+  due: '2026-12-01'
+  task: 檢視VLO、MPC是否跌破各自停損（344.0/372.7），或反彈至目標價附近評估獲利了結，並重新評估能源板塊整體配置上限
+  status: open
+  source: CIO
+- id: t-3d210a
+  created: '2026-11-16'
+  due: '2026-12-01'
+  task: 追蹤CNC是否觸及76目標價或回落至70.14停損，評估是否全數出清剩餘1.5%部位
   status: open
   source: CIO

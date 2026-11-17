@@ -19,3 +19,5 @@ date,ticker,side,shares,price,value,cost,realized_pnl,reason,ref
 2026-11-09,RVTY,BUY,56,157.44,8816.64,4.41,0.0,量化排名 #3,reports/2026-11-06/summary.md
 2026-11-09,APA,BUY,202,43.93,8873.86,4.44,0.0,量化排名 #5,reports/2026-11-06/summary.md
 2026-11-09,KDP,BUY,241,36.7,8844.7,4.42,0.0,量化排名 #11,reports/2026-11-06/summary.md
+2026-11-16,CPAY,SELL,19,464.96,8834.24,4.42,101.46,不在目標組合,reports/2026-11-13/summary.md
+2026-11-16,OKTA,BUY,51,178.0,9078.0,4.54,0.0,量化排名 #7,reports/2026-11-13/summary.md
