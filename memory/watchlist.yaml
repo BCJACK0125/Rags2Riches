@@ -1876,8 +1876,10 @@
   - type: price_above
     value: 554.55
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-11-17'
+  trigger_note: 收盤 503.41 ≤ 504.00
 - id: w-7f71d5
   ticker: RVTY
   added: '2026-11-13'
@@ -1994,7 +1996,7 @@
   - type: price_above
     value: 76.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-6f80da
   ticker: MPC
@@ -2006,7 +2008,7 @@
   - type: price_above
     value: 425
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-4e38ca
   ticker: PSX
@@ -2018,7 +2020,7 @@
   - type: price_above
     value: 269.3
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-5d39ca
   ticker: VLO
@@ -2032,7 +2034,7 @@
   - type: date
     value: '2027-01-28'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-586371
   ticker: MRNA
@@ -2046,7 +2048,7 @@
   - type: date
     value: '2026-11-30'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-c1619c
   ticker: VTRS
@@ -2058,7 +2060,7 @@
   - type: price_above
     value: 21.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-bfa094
   ticker: APA
@@ -2072,7 +2074,7 @@
   - type: date
     value: '2026-11-21'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-e181ae
   ticker: CRL
@@ -2098,7 +2100,7 @@
   - type: date
     value: '2026-12-15'
   expires: '2026-12-15'
-  status: active
+  status: replaced
   source: CIO
 - id: w-2f1991
   ticker: RVTY
@@ -2109,6 +2111,168 @@
     value: 145.7
   - type: price_above
     value: 150.8
+  expires: '2026-12-15'
+  status: replaced
+  source: CIO
+- id: w-cce63d
+  ticker: AMD
+  added: '2026-11-17'
+  reason: 若股價重新站回50日均線且QQQ回到200日均線之上，顯示總經與個股動能同步轉強，可重新評估買入；若跌破404.4則確認結構轉空應避開
+  triggers:
+  - type: price_below
+    value: 404.4
+  - type: price_above
+    value: 555.04
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-8a0494
+  ticker: CNC
+  added: '2026-11-17'
+  reason: 若股價回檔至20日線（約70.23）或近期低點68.5附近獲得量能支撐，風險報酬轉佳可重新評估買進；或若放量突破76.01新高且站穩，可視為趨勢延續訊號
+  triggers:
+  - type: price_below
+    value: 70.0
+  - type: price_above
+    value: 76.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-1813dc
+  ticker: MPC
+  added: '2026-11-17'
+  reason: 若股價站穩並突破425壓力區，或總經風險情緒明顯緩解（VIX回落、殖利率回落），可重新評估進場做多；若跌破372.7支撐則轉趨避風險，避免抄底。
+  triggers:
+  - type: price_below
+    value: 372.7
+  - type: price_above
+    value: 425
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-1b37c2
+  ticker: PSX
+  added: '2026-11-17'
+  reason: 若股價站穩269.3以上且總經risk-off環境緩解（VIX回落、殖利率見頂），可考慮轉為加碼買進；若跌破245.7支撐則轉為避險出場
+  triggers:
+  - type: price_below
+    value: 245.7
+  - type: price_above
+    value: 269.3
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-ae7f6f
+  ticker: VLO
+  added: '2026-11-17'
+  reason: 若站回400（SMA50）確立突破且量能放大，或在346附近獲得確認支撐並MACD轉正，可重新評估加碼；若跌破344則應對現有部位停損離場
+  triggers:
+  - type: price_below
+    value: 344
+  - type: price_above
+    value: 400
+  - type: date
+    value: '2027-01-28'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-c33f54
+  ticker: VTRS
+  added: '2026-11-17'
+  reason: 若股價回檔至支撐區19.0-19.4且RSI降溫顯示健康修正後止穩，或站穩21.5以上且基本面確認轉正，可重新評估介入
+  triggers:
+  - type: price_below
+    value: 19.0
+  - type: price_above
+    value: 21.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-52d6bf
+  ticker: HUM
+  added: '2026-11-17'
+  reason: 若股價回落至SMA20支撐（426.77）附近且未破關鍵低點、同時CMS新規出現放緩或淡化跡象，可重新評估逢低布局；若跌破424.25則確認趨勢轉弱，應等待更深回調或政策明朗。
+  triggers:
+  - type: price_below
+    value: 426.77
+  - type: price_above
+    value: 461.25
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-4e29f4
+  ticker: MRNA
+  added: '2026-11-17'
+  reason: 若股價放量站穩SMA20(228.1)以上顯示資金重新流入，或有效跌破200元後止穩且FCF/現金流出現改善訊號，可重新評估多頭機會
+  triggers:
+  - type: price_below
+    value: 198.8
+  - type: price_above
+    value: 228.1
+  - type: date
+    value: '2026-11-30'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-9059a8
+  ticker: APA
+  added: '2026-11-17'
+  reason: 若罷工落幕、產量恢復且股價站穩48.5以上並有量能確認突破，或回測43.5-44.5支撐企穩，可轉為買進訊號；跌破42則應放棄觀望
+  triggers:
+  - type: price_below
+    value: 43.5
+  - type: price_above
+    value: 48.5
+  - type: date
+    value: '2026-11-21'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-96e9a0
+  ticker: RVTY
+  added: '2026-11-17'
+  reason: 若股價站回150.8（近SMA50）確認反彈訊號，或大盤風險情緒緩解(VIX回落)，則空頭論點需重新評估；若跌破145.7則加碼確認空頭動能
+  triggers:
+  - type: price_below
+    value: 145.7
+  - type: price_above
+    value: 150.8
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-d69198
+  ticker: AMD
+  added: '2026-11-17'
+  reason: 已跌破504支撐確認反彈失敗，待站回50MA(548.6)且科技股資金流轉強再重新評估；若跌破404.4則技術結構進一步轉空。
+  triggers:
+  - type: price_above
+    value: 548.6
+  - type: price_below
+    value: 404.4
+  expires: '2026-12-15'
+  status: active
+  source: CIO
+- id: w-5de934
+  ticker: PSX
+  added: '2026-11-17'
+  reason: 因conviction僅1且技術面已確認走空，予以全數出清；若股價重新站回原停損線245以上，視為初步止跌訊號，重新評估能源板塊配置。
+  triggers:
+  - type: price_above
+    value: 245.0
+  expires: '2026-12-15'
+  status: active
+  source: CIO
+- id: w-f119db
+  ticker: MPC
+  added: '2026-11-17'
+  reason: 連三次進場皆套牢、空頭排列未反轉，予以全數出清；若股價重新站回原停損線370以上，視為止跌訊號，再評估是否重新建倉。
+  triggers:
+  - type: price_above
+    value: 370.0
   expires: '2026-12-15'
   status: active
   source: CIO

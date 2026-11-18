@@ -283,14 +283,18 @@
   created: '2026-11-10'
   due: '2026-11-17'
   task: 複查市場廣度（50日線以上個股比例、52週新高比例）是否持續轉強，決定是否降低現金水位加碼SPY或個股
-  status: open
+  status: done
   source: CIO
+  done_note: 市場廣度背離（僅防禦類股領漲，科技股-10.13%），VIX高檔、QQQ已破200MA，判斷維持高現金水位(~66%)不加碼，待廣度確認轉強再行動。
+  done: '2026-11-17'
 - id: t-ba3e53
   created: '2026-11-10'
   due: '2026-11-17'
   task: 檢視AMD是否站上SMA50(548.6)且科技股資金流出是否轉緩，若確認則評估回補至風控上限5%（需重新送審）
-  status: open
+  status: done
   source: CIO
+  done_note: AMD收盤503.41未站上SMA50(548.6)，且已跌破504關鍵支撐確認反彈失敗，維持觀望不回補，移入新watchlist持續追蹤。
+  done: '2026-11-17'
 - id: t-df249e
   created: '2026-11-10'
   due: '2026-11-11'
@@ -429,5 +433,29 @@
   created: '2026-11-16'
   due: '2026-12-01'
   task: 追蹤CNC是否觸及76目標價或回落至70.14停損，評估是否全數出清剩餘1.5%部位
+  status: open
+  source: CIO
+- id: t-84103e
+  created: '2026-11-17'
+  due: '2026-11-20'
+  task: 緊盯SPY是否出現收盤確認跌破200日均線，一旦確認則啟動核心部位減碼計畫（如降至20%附近），避免被動承受系統性補跌風險
+  status: open
+  source: CIO
+- id: t-9dea73
+  created: '2026-11-17'
+  due: '2026-11-24'
+  task: 追蹤VIX是否回落至20以下、10年期殖利率是否跌破5%，若總經risk-off緩解則評估降低現金水位加碼SPY或能源股
+  status: open
+  source: CIO
+- id: t-98e878
+  created: '2026-11-17'
+  due: '2026-11-21'
+  task: 檢查APA北海罷工進展與股價是否站穩48.5以上，決定是否納入觀察名單轉為買進
+  status: open
+  source: CIO
+- id: t-ba4f8f
+  created: '2026-11-17'
+  due: '2026-12-01'
+  task: 追蹤VLO止損是否觸發；同時關注MPC(370以上)與PSX(245以上)是否收復前波支撐，視12月OPEC+/煉油利差數據評估是否重新建立能源曝險
   status: open
   source: CIO
