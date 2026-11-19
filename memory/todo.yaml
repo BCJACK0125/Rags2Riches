@@ -379,8 +379,10 @@
   created: '2026-11-12'
   due: '2026-11-18'
   task: 檢視AMD是否快速回測SMA50(553)，若跌破則依停損出場並檢討動能股配置邏輯
-  status: open
+  status: done
   source: CIO
+  done_note: AMD今日收530.14，仍未回測站穩SMA50(548.6)，維持觀望不加碼，持續列入觀察名單；風險委員會建議建倉遭否決(見commentary)
+  done: '2026-11-18'
 - id: t-b32165
   created: '2026-11-12'
   due: '2026-12-01'
@@ -457,5 +459,29 @@
   created: '2026-11-17'
   due: '2026-12-01'
   task: 追蹤VLO止損是否觸發；同時關注MPC(370以上)與PSX(245以上)是否收復前波支撐，視12月OPEC+/煉油利差數據評估是否重新建立能源曝險
+  status: open
+  source: CIO
+- id: t-551d08
+  created: '2026-11-18'
+  due: '2026-11-25'
+  task: 檢視CNC是否站穩50日線(約67.46)且守住週線支撐63.4，若跌破則執行停損出場
+  status: open
+  source: CIO
+- id: t-e54306
+  created: '2026-11-18'
+  due: '2026-11-28'
+  task: 檢視TGT(現1%縮量倉位)是否守住159.8停損或向168.7目標推進，因R:R偏差，不宜在未改善前加碼
+  status: open
+  source: CIO
+- id: t-d85820
+  created: '2026-11-18'
+  due: '2026-12-01'
+  task: 檢視OKTA財報結果，若站回197.3以上且營收指引穩健，重新評估買進
+  status: open
+  source: CIO
+- id: t-eeb5f0
+  created: '2026-11-18'
+  due: '2026-11-21'
+  task: 追蹤SPY是否出現類似QQQ的200日線破位訊號，若確認破位則重新評估核心部位權重
   status: open
   source: CIO
