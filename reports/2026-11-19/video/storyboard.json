@@ -1,0 +1,1306 @@
+{
+ "version": 1,
+ "date": "2026-11-19",
+ "significant": {
+  "flag": true,
+  "reasons": [
+   "AI 基金有交易"
+  ]
+ },
+ "facts": [
+  "0",
+  "0.0",
+  "0.00520182366295574",
+  "0.018888602035625923",
+  "0.029",
+  "0.029761600000000055",
+  "0.03",
+  "0.032",
+  "0.03231509999999993",
+  "0.055117400000000094",
+  "0.062076699999999985",
+  "0.06557439361313028",
+  "0.11719410000000008",
+  "0.14115029999999995",
+  "0.14719004087672646",
+  "0.16159784422600448",
+  "0.2",
+  "0.25",
+  "0.25807377014265476",
+  "0.2582401271392142",
+  "0.27184502602726124",
+  "0.2913106195544491",
+  "0.3333333333333333",
+  "0.37037037037037035",
+  "0.3913501812223464",
+  "0.41264727329215084",
+  "0.71",
+  "0.7298624956053742",
+  "0.7417599040039818",
+  "0.75",
+  "0.8",
+  "0.867",
+  "0.8794",
+  "0.8886",
+  "0.8959",
+  "0.9014",
+  "01",
+  "02",
+  "024",
+  "03",
+  "04",
+  "05",
+  "06",
+  "09",
+  "1",
+  "1.0069",
+  "1.01",
+  "1.0487",
+  "1.0739",
+  "1.1446",
+  "1.2574032057513898",
+  "1.2705",
+  "1.9910009637243697",
+  "10",
+  "10.75590453060598",
+  "100000.0",
+  "100277.76",
+  "100466.43",
+  "100800.52",
+  "100839.83",
+  "101.44000000000001",
+  "101187.03",
+  "11",
+  "119.9270588235294",
+  "12",
+  "13",
+  "1301.4099999999999",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "19.0",
+  "1948.1075",
+  "2",
+  "2.0741511910733417",
+  "2.2",
+  "2.9707765000886344",
+  "20",
+  "200",
+  "2026",
+  "21",
+  "22",
+  "24",
+  "25",
+  "25.8",
+  "26",
+  "27",
+  "28",
+  "28.44",
+  "281",
+  "29",
+  "3",
+  "3.1433652218741788",
+  "3.2",
+  "3.73",
+  "30",
+  "313",
+  "315.0",
+  "345.0",
+  "353",
+  "359",
+  "367.93",
+  "4",
+  "4.13",
+  "4.21",
+  "4.803375929550469",
+  "4.9",
+  "43.5",
+  "48",
+  "48.5",
+  "5",
+  "5.05",
+  "5.170817884236692",
+  "6",
+  "60.9",
+  "6208.39",
+  "7",
+  "7.096133758878513",
+  "7.5603867821561765",
+  "73.73499999999999",
+  "74.31",
+  "792.02",
+  "8",
+  "80",
+  "85",
+  "85884.97",
+  "87100.44",
+  "88",
+  "88280.59",
+  "89118.97",
+  "89980.19",
+  "9",
+  "9.134086407560774",
+  "90071.69",
+  "90715.98",
+  "91011.82",
+  "92221.81",
+  "92591.84",
+  "92858.53",
+  "93497.51",
+  "93792.33",
+  "95585.68",
+  "95669.83",
+  "95963.32",
+  "96036.69",
+  "96336.72",
+  "96947.27",
+  "97",
+  "97023.84",
+  "97531.18",
+  "97556.78",
+  "97854.8",
+  "98102.75",
+  "98162.29",
+  "98253.52",
+  "98261.06",
+  "98539.14",
+  "98614.69",
+  "98616.44",
+  "98723.55",
+  "98736.06",
+  "98763.56",
+  "98833.93",
+  "98836.55",
+  "98854.95",
+  "98964.42",
+  "99013.43",
+  "99178.2",
+  "99196.85",
+  "99549.3",
+  "99589.73",
+  "99661.39",
+  "99666.28",
+  "99746.5",
+  "99940.67"
+ ],
+ "scenes": [
+  {
+   "id": "open",
+   "type": "open",
+   "chapter": "開場",
+   "visual": {
+    "date": "2026-11-19",
+    "mood": "風險趨避",
+    "stance": "持股 26%",
+    "funds": [
+     {
+      "label": "AI 基金",
+      "nav": 97023.84,
+      "total_return": -0.029761600000000055,
+      "ret_1d": -0.00520182366295574
+     },
+     {
+      "label": "純量化基金",
+      "nav": 88280.59,
+      "total_return": -0.11719410000000008,
+      "ret_1d": -0.018888602035625923
+     }
+    ],
+    "bench_return": -0.062076699999999985,
+    "reasons": [
+     "AI 基金有交易"
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "早安，今天是11月19日的美股研究日報。",
+     "subtitle": "早安，今天是11月19日的美股研究日報。"
+    },
+    {
+     "speaker": "host",
+     "cue": "funds",
+     "text": "AI基金淨值97024元，今天決定持股26%，因為AI基金有交易，今天特別值得關注。",
+     "subtitle": "AI基金淨值97024元，今天決定持股26%，因為AI基金有交易，今天特別值得關注。"
+    }
+   ]
+  },
+  {
+   "id": "quant",
+   "type": "quant",
+   "chapter": "量化初篩",
+   "visual": {
+    "picks": [
+     {
+      "ticker": "MPC",
+      "name": "Marathon Petroleum",
+      "score": 1.2705,
+      "rank": 1
+     },
+     {
+      "ticker": "VTRS",
+      "name": "Viatris",
+      "score": 1.1446,
+      "rank": 2
+     },
+     {
+      "ticker": "CRL",
+      "name": "Charles River Laboratories",
+      "score": 1.0739,
+      "rank": 3
+     },
+     {
+      "ticker": "VLO",
+      "name": "Valero Energy",
+      "score": 1.0487,
+      "rank": 4
+     },
+     {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "score": 1.0069,
+      "rank": 5
+     },
+     {
+      "ticker": "TGT",
+      "name": "Target Corporation",
+      "score": 0.9014,
+      "rank": 6
+     },
+     {
+      "ticker": "RVTY",
+      "name": "Revvity",
+      "score": 0.8959,
+      "rank": 7
+     },
+     {
+      "ticker": "HAS",
+      "name": "Hasbro",
+      "score": 0.8886,
+      "rank": 8
+     },
+     {
+      "ticker": "APA",
+      "name": "APA Corporation",
+      "score": 0.8794,
+      "rank": 9
+     },
+     {
+      "ticker": "HUM",
+      "name": "Humana",
+      "score": 0.867,
+      "rank": 10
+     }
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "量化初篩前三名是馬拉松石油、邁蘭，還有查爾斯河實驗室。這十檔接下來交給分析師團隊逐檔辯論。",
+     "subtitle": "量化初篩前三名是馬拉松石油、邁蘭，還有查爾斯河實驗室。這十檔接下來交給分析師團隊逐檔辯論。"
+    }
+   ]
+  },
+  {
+   "id": "debate-MPC",
+   "type": "debate",
+   "chapter": "Marathon Petroleum 焦點辯論",
+   "visual": {
+    "ticker": "MPC",
+    "name": "Marathon Petroleum",
+    "series": [],
+    "rating": "sell",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "偏空（信心 3）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "偏多（信心 5）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "中性（信心 5）"
+     }
+    ],
+    "conviction": 2,
+    "target": 345.0,
+    "stop": null,
+    "horizon_days": 20,
+    "thesis": "MPC技術面空頭排列未歇、總經環境風險趨避加劇，而基本面低本益比實為營收與盈餘成長嚴重背離下的價值陷阱，預期續探353元支撐甚至更低。",
+    "second": {
+     "rating": "hold",
+     "agreement": "partial"
+    },
+    "risk": {
+     "approved": false,
+     "max_weight": 0.0
+    },
+    "panel": {
+     "score": -0.25,
+     "members": [
+      {
+       "name": "巴菲特",
+       "rating": "hold"
+      },
+      {
+       "name": "林區",
+       "rating": "buy"
+      },
+      {
+       "name": "德魯肯米勒",
+       "rating": "avoid"
+      },
+      {
+       "name": "貝瑞",
+       "rating": "avoid"
+      }
+     ]
+    },
+    "bull": "MPC現價367.93元，具備強大價值支撐。",
+    "bear": "儘管多方強調估值低，但 MPC 盈餘成長僅 4.9%，遠落後 60.9% 的營收成長，反映成本失控或利潤率嚴重壓縮。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "Marathon Petroleum，代號 MPC，現價—元。",
+     "subtitle": "Marathon Petroleum，代號 MPC，現價—元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "tech",
+     "text": "技術面：偏空（信心 3）",
+     "subtitle": "技術面：偏空（信心 3）"
+    },
+    {
+     "speaker": "host",
+     "cue": "fund",
+     "text": "基本面：偏多（信心 5）",
+     "subtitle": "基本面：偏多（信心 5）"
+    },
+    {
+     "speaker": "host",
+     "cue": "news",
+     "text": "新聞面：中性（信心 5）",
+     "subtitle": "新聞面：中性（信心 5）"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "MPC現價367.93元，具備強大價值支撐。",
+     "subtitle": "MPC現價367.93元，具備強大價值支撐。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "儘管多方強調估值低，但 MPC 盈餘成長僅 4.9%，遠落後 60.9% 的營收成長，反映成本失控或利潤率嚴重壓縮。",
+     "subtitle": "儘管多方強調估值低，但 MPC 盈餘成長僅 4.9%，遠落後 60.9% 的營收成長，反映成本失控或利潤率嚴重壓縮。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "研究主管的結論：賣出，信心2。MPC技術面空頭排列未歇、總經環境風險趨避加劇，而基本面低本益比實為營收與盈餘成長嚴重背離下的價值陷阱，預期續探353元支撐甚至更低。",
+     "subtitle": "研究主管的結論：賣出，信心2。MPC技術面空頭排列未歇、總經環境風險趨避加劇，而基本面低本益比實為營收與盈餘成長嚴重背離下的價值陷阱，預期續探353元支撐甚至更低。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "二審部分分歧。風控不核准建倉。",
+     "subtitle": "二審部分分歧。風控不核准建倉。"
+    }
+   ]
+  },
+  {
+   "id": "debate-VTRS",
+   "type": "debate",
+   "chapter": "Viatris 焦點辯論",
+   "visual": {
+    "ticker": "VTRS",
+    "name": "Viatris",
+    "series": [],
+    "rating": "avoid",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "偏多（信心 3）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "中性（信心 3）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "中性（信心 4）"
+     }
+    ],
+    "conviction": 2,
+    "target": 19.0,
+    "stop": null,
+    "horizon_days": 20,
+    "thesis": "大盤風險趨避環境下，VTRS 技術動能轉弱且基本面實質虧損、高槓桿，追高風險報酬比不佳，維持觀望。",
+    "second": {
+     "rating": "hold",
+     "agreement": "partial"
+    },
+    "risk": {
+     "approved": false,
+     "max_weight": 0.0
+    },
+    "panel": {
+     "score": -0.75,
+     "members": [
+      {
+       "name": "巴菲特",
+       "rating": "avoid"
+      },
+      {
+       "name": "林區",
+       "rating": "hold"
+      },
+      {
+       "name": "德魯肯米勒",
+       "rating": "avoid"
+      },
+      {
+       "name": "貝瑞",
+       "rating": "avoid"
+      }
+     ]
+    },
+    "bull": "在極度風險趨避（VIX 28.44）的環境中，VTRS 是理想的避險標的：\n\n1. 獲利轉骨實績：Q3 非 GAAP EPS 達 0.71 。",
+    "bear": "我強烈反對此時買入，VTRS 絕非避險天堂：\n\n1. 獲利虛假與成長停滯：多方忽視了實質淨利率（-4.13%）與 ROE（-4.21%）均為。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "Viatris，代號VTRS，現價19.88元。",
+     "subtitle": "Viatris，代號VTRS，現價19.88元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "tech",
+     "text": "技術面分析師偏多，信心3。",
+     "subtitle": "技術面分析師偏多，信心3。"
+    },
+    {
+     "speaker": "host",
+     "cue": "fund",
+     "text": "基本面分析師中性，信心3。",
+     "subtitle": "基本面分析師中性，信心3。"
+    },
+    {
+     "speaker": "host",
+     "cue": "news",
+     "text": "新聞面分析師中性，信心4。",
+     "subtitle": "新聞面分析師中性，信心4。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "我認為在VIX站上28.44的風險趨避環境裡，VTRS是不錯的防禦標的。",
+     "subtitle": "我認為在VIX站上28.44的風險趨避環境裡，VTRS是不錯的防禦標的。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "Q3非GAAP每股盈餘0.71美元，大幅超預期11.3%，顯示獲利體質改善。",
+     "subtitle": "Q3非GAAP每股盈餘0.71美元，大幅超預期11.3%，顯示獲利體質改善。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "我不同意，VTRS的淨利率和ROE都是負的，實質上還在虧損。",
+     "subtitle": "我不同意，VTRS的淨利率和ROE都是負的，實質上還在虧損。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "槓桿率高達99.2%，加上技術面MACD轉負，動能已經轉弱。",
+     "subtitle": "槓桿率高達99.2%，加上技術面MACD轉負，動能已經轉弱。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "研究主管結論是避開，信心2，目標價19元，停損18.68元，操作期間20個交易日。",
+     "subtitle": "研究主管結論是避開，信心2，目標價19元，停損18.68元，操作期間20個交易日。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "主因是大盤風險趨避下，VTRS動能轉弱且基本面實質虧損、高槓桿，追高風險報酬比不佳。",
+     "subtitle": "主因是大盤風險趨避下，VTRS動能轉弱且基本面實質虧損、高槓桿，追高風險報酬比不佳。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "二審看法部分分歧，傾向中性觀望；風控最終不核准建倉，上限設為0%。",
+     "subtitle": "二審看法部分分歧，傾向中性觀望；風控最終不核准建倉，上限設為0%。"
+    }
+   ]
+  },
+  {
+   "id": "debate-CRL",
+   "type": "debate",
+   "chapter": "Charles River Laboratories 焦點辯論",
+   "visual": {
+    "ticker": "CRL",
+    "name": "Charles River Laboratories",
+    "series": [],
+    "rating": "avoid",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "中性（信心 3）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "中性（信心 3）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "偏多（信心 3）"
+     }
+    ],
+    "conviction": 2,
+    "target": 315.0,
+    "stop": null,
+    "horizon_days": 20,
+    "thesis": "總經風險趨避環境疊加CRL財務體質脆弱（高槓桿、營收衰退）與技術面轉弱，短期維持規避，等待313支撐或359突破確認方向",
+    "second": {
+     "rating": "hold",
+     "agreement": "partial"
+    },
+    "risk": {
+     "approved": false,
+     "max_weight": 0.0
+    },
+    "panel": {
+     "score": -0.75,
+     "members": [
+      {
+       "name": "巴菲特",
+       "rating": "avoid"
+      },
+      {
+       "name": "林區",
+       "rating": "hold"
+      },
+      {
+       "name": "德魯肯米勒",
+       "rating": "avoid"
+      },
+      {
+       "name": "貝瑞",
+       "rating": "avoid"
+      }
+     ]
+    },
+    "bull": "CRL 正處於獲利反彈前的評價窪地。",
+    "bear": "CRL 風險極高，反對買進：\n1. 財務脆弱：淨利率僅 1.01% 且營收衰退 2.2%，多方期待的獲利反轉缺乏基礎。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "今天來看Charles River Laboratories，代號CRL，現價328元。",
+     "subtitle": "今天來看Charles River Laboratories，代號CRL，現價328元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "tech",
+     "text": "技術面給中性評等，信心3分。",
+     "subtitle": "技術面給中性評等，信心3分。"
+    },
+    {
+     "speaker": "host",
+     "cue": "fund",
+     "text": "基本面同樣中性，信心3分。",
+     "subtitle": "基本面同樣中性，信心3分。"
+    },
+    {
+     "speaker": "host",
+     "cue": "news",
+     "text": "新聞面偏多，信心3分。",
+     "subtitle": "新聞面偏多，信心3分。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "我認為CRL正處於獲利反彈前的評價窪地。",
+     "subtitle": "我認為CRL正處於獲利反彈前的評價窪地。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "Forward本益比只有25.3倍，PEG僅0.12，轉機已經浮現。",
+     "subtitle": "Forward本益比只有25.3倍，PEG僅0.12，轉機已經浮現。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "我不同意，CRL財務脆弱，淨利率僅1.01%，營收衰退2.2%。",
+     "subtitle": "我不同意，CRL財務脆弱，淨利率僅1.01%，營收衰退2.2%。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "技術面也轉弱，MACD負向動能擴大，已跌破20日線。",
+     "subtitle": "技術面也轉弱，MACD負向動能擴大，已跌破20日線。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "研究結論是避開，信心2分。",
+     "subtitle": "研究結論是避開，信心2分。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "總經風險趨避，加上CRL財務脆弱與技術轉弱，維持規避。",
+     "subtitle": "總經風險趨避，加上CRL財務脆弱與技術轉弱，維持規避。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "目標價315元，停損313元，觀察20個交易日。",
+     "subtitle": "目標價315元，停損313元，觀察20個交易日。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "二審看法部分分歧，風控不核准建倉，上限設為0%。",
+     "subtitle": "二審看法部分分歧，風控不核准建倉，上限設為0%。"
+    }
+   ]
+  },
+  {
+   "id": "others",
+   "type": "others",
+   "chapter": "其餘標的",
+   "visual": {
+    "rows": [
+     {
+      "ticker": "VLO",
+      "name": "Valero Energy",
+      "rating": "avoid",
+      "conviction": 2,
+      "approved": false,
+      "max_weight": 0.0
+     },
+     {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "rating": "avoid",
+      "conviction": 3,
+      "approved": false,
+      "max_weight": 0.0
+     },
+     {
+      "ticker": "TGT",
+      "name": "Target Corporation",
+      "rating": "hold",
+      "conviction": 2,
+      "approved": true,
+      "max_weight": 0.03
+     },
+     {
+      "ticker": "RVTY",
+      "name": "Revvity",
+      "rating": "avoid",
+      "conviction": 1,
+      "approved": false,
+      "max_weight": 0.0
+     },
+     {
+      "ticker": "HAS",
+      "name": "Hasbro",
+      "rating": "hold",
+      "conviction": 2,
+      "approved": true,
+      "max_weight": 0.03
+     },
+     {
+      "ticker": "APA",
+      "name": "APA Corporation",
+      "rating": "hold",
+      "conviction": 2,
+      "approved": true,
+      "max_weight": 0.03
+     },
+     {
+      "ticker": "HUM",
+      "name": "Humana",
+      "rating": "avoid",
+      "conviction": 4,
+      "approved": false,
+      "max_weight": 0.0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "其餘7檔：Valero Energy避開；Advanced Micro Devices避開；Target Corporation持有觀望；Revvity避開；Hasbro持有觀望；APA Corporation持有觀望。",
+     "subtitle": "其餘7檔：Valero Energy避開；Advanced Micro Devices避開；Target Corporation持有觀望；Revvity避開；Hasbro持有觀望；APA Corporation持有觀望。"
+    }
+   ]
+  },
+  {
+   "id": "committee",
+   "type": "committee",
+   "chapter": "風險委員會",
+   "visual": {
+    "diag": {
+     "gross": 0.2,
+     "cash": 0.8,
+     "n_positions": 1,
+     "sector_weights": {
+      "ETF": 0.2
+     },
+     "top3_stock_weight": 0,
+     "weighted_beta": 0.2,
+     "avg_pairwise_corr": null,
+     "est_annual_vol": 0.032,
+     "turnover": 0.029
+    },
+    "draft": [
+     {
+      "ticker": "SPY",
+      "weight": 0.2,
+      "reason": "核心部位取代部分現金，但在VIX飆升、指數跌破200MA、廣度惡化的風險趨避環境下，較前次（25.8%）小幅調降曝險以強化防禦姿態，保留更多現金因應波動擴大。",
+      "stop": null,
+      "target": null
+     }
+    ],
+    "final": [
+     {
+      "ticker": "SPY",
+      "weight": 0.2,
+      "reason": "核心部位取代部分現金，在VIX飆升、指數跌破200MA、廣度惡化的風險趨避環境下，維持較前次（25.8%）已下修之20%曝險。風險委員會中保守派與中立派均建議進一步下修至10-15%，但其論據並未提供新的資訊或催化劑，僅重複同一組已被初稿納入考量的總經數據；在當前est_annual_vol僅3.2%、weighted beta僅0.2的低風險結構下，進一步砍倉邊際防禦效益有限，卻會犧牲市場反彈時的參與能力，故維持原權重，改以設定明確的觸發條件因應尾部風險擴大。",
+      "stop": null,
+      "target": null
+     }
+    ],
+    "reviews": {
+     "aggressive": "現金比率高達 80% 屬過度恐慌，將導致嚴重的績效拖累。即便環境風險趨避，資金正明確流向防禦性板塊，初稿卻完全忽視已通過風險審核的個股，錯失結構性機會。\n\n**建議具體修正：**\n1. **TGT（+3%）：** 技術面強勢且具避險屬性，正符合目前資金流入必需消費的趨勢，應配置至上限。\n2. **HAS（+3%）：** 基本面獲利動能強，既然風險診斷已允收 3%，不應空手。\n3. **APA（+2%）：** 估值已具吸引力，應在 200MA 下方分批建立部位。\n\n目前組合加權 Beta 僅 0.2，過度保守。應將總持倉提升至 28%，利用 **TGT** 與 **HAS** 的防禦與盈餘特質，在震盪中獲取超越 SPY 的超額報酬。",
+     "conservative": "作為風險委員會保守派，我強烈支持目前的極高現金水位（80%），但在 VIX 28.44 且 SPY 跌破 200MA 的技術性修正環境下，20% 的指數曝險仍嫌過重。\n\n具體調整建議：\n1. **SPY（調降至 15%）**：市場廣度惡化且指數均線下彎，下行慣性未止，應進一步壓縮 Beta 曝險以應對潛在的 tail risk。\n2. **拒絕納入 TGT、HAS、APA**：雖然研究結論為 Hold，但 TGT 盈餘品質受退稅虛增且股價乖離過大；HAS 財務槓桿過高；APA 受罷工與油價雙重打擊。在 10 年期殖利率 5.05% 的環境下，這類具有結構性瑕疵或高槓桿的個股回撤風險極高，不應在此時配置任何部位。\n\n目前環境不具備「接刀」條件，建議維持 85% 現金，嚴守資本保全。",
+     "neutral": "在極端風險趨避環境（VIX 28.44、SPY/QQQ 跌破 200MA）下，初稿配置 80% 現金符合防禦邏輯，但仍需修正以下兩點：\n\n1. **減持 SPY (建議 20% → 10%)**：SPY 目前技術面破位且廣度惡化，即便作為核心部位，20% 的 Beta 曝險在當前環境仍可能產生顯著回撤，應再縮減以保留彈性。\n2. **小幅建立 TGT (建議 0% → 3%)**：資金正轉向必需消費（+3.73%），TGT 雖有利潤品質疑慮，但其防禦屬性符合當前產業輪動，且已獲委員會風險批准，可作為避險環境下的替代配置。\n\n其餘 APA、HAS 因高槓桿及技術面疲弱，建議維持 0% 權重觀望。"
+    }
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "風險委員會檢視CIO草案，組合僅一檔SPY，現金比重高達80%。",
+     "subtitle": "風險委員會檢視CIO草案，組合僅一檔SPY，現金比重高達80%。"
+    },
+    {
+     "speaker": "host",
+     "text": "積極派批評現金太高太保守，主張加碼TGT、HAS、APA衝高報酬。",
+     "subtitle": "積極派批評現金太高太保守，主張加碼TGT、HAS、APA衝高報酬。"
+    },
+    {
+     "speaker": "host",
+     "text": "保守派認為20%曝險仍嫌重，主張SPY應降到15%並避開個股。",
+     "subtitle": "保守派認為20%曝險仍嫌重，主張SPY應降到15%並避開個股。"
+    },
+    {
+     "speaker": "host",
+     "text": "中立派建議SPY降到10%，CIO最終仍維持20%，改設VIX突破30才降評的機制。",
+     "subtitle": "中立派建議SPY降到10%，CIO最終仍維持20%，改設VIX突破30才降評的機制。"
+    }
+   ]
+  },
+  {
+   "id": "decision",
+   "type": "decision",
+   "chapter": "CIO 決策",
+   "visual": {
+    "target": [
+     {
+      "ticker": "SPY",
+      "weight": 0.2
+     }
+    ],
+    "cash": 0.7417599040039818,
+    "pending": [
+     {
+      "ticker": "SPY",
+      "from": 0.2582401271392142,
+      "to": 0.2,
+      "reason": "核心部位取代部分現金，在VIX飆升、指數跌破200MA、廣度惡化的風險趨避環境下，維持較前次（25.8%）已下修之20%曝險。風險委員會中保守派與中立派均建議進一步下修至10-15%，但其論據並未提供新的資訊或催化劑，僅重複同一組已被初稿納入考量的總經數據；在當前est_annual_vol僅3.2%、weighted beta僅0.2的低風險結構下，進一步砍倉邊際防禦效益有限，卻會犧牲市場反彈時"
+     }
+    ],
+    "stance": "持股 26%",
+    "view": "市場明確處於風險趨避格局：SPY/QQQ 雙雙跌破200日均線，QQQ較高點回落逾15%，VIX飆升至28.44（六個月區間頂部）。"
+   },
+   "lines": [
+    {
+     "speaker": "cio",
+     "text": "今日研究結論中無任何buy評等，MPC/VTRS/CRL/VLO/AMD/RVTY/HUM均為avoid或sell，TGT/HAS/APA雖獲hold但論述明確建議觀望、不宜加碼。",
+     "subtitle": "今日研究結論中無任何buy評等，MPC/VTRS/CRL/VLO/AMD/RVTY/HUM均為avoid或sell，TGT/HAS/APA雖獲hold但論述明確建議觀望、不宜加碼。"
+    },
+    {
+     "speaker": "cio",
+     "text": "明天開盤調整1筆。",
+     "subtitle": "明天開盤調整1筆。"
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "type": "memory",
+   "chapter": "記憶與待辦",
+   "visual": {
+    "watchlist": [],
+    "todos": [
+     {
+      "due": "2026-11-21",
+      "task": "檢視APA北海罷工最新進展與股價是否觸發48.5上破或43.5下破條件。"
+     },
+     {
+      "due": "2026-11-24",
+      "task": "監控VIX是否突破30或SPY是否跌破近期低點形成二次破位。"
+     },
+     {
+      "due": "2026-12-01",
+      "task": "追蹤VIX是否回落至20以下、SPY/QQQ是否重新站回200日均線。"
+     },
+     {
+      "due": "2026-12-15",
+      "task": "檢視HUM是否止穩於SMA200附近且CMS監管新規是否出現放緩訊號。"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "今天觀察名單沒有新增，待辦事項有四項。",
+     "subtitle": "今天觀察名單沒有新增，待辦事項有四項。"
+    },
+    {
+     "speaker": "host",
+     "text": "最近一項是11月21日，要檢視APA北海罷工進展與股價是否觸發48.5上破或43.5下破。",
+     "subtitle": "最近一項是11月21日，要檢視APA北海罷工進展與股價是否觸發48.5上破或43.5下破。"
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "type": "performance",
+   "chapter": "績效",
+   "visual": {
+    "funds": [
+     {
+      "label": "AI 基金",
+      "perf": {
+       "start": "2026-10-16",
+       "end": "2026-11-19",
+       "days": 25,
+       "nav": 97023.84,
+       "total_return": -0.029761600000000055,
+       "ret_1d": -0.00520182366295574,
+       "max_drawdown": -0.029761600000000055,
+       "current_drawdown": -0.029761600000000055,
+       "cagr": -0.27184502602726124,
+       "volatility": 0.06557439361313028,
+       "sharpe": -4.803375929550469,
+       "sortino": -7.096133758878513,
+       "calmar": -9.134086407560774,
+       "beta": 0.25807377014265476,
+       "alpha": -0.14719004087672646,
+       "tracking_error": 0.16159784422600448,
+       "information_ratio": 2.0741511910733417,
+       "bench_return": -0.062076699999999985,
+       "excess_return": 0.03231509999999993
+      },
+      "stats": {
+       "n_trades": 48,
+       "n_closed": 27,
+       "win_rate": 0.37037037037037035,
+       "avg_win": 73.73499999999999,
+       "avg_loss": -119.9270588235294,
+       "realized_pnl": -1301.4099999999999,
+       "costs": 74.31,
+       "turnover": 7.5603867821561765
+      }
+     },
+     {
+      "label": "純量化基金",
+      "perf": {
+       "start": "2026-10-16",
+       "end": "2026-11-19",
+       "days": 25,
+       "nav": 88280.59,
+       "total_return": -0.11719410000000008,
+       "ret_1d": -0.018888602035625923,
+       "max_drawdown": -0.14115029999999995,
+       "current_drawdown": -0.11719410000000008,
+       "cagr": -0.7298624956053742,
+       "volatility": 0.3913501812223464,
+       "sharpe": -3.1433652218741788,
+       "sortino": -2.9707765000886344,
+       "calmar": -5.170817884236692,
+       "beta": 1.2574032057513898,
+       "alpha": -0.41264727329215084,
+       "tracking_error": 0.2913106195544491,
+       "information_ratio": -1.9910009637243697,
+       "bench_return": -0.062076699999999985,
+       "excess_return": -0.055117400000000094
+      },
+      "stats": {
+       "n_trades": 22,
+       "n_closed": 6,
+       "win_rate": 0.3333333333333333,
+       "avg_win": 792.02,
+       "avg_loss": -1948.1075,
+       "realized_pnl": -6208.39,
+       "costs": 101.44000000000001,
+       "turnover": 10.75590453060598
+      }
+     }
+    ],
+    "nav": {
+     "ai": [
+      {
+       "date": "2026-10-16",
+       "nav": 100000.0,
+       "bench": 100000.0
+      },
+      {
+       "date": "2026-10-26",
+       "nav": 100000.0,
+       "bench": 100277.76
+      },
+      {
+       "date": "2026-10-27",
+       "nav": 99746.5,
+       "bench": 100839.83
+      },
+      {
+       "date": "2026-10-28",
+       "nav": 99940.67,
+       "bench": 101187.03
+      },
+      {
+       "date": "2026-10-29",
+       "nav": 99661.39,
+       "bench": 100800.52
+      },
+      {
+       "date": "2026-10-30",
+       "nav": 98854.95,
+       "bench": 99013.43
+      },
+      {
+       "date": "2026-11-02",
+       "nav": 98736.06,
+       "bench": 98539.14
+      },
+      {
+       "date": "2026-11-03",
+       "nav": 98763.56,
+       "bench": 98833.93
+      },
+      {
+       "date": "2026-11-04",
+       "nav": 98964.42,
+       "bench": 100466.43
+      },
+      {
+       "date": "2026-11-05",
+       "nav": 98102.75,
+       "bench": 96036.69
+      },
+      {
+       "date": "2026-11-06",
+       "nav": 98162.29,
+       "bench": 96336.72
+      },
+      {
+       "date": "2026-11-09",
+       "nav": 98614.69,
+       "bench": 98616.44
+      },
+      {
+       "date": "2026-11-10",
+       "nav": 98723.55,
+       "bench": 98253.52
+      },
+      {
+       "date": "2026-11-11",
+       "nav": 99589.73,
+       "bench": 99549.3
+      },
+      {
+       "date": "2026-11-12",
+       "nav": 99666.28,
+       "bench": 99196.85
+      },
+      {
+       "date": "2026-11-13",
+       "nav": 99178.2,
+       "bench": 98836.55
+      },
+      {
+       "date": "2026-11-16",
+       "nav": 98261.06,
+       "bench": 96947.27
+      },
+      {
+       "date": "2026-11-17",
+       "nav": 97854.8,
+       "bench": 95963.32
+      },
+      {
+       "date": "2026-11-18",
+       "nav": 97531.18,
+       "bench": 95669.83
+      },
+      {
+       "date": "2026-11-19",
+       "nav": 97023.84,
+       "bench": 93792.33
+      }
+     ],
+     "quant": [
+      {
+       "date": "2026-10-16",
+       "nav": 100000.0,
+       "bench": 100000.0
+      },
+      {
+       "date": "2026-10-26",
+       "nav": 100000.0,
+       "bench": 100277.76
+      },
+      {
+       "date": "2026-10-27",
+       "nav": 100000.0,
+       "bench": 100839.83
+      },
+      {
+       "date": "2026-10-28",
+       "nav": 100000.0,
+       "bench": 101187.03
+      },
+      {
+       "date": "2026-10-29",
+       "nav": 100000.0,
+       "bench": 100800.52
+      },
+      {
+       "date": "2026-10-30",
+       "nav": 100000.0,
+       "bench": 99013.43
+      },
+      {
+       "date": "2026-11-02",
+       "nav": 95585.68,
+       "bench": 98539.14
+      },
+      {
+       "date": "2026-11-03",
+       "nav": 97556.78,
+       "bench": 98833.93
+      },
+      {
+       "date": "2026-11-04",
+       "nav": 93497.51,
+       "bench": 100466.43
+      },
+      {
+       "date": "2026-11-05",
+       "nav": 85884.97,
+       "bench": 96036.69
+      },
+      {
+       "date": "2026-11-06",
+       "nav": 87100.44,
+       "bench": 96336.72
+      },
+      {
+       "date": "2026-11-09",
+       "nav": 91011.82,
+       "bench": 98616.44
+      },
+      {
+       "date": "2026-11-10",
+       "nav": 90715.98,
+       "bench": 98253.52
+      },
+      {
+       "date": "2026-11-11",
+       "nav": 92591.84,
+       "bench": 99549.3
+      },
+      {
+       "date": "2026-11-12",
+       "nav": 92858.53,
+       "bench": 99196.85
+      },
+      {
+       "date": "2026-11-13",
+       "nav": 92221.81,
+       "bench": 98836.55
+      },
+      {
+       "date": "2026-11-16",
+       "nav": 90071.69,
+       "bench": 96947.27
+      },
+      {
+       "date": "2026-11-17",
+       "nav": 89118.97,
+       "bench": 95963.32
+      },
+      {
+       "date": "2026-11-18",
+       "nav": 89980.19,
+       "bench": 95669.83
+      },
+      {
+       "date": "2026-11-19",
+       "nav": 88280.59,
+       "bench": 93792.33
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "績效更新，兩檔基金成立才25天，數字還太早下定論。",
+     "subtitle": "績效更新，兩檔基金成立才25天，數字還太早下定論。"
+    },
+    {
+     "speaker": "host",
+     "text": "AI基金淨值約97,024元，報酬率負3%。",
+     "subtitle": "AI基金淨值約97,024元，報酬率負3%。"
+    },
+    {
+     "speaker": "host",
+     "text": "不過對比SPY大跌6.2%，AI基金超額報酬有3.2%。",
+     "subtitle": "不過對比SPY大跌6.2%，AI基金超額報酬有3.2%。"
+    },
+    {
+     "speaker": "host",
+     "text": "純量化基金淨值88,281元，報酬率負11.7%，輸給大盤5.5%。",
+     "subtitle": "純量化基金淨值88,281元，報酬率負11.7%，輸給大盤5.5%。"
+    },
+    {
+     "speaker": "host",
+     "text": "整體看，AI基金抗跌表現優於純量化基金。",
+     "subtitle": "整體看，AI基金抗跌表現優於純量化基金。"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "outro",
+   "chapter": "結尾",
+   "visual": {
+    "disclaimer": "本影片由程式自動產生，旁白為 AI 合成語音。僅供研究與紙上交易，不構成投資建議。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "以上就是今天的日報內容。提醒大家，這是紙上交易實驗，不構成投資建議。本集旁白由 AI 合成語音產生，我們明天見。",
+     "subtitle": "以上就是今天的日報內容。提醒大家，這是紙上交易實驗，不構成投資建議。本集旁白由 AI 合成語音產生，我們明天見。"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "reports": [
+   {
+    "scene": "open",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "quant",
+    "source": "llm",
+    "attempts": 1
+   },
+   {
+    "scene": "debate-MPC",
+    "source": "template",
+    "problems": [
+     "LLM 失敗：empty reply"
+    ]
+   },
+   {
+    "scene": "debate-VTRS",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "debate-CRL",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "others",
+    "source": "template",
+    "problems": [
+     "第 1 句長度 120 字，需在 5–60 字之間"
+    ]
+   },
+   {
+    "scene": "committee",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "decision",
+    "source": "template",
+    "problems": [
+     "第 1 句長度 129 字，需在 5–60 字之間"
+    ]
+   },
+   {
+    "scene": "memory",
+    "source": "llm",
+    "attempts": 1
+   },
+   {
+    "scene": "performance",
+    "source": "llm",
+    "attempts": 1
+   },
+   {
+    "scene": "outro",
+    "source": "llm",
+    "attempts": 1
+   }
+  ],
+  "usage": {
+   "spent_usd": 0.5363,
+   "budget_usd": 1.0,
+   "calls": 25,
+   "by_provider": {
+    "kaggle": {
+     "calls": 25,
+     "input_tokens": 81307,
+     "output_tokens": 40631,
+     "cost_usd": 0.5363
+    }
+   }
+  }
+ }
+}
