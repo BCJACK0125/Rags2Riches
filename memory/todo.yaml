@@ -485,3 +485,27 @@
   task: 追蹤SPY是否出現類似QQQ的200日線破位訊號，若確認破位則重新評估核心部位權重
   status: open
   source: CIO
+- id: t-d78d56
+  created: '2026-11-19'
+  due: '2026-11-21'
+  task: 檢視APA北海罷工最新進展與股價是否觸發48.5上破或43.5下破條件，決定是否轉為買進或放棄觀望
+  status: open
+  source: CIO
+- id: t-5af707
+  created: '2026-11-19'
+  due: '2026-11-24'
+  task: 監控VIX是否突破30或SPY是否跌破近期低點形成二次破位，若觸發則啟動SPY部位再降至15%以下的風控程序
+  status: open
+  source: CIO
+- id: t-d18a46
+  created: '2026-11-19'
+  due: '2026-12-01'
+  task: 追蹤VIX是否回落至20以下、SPY/QQQ是否重新站回200日均線，作為重新評估科技股（AMD）與成長股（RVTY）進場時機的總經訊號
+  status: open
+  source: CIO
+- id: t-e0ed69
+  created: '2026-11-19'
+  due: '2026-12-15'
+  task: 檢視HUM是否止穩於SMA200附近且CMS監管新規是否出現放緩訊號，評估逢低布局
+  status: open
+  source: CIO
