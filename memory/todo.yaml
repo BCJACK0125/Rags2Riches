@@ -127,8 +127,10 @@
   created: '2026-10-27'
   due: '2026-11-20'
   task: 檢視MU是否跌破815或站穩950，決定是否重新進場（已列入watchlist追蹤）
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無MU新研究資訊，條件未觸發，延續觀察至12/01
+  done: '2026-11-20'
 - id: t-a4dfaf
   created: '2026-10-28'
   due: '2026-10-29'
@@ -313,8 +315,10 @@
   created: '2026-11-10'
   due: '2026-11-20'
   task: 研究團隊就非必需消費與原物料板塊（市場環境報告顯示+11%/+10%領漲）提出具體Buy評級候選標的並完成雙審，評估是否納入觀察名單或目標組合
-  status: open
+  status: done
   source: CIO
+  done_note: 研究團隊今日未提供非必需消費/原物料具體Buy候選，延續追蹤
+  done: '2026-11-20'
 - id: t-529c4b
   created: '2026-11-11'
   due: '2026-12-01'
@@ -351,8 +355,10 @@
   created: '2026-11-11'
   due: '2026-11-20'
   task: VLO持續觀望，若站上轉多門檻且二審意見轉為一致，再評估是否新建部位；目前不採納積極派提前建倉之建議
-  status: open
+  status: done
   source: CIO
+  done_note: VLO今日仍為avoid評等，未達轉多門檻（站上400或346止穩），維持觀望
+  done: '2026-11-20'
 - id: t-3bd036
   created: '2026-11-12'
   due: '2026-11-13'
@@ -365,8 +371,10 @@
   created: '2026-11-12'
   due: '2026-11-20'
   task: 檢視VLO能否突破393-405壓力區並站上20/50MA，確認中期修復格局是否成立；若跌破355停損出場
-  status: open
+  status: done
   source: CIO
+  done_note: VLO未突破393-405壓力區，技術結構仍空頭，持續迴避
+  done: '2026-11-20'
 - id: t-c5e284
   created: '2026-11-12'
   due: '2026-11-15'
@@ -405,8 +413,10 @@
   created: '2026-11-13'
   due: '2026-11-20'
   task: 檢視10年期公債殖利率是否回落至5.0%以下，若回落可評估加碼能源以外的成長股，並重新檢視RVTY估值壓縮狀況
-  status: open
+  status: done
   source: CIO
+  done_note: 10年期殖利率已降至4.91%低於5.0%門檻，但VIX仍高達35.89，總體風險環境未緩解，暫不加碼成長股
+  done: '2026-11-20'
 - id: t-da497b
   created: '2026-11-13'
   due: '2026-11-25'
@@ -441,8 +451,10 @@
   created: '2026-11-17'
   due: '2026-11-20'
   task: 緊盯SPY是否出現收盤確認跌破200日均線，一旦確認則啟動核心部位減碼計畫（如降至20%附近），避免被動承受系統性補跌風險
-  status: open
+  status: done
   source: CIO
+  done_note: SPY已收盤確認跌破200日均線（偏離-5.5%），現有部位19.34%已接近20%防禦目標，維持現狀不進一步減碼
+  done: '2026-11-20'
 - id: t-9dea73
   created: '2026-11-17'
   due: '2026-11-24'
@@ -507,5 +519,35 @@
   created: '2026-11-19'
   due: '2026-12-15'
   task: 檢視HUM是否止穩於SMA200附近且CMS監管新規是否出現放緩訊號，評估逢低布局
+  status: open
+  source: CIO
+- id: t-617e2a
+  created: '2026-11-20'
+  due: '2026-12-01'
+  task: 持續追蹤MU股價（跌破815或站穩950）決定是否重新進場
+  status: open
+  source: CIO
+- id: t-ac500a
+  created: '2026-11-20'
+  due: '2026-12-05'
+  task: 若VIX回落至25以下且SPY收盤站回200日均線，重新評估加碼成長股與科技類持倉（含RVTY、AMD等觀察名單標的）
+  status: open
+  source: CIO
+- id: t-28d360
+  created: '2026-11-20'
+  due: '2026-12-01'
+  task: OKTA財報後確認營收指引穩健且站回197.3以上，評估是否轉為買進（配合watchlist w-089713）
+  status: open
+  source: CIO
+- id: t-1d62f1
+  created: '2026-11-20'
+  due: '2026-12-15'
+  task: 檢視PSX是否站回245、TGT是否回踩160或站穩168.7，評估是否建立2%試探性部位
+  status: open
+  source: CIO
+- id: t-d52e24
+  created: '2026-11-20'
+  due: '2026-12-20'
+  task: 研究團隊針對非必需消費/原物料板塊提出具體buy候選標的並完成雙審（t-d7a3fa 延續追蹤）
   status: open
   source: CIO

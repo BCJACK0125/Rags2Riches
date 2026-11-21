@@ -2342,7 +2342,7 @@
   - type: date
     value: '2026-12-05'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-82f6a4
   ticker: RVTY
@@ -2386,7 +2386,7 @@
   - type: date
     value: '2026-12-01'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-09226d
   ticker: VTRS
@@ -2412,7 +2412,7 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-6f804d
   ticker: AMD
@@ -2468,7 +2468,7 @@
   - type: date
     value: '2026-12-19'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-bb361d
   ticker: VTRS
@@ -2480,7 +2480,7 @@
   - type: price_above
     value: 21.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-c39ed4
   ticker: CRL
@@ -2494,7 +2494,7 @@
   - type: date
     value: '2026-12-06'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-8e6b25
   ticker: VLO
@@ -2508,7 +2508,7 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-f53582
   ticker: AMD
@@ -2534,7 +2534,7 @@
   - type: price_above
     value: 168.7
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-89b24f
   ticker: RVTY
@@ -2548,8 +2548,10 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: handled
   source: 研究主管
+  triggered: '2026-11-20'
+  trigger_note: 收盤 145.22 ≤ 147.79
 - id: w-63cd43
   ticker: HAS
   added: '2026-11-19'
@@ -2574,7 +2576,7 @@
   - type: date
     value: '2026-11-21'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-e9837a
   ticker: HUM
@@ -2587,6 +2589,156 @@
     value: 410.0
   - type: date
     value: '2026-12-15'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-8b683a
+  ticker: RVTY
+  added: '2026-11-20'
+  reason: 若股價有效站回SMA20且大盤VIX回落至20以下顯示風險情緒緩解，或跌破140支撐後出現止穩訊號，可重新評估
+  triggers:
+  - type: price_below
+    value: 140.0
+  - type: price_above
+    value: 152.75
+  - type: date
+    value: '2026-12-20'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-81a14e
+  ticker: OKTA
+  added: '2026-11-20'
+  reason: 若財報後確認營收指引穩健、獲利能力持續改善且股價站回197.3以上整理完成，或在大盤企穩下回測182.25支撐不破，可重新評估買進；若跌破167.6則轉為規避
+  triggers:
+  - type: price_below
+    value: 167.6
+  - type: price_above
+    value: 197.3
+  - type: date
+    value: '2026-12-01'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-d12ca1
+  ticker: MRNA
+  added: '2026-11-20'
+  reason: 若股價放量站穩SMA50(205.6)以上顯示資金回流，或跌破190後止穩且FCF/現金流出現改善訊號，可重新評估多頭機會
+  triggers:
+  - type: price_below
+    value: 178.6
+  - type: price_above
+    value: 205.6
+  - type: date
+    value: '2026-12-05'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-2df978
+  ticker: MPC
+  added: '2026-11-20'
+  reason: 若股價站穩400元以上且VIX回落至20以下，顯示中期反轉成立，可重新評估轉偏多；若跌破340元則確認空頭延續，持續觀察至305元支撐
+  triggers:
+  - type: price_below
+    value: 340.0
+  - type: price_above
+    value: 400.0
+  - type: date
+    value: '2026-12-19'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-0f8441
+  ticker: PSX
+  added: '2026-11-20'
+  reason: 若股價站穩245以上視為初步止跌訊號可重新評估逢低布局；若跌破231.2支撐則轉空頭格局需觀望
+  triggers:
+  - type: price_below
+    value: 231.0
+  - type: price_above
+    value: 245.0
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-d40b69
+  ticker: VTRS
+  added: '2026-11-20'
+  reason: 若股價回檔至18.0以下止穩（更深度修正後風險報酬改善），或大盤VIX明顯回落且VTRS站穩21.5以上伴隨基本面獲利轉正，可重新評估
+  triggers:
+  - type: price_below
+    value: 18.0
+  - type: price_above
+    value: 21.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-3415e6
+  ticker: TGT
+  added: '2026-11-20'
+  reason: 若股價回踩至160附近支撐並站穩，且VIX回落顯示系統風險緩解，可重新評估防禦型買點；或站穩突破168.7確認強勢延續
+  triggers:
+  - type: price_below
+    value: 160.0
+  - type: price_above
+    value: 168.7
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-6ea83a
+  ticker: VLO
+  added: '2026-11-20'
+  reason: 若站穩346附近且MACD轉正，或突破400(SMA50)確立反轉趨勢，可重新評估進場；跌破320則確認趨勢惡化，繼續迴避
+  triggers:
+  - type: price_below
+    value: 320
+  - type: price_above
+    value: 400
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-6d22cb
+  ticker: APA
+  added: '2026-11-20'
+  reason: 若股價站穩48.5以上並有量能確認突破，或在43.5-44.5支撐企穩不破，且大盤VIX明顯回落，可重新評估買進；跌破42則應放棄觀望。
+  triggers:
+  - type: price_below
+    value: 42.0
+  - type: price_above
+    value: 48.5
+  - type: date
+    value: '2026-12-05'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-4a9aad
+  ticker: HUM
+  added: '2026-11-20'
+  reason: 若股價止穩於SMA200附近且CMS新規出現明確放緩訊號，或站穩SMA50顯示利空出盡，可重新評估逢低布局
+  triggers:
+  - type: price_below
+    value: 321.0
+  - type: price_above
+    value: 410.0
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-e2c3a4
+  ticker: CRL
+  added: '2026-11-20'
+  reason: 若股價有效跌破313確認結構性弱勢延續，維持規避；若站穩359顯示估值疑慮已消化、籌碼轉強，可轉為偏多重新評估
+  triggers:
+  - type: price_below
+    value: 313.0
+  - type: price_above
+    value: 359.0
+  - type: date
+    value: '2026-12-06'
   expires: null
   status: active
   source: 研究主管
