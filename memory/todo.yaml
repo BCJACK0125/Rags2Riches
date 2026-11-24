@@ -259,8 +259,10 @@
   created: '2026-11-09'
   due: '2026-11-23'
   task: 檢視MU是否站穩SMA200(758)或臨近12/23財報前動能減弱，決定加碼至風控上限0.03或出場
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無MU新研究資料，暫無法判斷SMA200站穩與否，已改列12/20前新待辦追蹤12/23財報前動能
+  done: '2026-11-23'
 - id: t-2b51da
   created: '2026-11-09'
   due: '2026-11-30'
@@ -335,8 +337,10 @@
   created: '2026-11-11'
   due: '2026-11-21'
   task: APA若跌破42停損出場觀望，若站上48.5轉為買進評估
-  status: open
+  status: done
   source: CIO
+  done_note: APA收44.06，未觸發42停損亦未站上48.5，今日研究維持hold/觀望，risk_max_weight僅0.01，繼續列入觀察名單w-6d22cb
+  done: '2026-11-23'
 - id: t-d6c5e4
   created: '2026-11-11'
   due: '2026-11-12'
@@ -401,8 +405,10 @@
   created: '2026-11-13'
   due: '2026-11-21'
   task: 檢查QQQ是否重新站回200日均線，若站回可考慮將AMD由觀察名單重新建倉至正常權重
-  status: open
+  status: done
   source: CIO
+  done_note: 市場環境確認QQQ距高點仍跌逾14%且收於SMA200下方，尚未站回，AMD維持觀察名單不建倉
+  done: '2026-11-23'
 - id: t-2d8b1e
   created: '2026-11-13'
   due: '2026-12-01'
@@ -465,8 +471,10 @@
   created: '2026-11-17'
   due: '2026-11-21'
   task: 檢查APA北海罷工進展與股價是否站穩48.5以上，決定是否納入觀察名單轉為買進
-  status: open
+  status: done
   source: CIO
+  done_note: APA未站穩48.5以上，暫不納入買進評估，維持觀察名單w-6d22cb條件
+  done: '2026-11-23'
 - id: t-ba4f8f
   created: '2026-11-17'
   due: '2026-12-01'
@@ -495,14 +503,18 @@
   created: '2026-11-18'
   due: '2026-11-21'
   task: 追蹤SPY是否出現類似QQQ的200日線破位訊號，若確認破位則重新評估核心部位權重
-  status: open
+  status: done
   source: CIO
+  done_note: 市場環境報告確認SPY已與QQQ同步跌破200日均線，已據此將SPY核心部位由18.58%下修至15%
+  done: '2026-11-23'
 - id: t-d78d56
   created: '2026-11-19'
   due: '2026-11-21'
   task: 檢視APA北海罷工最新進展與股價是否觸發48.5上破或43.5下破條件，決定是否轉為買進或放棄觀望
-  status: open
+  status: done
   source: CIO
+  done_note: 與t-98e878同一結論，APA未觸發48.5突破或43.5止穩，繼續觀察
+  done: '2026-11-23'
 - id: t-5af707
   created: '2026-11-19'
   due: '2026-11-24'
@@ -549,5 +561,23 @@
   created: '2026-11-20'
   due: '2026-12-20'
   task: 研究團隊針對非必需消費/原物料板塊提出具體buy候選標的並完成雙審（t-d7a3fa 延續追蹤）
+  status: open
+  source: CIO
+- id: t-0e5b6b
+  created: '2026-11-23'
+  due: '2026-12-02'
+  task: 檢視OKTA 12/1財報結果，確認指引是否支持站穩197.3以上訊號，決定是否以risk_max_weight 0.02建立小部位或跌破183.5放棄
+  status: open
+  source: CIO
+- id: t-3dbb1f
+  created: '2026-11-23'
+  due: '2026-12-20'
+  task: 檢視MU是否站穩SMA200(758)，距12/23財報剩餘時間評估是否加碼至風控上限0.03或放棄
+  status: open
+  source: CIO
+- id: t-8dc434
+  created: '2026-11-23'
+  due: '2026-12-05'
+  task: 追蹤SPY/QQQ是否重新站回200日均線，若確認站回則評估將核心SPY部位由15%逐步上修回18-20%
   status: open
   source: CIO

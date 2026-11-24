@@ -21,3 +21,8 @@ date,ticker,side,shares,price,value,cost,realized_pnl,reason,ref
 2026-11-09,KDP,BUY,241,36.7,8844.7,4.42,0.0,量化排名 #11,reports/2026-11-06/summary.md
 2026-11-16,CPAY,SELL,19,464.96,8834.24,4.42,101.46,不在目標組合,reports/2026-11-13/summary.md
 2026-11-16,OKTA,BUY,51,178.0,9078.0,4.54,0.0,量化排名 #7,reports/2026-11-13/summary.md
+2026-11-23,ILMN,SELL,42,206.25,8662.5,4.33,-1249.92,不在目標組合,reports/2026-11-20/summary.md
+2026-11-23,AMD,SELL,18,476.92,8584.56,4.29,63.54,不在目標組合,reports/2026-11-20/summary.md
+2026-11-23,OKTA,SELL,8,206.33,1650.64,0.83,226.64,量化排名 #1,reports/2026-11-20/summary.md
+2026-11-23,MRNA,BUY,43,205.3,8827.9,4.41,0.0,量化排名 #2,reports/2026-11-20/summary.md
+2026-11-23,TGT,BUY,54,165.0,8910.0,4.46,0.0,量化排名 #6,reports/2026-11-20/summary.md
