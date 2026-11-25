@@ -1,15 +1,15 @@
 {
-  "cash": 79121.9556,
+  "cash": 82695.9178,
   "inception": "2026-10-16",
   "last_rebalance": null,
   "pending": {
-    "decided": "2026-11-23",
+    "decided": "2026-11-24",
     "targets": {
       "SPY": {
-        "weight": 0.15,
-        "reason": "確認SPY/QQQ均跌破200日均線，中期趨勢仍空，今日反彈視為技術性而非反轉；下修核心部位至15%，維持高現金部位以控制回撤，待趨勢訊號明確再加碼"
+        "weight": 0.1481,
+        "reason": "維持核心防禦性曝險，取代部分閒置現金；風險趨避環境下不加碼，待VIX回落至20以下或指數站回200日均線後再評估提升比重。"
       }
     },
-    "ref": "reports/2026-11-23/summary.md"
+    "ref": "reports/2026-11-24/summary.md"
   }
 }

@@ -223,14 +223,18 @@
   created: '2026-10-30'
   due: '2026-11-24'
   task: 檢視DELL財報，確認毛利率與訂單能見度，決定是否重新建倉
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無DELL研究結論，無法評估，延後至下次有研究資料時處理
+  done: '2026-11-24'
 - id: t-f64150
   created: '2026-11-06'
   due: '2026-11-24'
   task: DELL 財報前重新研究，評估技術結構與毛利率/訂單是否轉佳，決定是否納入組合
-  status: open
+  status: done
   source: CIO
+  done_note: 同上，缺乏DELL財報後研究資料，暫不建倉，待後續補充
+  done: '2026-11-24'
 - id: t-9266c1
   created: '2026-11-06'
   due: '2026-11-10'
@@ -311,8 +315,10 @@
   created: '2026-11-10'
   due: '2026-11-24'
   task: 追蹤HUM股價乖離200日均線(40%)是否收斂至合理區間，若收斂且基本面未惡化，評估回補至6%風控上限；若乖離持續擴大或財報轉差，評估進一步減碼
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無HUM新研究，維持原觀察名單條件，暫不回補部位
+  done: '2026-11-24'
 - id: t-d7a3fa
   created: '2026-11-10'
   due: '2026-11-20'
@@ -465,8 +471,10 @@
   created: '2026-11-17'
   due: '2026-11-24'
   task: 追蹤VIX是否回落至20以下、10年期殖利率是否跌破5%，若總經risk-off緩解則評估降低現金水位加碼SPY或能源股
-  status: open
+  status: done
   source: CIO
+  done_note: 10年期殖利率已降至4.9%但VIX仍高達26.36（>20門檻未達成），risk-off尚未緩解，維持現金水位不變
+  done: '2026-11-24'
 - id: t-98e878
   created: '2026-11-17'
   due: '2026-11-21'
@@ -519,8 +527,10 @@
   created: '2026-11-19'
   due: '2026-11-24'
   task: 監控VIX是否突破30或SPY是否跌破近期低點形成二次破位，若觸發則啟動SPY部位再降至15%以下的風控程序
-  status: open
+  status: done
   source: CIO
+  done_note: VIX 26.36未突破30，SPY未創新低，二次破位條件未觸發，SPY部位維持14.81%不變
+  done: '2026-11-24'
 - id: t-d18a46
   created: '2026-11-19'
   due: '2026-12-01'
@@ -579,5 +589,29 @@
   created: '2026-11-23'
   due: '2026-12-05'
   task: 追蹤SPY/QQQ是否重新站回200日均線，若確認站回則評估將核心SPY部位由15%逐步上修回18-20%
+  status: open
+  source: CIO
+- id: t-b1ed2a
+  created: '2026-11-24'
+  due: '2026-12-01'
+  task: 重新評估DELL：今日無研究結論，待下次有分析時檢視毛利率與訂單能見度，決定是否建倉
+  status: open
+  source: CIO
+- id: t-da827a
+  created: '2026-11-24'
+  due: '2026-12-01'
+  task: 追蹤HUM股價是否收斂至SMA200(321)或反彈至SMA50(410)，今日無新研究，持續觀察watchlist w-4a9aad
+  status: open
+  source: CIO
+- id: t-5b134e
+  created: '2026-11-24'
+  due: '2026-12-08'
+  task: 持續追蹤VIX是否回落至20以下、SPY是否站回200日均線，若risk-off緩解則評估提升SPY或防禦性個股比重
+  status: open
+  source: CIO
+- id: t-d251b8
+  created: '2026-11-24'
+  due: '2026-12-08'
+  task: 監控VIX是否突破30或SPY是否創近期新低，若觸發則將SPY部位降至10%以下並檢視現金水位
   status: open
   source: CIO

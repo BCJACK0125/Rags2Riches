@@ -2606,8 +2606,10 @@
   - type: date
     value: '2026-12-20'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-11-24'
+  trigger_note: 收盤 153.17 ≥ 152.75
 - id: w-81a14e
   ticker: OKTA
   added: '2026-11-20'
@@ -2690,8 +2692,10 @@
   - type: price_above
     value: 168.7
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-11-24'
+  trigger_note: 收盤 176.06 ≥ 168.70
 - id: w-6ea83a
   ticker: VLO
   added: '2026-11-20'
@@ -2802,7 +2806,7 @@
   - type: date
     value: '2026-12-19'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-f374d9
   ticker: CRWD
@@ -2814,7 +2818,7 @@
   - type: price_above
     value: 235.47
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-ba2167
   ticker: PSX
@@ -2828,7 +2832,7 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-67ccd0
   ticker: CRL
@@ -2842,7 +2846,7 @@
   - type: date
     value: '2026-12-06'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-5680bd
   ticker: APA
@@ -2856,7 +2860,7 @@
   - type: date
     value: '2026-12-05'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-e0234a
   ticker: PANW
@@ -2880,7 +2884,7 @@
   - type: price_above
     value: 21.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-4f5d5c
   ticker: VLO
@@ -2894,7 +2898,7 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-dc3652
   ticker: OKTA
@@ -2908,7 +2912,7 @@
   - type: date
     value: '2026-12-02'
   expires: '2026-12-15'
-  status: active
+  status: replaced
   source: CIO
 - id: w-918e92
   ticker: CNC
@@ -2932,8 +2936,10 @@
   - type: price_above
     value: 226.0
   expires: '2026-12-10'
-  status: active
+  status: removed
   source: CIO
+  triggered: '2026-11-24'
+  trigger_note: 收盤 227.38 ≥ 226.00
 - id: w-eb306d
   ticker: PANW
   added: '2026-11-23'
@@ -2944,5 +2950,189 @@
   - type: price_above
     value: 367.0
   expires: '2026-12-20'
+  status: replaced
+  source: CIO
+- id: w-41d7a7
+  ticker: RVTY
+  added: '2026-11-24'
+  reason: 若股價有效站穩SMA20(155.4)且大盤VIX回落至20以下，顯示風險情緒緩解，可重新評估買入；若跌破145支撐，則轉為觀察更明確的空方進場點
+  triggers:
+  - type: price_below
+    value: 145.2
+  - type: price_above
+    value: 155.4
+  - type: date
+    value: '2026-12-20'
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-b86788
+  ticker: TGT
+  added: '2026-11-24'
+  reason: 若股價回檔至165-168支撐區並站穩，且VIX回落、大盤重返200日均線，顯示系統性風險緩解，可重新評估防禦型買點；或若股價持續站穩180以上並有量能確認，才具備加碼理由
+  triggers:
+  - type: price_below
+    value: 168.0
+  - type: price_above
+    value: 182.0
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-f07dc9
+  ticker: OKTA
+  added: '2026-11-24'
+  reason: 若財報後站穩213且大盤止跌(QQQ站回200MA)，可重新評估買進；若跌破183.5則放棄
+  triggers:
+  - type: price_below
+    value: 183.5
+  - type: price_above
+    value: 213.0
+  - type: date
+    value: '2026-12-02'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-f394f0
+  ticker: CRWD
+  added: '2026-11-24'
+  reason: 若股價站穩200日均線(177.3)附近並出現量縮止跌訊號，或營益率出現明確轉正，可重新評估基本面支撐；亦須留意站上235.5壓力後的動能反轉
+  triggers:
+  - type: price_below
+    value: 178.0
+  - type: price_above
+    value: 235.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-05bea2
+  ticker: MPC
+  added: '2026-11-24'
+  reason: 若股價站穩400元以上且VIX回落至20以下，顯示中期反轉成立可重新評估轉偏多；若跌破340元則確認空頭延續看向306.6元支撐
+  triggers:
+  - type: price_below
+    value: 340.0
+  - type: price_above
+    value: 400.0
+  - type: date
+    value: '2026-12-19'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-04d1e5
+  ticker: CRL
+  added: '2026-11-24'
+  reason: 若股價有效站穩359顯示估值與籌碼疑慮已消化，可轉偏多評估；若跌破313確認結構性弱勢延續，持續規避
+  triggers:
+  - type: price_below
+    value: 313.0
+  - type: price_above
+    value: 359.0
+  - type: date
+    value: '2026-12-06'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-72aac4
+  ticker: PSX
+  added: '2026-11-24'
+  reason: 若股價站穩245以上視為止跌訊號，可重新評估逢低布局估值優勢；若跌破231則確認轉向長線空頭，應觀望迴避
+  triggers:
+  - type: price_below
+    value: 231.0
+  - type: price_above
+    value: 245.0
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-46a5bb
+  ticker: PANW
+  added: '2026-11-24'
+  reason: 若股價有效突破SMA50(367)且站穩，顯示動能轉強，可重新評估多頭機會；若跌破310支撐則確認趨勢轉弱，應保持觀望
+  triggers:
+  - type: price_below
+    value: 310.0
+  - type: price_above
+    value: 367.0
+  - type: date
+    value: '2026-12-20'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-80ad4d
+  ticker: APA
+  added: '2026-11-24'
+  reason: 若股價站穩48.5以上並有量能確認突破，或在43.5-44.5支撐區企穩且VIX回落至20以下，可重新評估買進；跌破42則應放棄觀望
+  triggers:
+  - type: price_below
+    value: 42.0
+  - type: price_above
+    value: 48.5
+  - type: date
+    value: '2026-12-05'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-d48ed7
+  ticker: VTRS
+  added: '2026-11-24'
+  reason: 若股價持續在19.74上方整理且大盤VIX回落，或站穩21.5以上並伴隨基本面獲利轉正，可轉為偏多；若跌破18.65則確認趨勢轉弱應避開
+  triggers:
+  - type: price_below
+    value: 18.65
+  - type: price_above
+    value: 21.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-9abf9e
+  ticker: VLO
+  added: '2026-11-24'
+  reason: 若股價站穩346附近且MACD轉正，顯示動能反轉；若跌破298.5(SMA200)需觀察是否出現止跌訊號後再評估低接
+  triggers:
+  - type: price_below
+    value: 298.5
+  - type: price_above
+    value: 346
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-bb9de1
+  ticker: RVTY
+  added: '2026-11-24'
+  reason: 估值極高（PE 68）且技術面仍弱，僅在放量突破160或VIX回落至20以下時重新評估買進；跌破145.2停損支撐則放棄
+  triggers:
+  - type: price_below
+    value: 145.0
+  - type: price_above
+    value: 160.0
+  expires: '2026-12-20'
+  status: active
+  source: CIO
+- id: w-6ee5ed
+  ticker: TGT
+  added: '2026-11-24'
+  reason: 財報後急漲已嚴重超買（PEG 8.49、RSI近70），觀察回踩168.5-165支撐止穩或VIX回落後再評估加碼
+  triggers:
+  - type: price_below
+    value: 168.5
+  - type: price_above
+    value: 182.0
+  expires: '2026-12-15'
+  status: active
+  source: CIO
+- id: w-651b26
+  ticker: MRNA
+  added: '2026-11-24'
+  reason: 縮量突破226壓力但基本面疲弱、波動率91%，觀察放量突破254或跌破210.9停損確認方向後再評估
+  triggers:
+  - type: price_below
+    value: 210.9
+  - type: price_above
+    value: 254.0
+  expires: '2026-12-15'
   status: active
   source: CIO
