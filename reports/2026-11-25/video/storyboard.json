@@ -1,0 +1,1379 @@
+{
+ "version": 1,
+ "date": "2026-11-25",
+ "significant": {
+  "flag": true,
+  "reasons": [
+   "AI 基金有交易"
+  ]
+ },
+ "facts": [
+  "0",
+  "0.0",
+  "0.00042855000107144825",
+  "0.00793949280998274",
+  "0.02",
+  "0.024",
+  "0.02970079999999997",
+  "0.031288399999999994",
+  "0.037011099999999963",
+  "0.0429505",
+  "0.05",
+  "0.060989199999999966",
+  "0.07092123080038357",
+  "0.1",
+  "0.10393969999999997",
+  "0.1411617999999999",
+  "0.1460675281692036",
+  "0.147727634250086",
+  "0.20927594823437637",
+  "0.23114221788362113",
+  "0.23765587143107658",
+  "0.27692641309513344",
+  "0.3333333333333333",
+  "0.35095391040922125",
+  "0.3951535585551321",
+  "0.4444444444444444",
+  "0.6275781725873343",
+  "0.75",
+  "0.7674",
+  "0.7867",
+  "0.7875",
+  "0.7911",
+  "0.8007",
+  "0.8019",
+  "0.8081",
+  "0.8522723485704203",
+  "0.9",
+  "0.919",
+  "02",
+  "03",
+  "030",
+  "04",
+  "05",
+  "06",
+  "09",
+  "1",
+  "1.0",
+  "1.0510652667754272",
+  "1.2525683614495535",
+  "1.254",
+  "1.3417",
+  "1.3652195320051002",
+  "10",
+  "100000.0",
+  "100277.76",
+  "100466.43",
+  "100800.52",
+  "100839.83",
+  "101187.03",
+  "11",
+  "11.047321001400448",
+  "119.75999999999999",
+  "12",
+  "12.1",
+  "13",
+  "136.49050000000003",
+  "14.77",
+  "15",
+  "16",
+  "16.5",
+  "17",
+  "18",
+  "1808.47",
+  "183.5",
+  "19",
+  "197.0",
+  "1992.4599999999998",
+  "2",
+  "2.3003278320850304",
+  "2.394029856652342",
+  "20",
+  "200",
+  "2026",
+  "212.4",
+  "213",
+  "213.0",
+  "227.5",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "28.29",
+  "29",
+  "3",
+  "3.04",
+  "3.1",
+  "3.7899081276806466",
+  "3.8",
+  "30",
+  "320.0",
+  "35",
+  "39.2",
+  "4",
+  "4.445807382644134",
+  "412.12",
+  "468.55499999999995",
+  "5",
+  "5.595747053247545",
+  "50",
+  "51",
+  "56.9",
+  "6",
+  "6.4212052987097605",
+  "606",
+  "63.4",
+  "66",
+  "7",
+  "7.009625308450694",
+  "7.9",
+  "7168.13",
+  "73.73499999999999",
+  "79.67",
+  "8",
+  "85883.82",
+  "85884.97",
+  "87100.44",
+  "88280.59",
+  "89",
+  "89118.97",
+  "89344.7",
+  "89606.03",
+  "89980.19",
+  "9",
+  "90",
+  "90071.69",
+  "90323.15",
+  "90377.99",
+  "90715.98",
+  "91011.82",
+  "92221.81",
+  "92591.84",
+  "92858.53",
+  "93497.51",
+  "93792.33",
+  "93901.08",
+  "94173.6",
+  "94633.47",
+  "95585.68",
+  "95669.83",
+  "95963.32",
+  "96036.69",
+  "96298.89",
+  "96336.72",
+  "96947.27",
+  "97",
+  "97023.84",
+  "97029.92",
+  "97071.52",
+  "97179.21",
+  "97531.18",
+  "97556.78",
+  "97854.8",
+  "98102.75",
+  "98162.29",
+  "98253.52",
+  "98261.06",
+  "98539.14",
+  "98614.69",
+  "98616.44",
+  "98723.55",
+  "98736.06",
+  "98763.56",
+  "98833.93",
+  "98836.55",
+  "98854.95",
+  "98964.42",
+  "99013.43",
+  "99178.2",
+  "99196.85",
+  "99549.3",
+  "99589.73",
+  "99661.39",
+  "99666.28",
+  "99746.5",
+  "99940.67"
+ ],
+ "scenes": [
+  {
+   "id": "open",
+   "type": "open",
+   "chapter": "開場",
+   "visual": {
+    "date": "2026-11-25",
+    "mood": "風險趨避",
+    "stance": "持股 15%",
+    "funds": [
+     {
+      "label": "AI 基金",
+      "nav": 97029.92,
+      "total_return": -0.02970079999999997,
+      "ret_1d": -0.00042855000107144825
+     },
+     {
+      "label": "純量化基金",
+      "nav": 89606.03,
+      "total_return": -0.10393969999999997,
+      "ret_1d": -0.00793949280998274
+     }
+    ],
+    "bench_return": -0.060989199999999966,
+    "reasons": [
+     "AI 基金有交易"
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "早安，今天是11月25日，歡迎收看美股研究日報。",
+     "subtitle": "早安，今天是11月25日，歡迎收看美股研究日報。"
+    },
+    {
+     "speaker": "host",
+     "cue": "funds",
+     "text": "AI基金淨值約97,030元，今天決定持股15%。因為AI基金出現交易，是今天的看點。",
+     "subtitle": "AI基金淨值約97,030元，今天決定持股15%。因為AI基金出現交易，是今天的看點。"
+    }
+   ]
+  },
+  {
+   "id": "quant",
+   "type": "quant",
+   "chapter": "量化初篩",
+   "visual": {
+    "picks": [
+     {
+      "ticker": "OKTA",
+      "name": "Okta, Inc.",
+      "score": 1.3417,
+      "rank": 1
+     },
+     {
+      "ticker": "MRNA",
+      "name": "Moderna",
+      "score": 1.254,
+      "rank": 2
+     },
+     {
+      "ticker": "CRL",
+      "name": "Charles River Laboratories",
+      "score": 0.919,
+      "rank": 3
+     },
+     {
+      "ticker": "CRWD",
+      "name": "CrowdStrike",
+      "score": 0.8081,
+      "rank": 4
+     },
+     {
+      "ticker": "PSX",
+      "name": "Phillips 66",
+      "score": 0.8019,
+      "rank": 5
+     },
+     {
+      "ticker": "MPC",
+      "name": "Marathon Petroleum",
+      "score": 0.8007,
+      "rank": 6
+     },
+     {
+      "ticker": "VTRS",
+      "name": "Viatris",
+      "score": 0.7911,
+      "rank": 7
+     },
+     {
+      "ticker": "APA",
+      "name": "APA Corporation",
+      "score": 0.7875,
+      "rank": 8
+     },
+     {
+      "ticker": "PANW",
+      "name": "Palo Alto Networks",
+      "score": 0.7867,
+      "rank": 9
+     },
+     {
+      "ticker": "BBY",
+      "name": "Best Buy",
+      "score": 0.7674,
+      "rank": 10
+     }
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "量化初篩結果出爐，前三名分別是Okta、Moderna，還有查爾斯河實驗室。這十檔名單交給分析師團隊接手，逐一辯論多空。",
+     "subtitle": "量化初篩結果出爐，前三名分別是Okta、Moderna，還有查爾斯河實驗室。這十檔名單交給分析師團隊接手，逐一辯論多空。"
+    }
+   ]
+  },
+  {
+   "id": "debate-PANW",
+   "type": "debate",
+   "chapter": "Palo Alto Networks 焦點辯論",
+   "visual": {
+    "ticker": "PANW",
+    "name": "Palo Alto Networks",
+    "series": [],
+    "rating": "avoid",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "中性偏多（信心 3）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "中性（信心 3）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "偏空（信心 4）"
+     }
+    ],
+    "conviction": 3,
+    "target": 320.0,
+    "stop": null,
+    "horizon_days": 15,
+    "thesis": "會計詐欺訴訟疊加risk-off大盤環境與極端估值，PANW的技術反彈動能恐被破壞，風險報酬比不佳，應保持觀望。",
+    "second": {
+     "rating": "hold",
+     "agreement": "partial"
+    },
+    "risk": {
+     "approved": false,
+     "max_weight": 0.0
+    },
+    "panel": {
+     "score": -1.0,
+     "members": [
+      {
+       "name": "巴菲特",
+       "rating": "avoid"
+      },
+      {
+       "name": "林區",
+       "rating": "avoid"
+      },
+      {
+       "name": "德魯肯米勒",
+       "rating": "avoid"
+      },
+      {
+       "name": "貝瑞",
+       "rating": "avoid"
+      }
+     ]
+    },
+    "bull": "PANW 具備強烈買進動機：1. 高成長護航：營收年增 39.2%，51 位分析師共識「買進」，目標價 412.12 隱含逾 15% 空間。",
+    "bear": "PANW 目前絕非買點，理由有三：\n\n1. 誠信與法律風險：25日盤後爆發會計欺詐訴訟，這對高估值公司是致命傷，短期不確定性極高。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "Palo Alto Networks，代號PANW，現價356元。",
+     "subtitle": "Palo Alto Networks，代號PANW，現價356元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "tech",
+     "text": "技術面結論是中性偏多，信心3分。",
+     "subtitle": "技術面結論是中性偏多，信心3分。"
+    },
+    {
+     "speaker": "host",
+     "cue": "fund",
+     "text": "基本面結論是中性，信心3分。",
+     "subtitle": "基本面結論是中性，信心3分。"
+    },
+    {
+     "speaker": "host",
+     "cue": "news",
+     "text": "新聞面結論是偏空，信心4分，訴訟疑慮未解。",
+     "subtitle": "新聞面結論是偏空，信心4分，訴訟疑慮未解。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "我認為PANW具備買進動機，營收年增39.2%。",
+     "subtitle": "我認為PANW具備買進動機，營收年增39.2%。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "51位分析師共識買進，目標價412，隱含逾15%空間。",
+     "subtitle": "51位分析師共識買進，目標價412，隱含逾15%空間。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "我不同意，會計詐欺訴訟是致命傷，誠信風險未解。",
+     "subtitle": "我不同意，會計詐欺訴訟是致命傷，誠信風險未解。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "估值本益比超過614倍，PEG達11.84，淨利率僅3.65%。",
+     "subtitle": "估值本益比超過614倍，PEG達11.84，淨利率僅3.65%。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "大盤風險趨避，QQQ已回落16.5%。",
+     "subtitle": "大盤風險趨避，QQQ已回落16.5%。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "VIX飆升至28.29，反彈動能已被破壞。",
+     "subtitle": "VIX飆升至28.29，反彈動能已被破壞。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "研究主管評等為避開，信心3分，目標價320元。",
+     "subtitle": "研究主管評等為避開，信心3分，目標價320元。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "核心論點是會計訴訟疊加risk-off與極端估值，風險報酬比不佳，應保持觀望。",
+     "subtitle": "核心論點是會計訴訟疊加risk-off與極端估值，風險報酬比不佳，應保持觀望。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "二審部分分歧，給予持有評等。風控不核准，建倉上限為零。",
+     "subtitle": "二審部分分歧，給予持有評等。風控不核准，建倉上限為零。"
+    }
+   ]
+  },
+  {
+   "id": "debate-MRNA",
+   "type": "debate",
+   "chapter": "Moderna 焦點辯論",
+   "visual": {
+    "ticker": "MRNA",
+    "name": "Moderna",
+    "series": [],
+    "rating": "avoid",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "中性（信心 3）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "偏空（信心 4）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "偏空（信心 3）"
+     }
+    ],
+    "conviction": 2,
+    "target": 197.0,
+    "stop": null,
+    "horizon_days": 15,
+    "thesis": "基本面持續虧損、估值過高（PS 35x）疊加宏觀風險趨避與機構獲利了結，技術面量縮反彈受阻SMA20，下檔風險大於上檔空間。",
+    "second": {
+     "rating": "sell",
+     "agreement": "partial"
+    },
+    "risk": {
+     "approved": false,
+     "max_weight": 0.0
+    },
+    "panel": {
+     "score": -1.0,
+     "members": [
+      {
+       "name": "巴菲特",
+       "rating": "avoid"
+      },
+      {
+       "name": "林區",
+       "rating": "avoid"
+      },
+      {
+       "name": "德魯肯米勒",
+       "rating": "avoid"
+      },
+      {
+       "name": "貝瑞",
+       "rating": "avoid"
+      }
+     ]
+    },
+    "bull": "MRNA 長期趨勢極強，目前於 SMA50 (212.4) 尋求支撐，且 MACD 柱狀體連 5 日收斂（-3.04），動能修復中。",
+    "bear": "目前買進風險極大。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "Moderna，代號MRNA，現價約221元。",
+     "subtitle": "Moderna，代號MRNA，現價約221元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "tech",
+     "text": "技術面給中性評等，信心3，反彈量縮卡關。",
+     "subtitle": "技術面給中性評等，信心3，反彈量縮卡關。"
+    },
+    {
+     "speaker": "host",
+     "cue": "fund",
+     "text": "基本面偏空，信心4，淨利率負110%，估值明顯過高。",
+     "subtitle": "基本面偏空，信心4，淨利率負110%，估值明顯過高。"
+    },
+    {
+     "speaker": "host",
+     "cue": "news",
+     "text": "新聞面偏空，信心3，機構法人近期持續獲利了結。",
+     "subtitle": "新聞面偏空，信心3，機構法人近期持續獲利了結。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "我認為MRNA長期趨勢仍強，正在SMA50支撐區尋求站穩。",
+     "subtitle": "我認為MRNA長期趨勢仍強，正在SMA50支撐區尋求站穩。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "MACD柱狀體連五日收斂，動能有修復跡象。",
+     "subtitle": "MACD柱狀體連五日收斂，動能有修復跡象。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "我不同意，反彈量能萎縮，股價卡在SMA20之下。",
+     "subtitle": "我不同意，反彈量能萎縮，股價卡在SMA20之下。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "淨利率負110%，估值偏高，機構持續減持，風險大於機會。",
+     "subtitle": "淨利率負110%，估值偏高，機構持續減持，風險大於機會。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "研究主管結論是避開，信心2，目標價197元。",
+     "subtitle": "研究主管結論是避開，信心2，目標價197元。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "核心問題是基本面持續虧損、估值過高，技術面反彈受阻，下檔風險大於上檔空間。",
+     "subtitle": "核心問題是基本面持續虧損、估值過高，技術面反彈受阻，下檔風險大於上檔空間。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "二審部分分歧，二審看法為賣出。",
+     "subtitle": "二審部分分歧，二審看法為賣出。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "風控不核准建倉，上限設為0%。",
+     "subtitle": "風控不核准建倉，上限設為0%。"
+    }
+   ]
+  },
+  {
+   "id": "debate-OKTA",
+   "type": "debate",
+   "chapter": "Okta, Inc. 焦點辯論",
+   "visual": {
+    "ticker": "OKTA",
+    "name": "Okta, Inc.",
+    "series": [],
+    "rating": "avoid",
+    "analysts": [
+     {
+      "key": "tech",
+      "label": "技術面",
+      "stance": "偏多（信心 4）"
+     },
+     {
+      "key": "fund",
+      "label": "基本面",
+      "stance": "偏多（信心 4）"
+     },
+     {
+      "key": "news",
+      "label": "新聞面",
+      "stance": "中性（信心 4）"
+     }
+    ],
+    "conviction": 2,
+    "target": 213.0,
+    "stop": 183.5,
+    "horizon_days": 15,
+    "thesis": "技術面雖強勢反彈收復50日線，但財報前估值已偏高且總經處於風險趨避環境，缺乏安全邊際，不宜在12/1財報與高波動VIX環境下提前佈局。",
+    "second": {
+     "rating": "hold",
+     "agreement": "partial"
+    },
+    "risk": {
+     "approved": false,
+     "max_weight": 0.0
+    },
+    "panel": {
+     "score": -0.75,
+     "members": [
+      {
+       "name": "巴菲特",
+       "rating": "avoid"
+      },
+      {
+       "name": "林區",
+       "rating": "hold"
+      },
+      {
+       "name": "德魯肯米勒",
+       "rating": "avoid"
+      },
+      {
+       "name": "貝瑞",
+       "rating": "avoid"
+      }
+     ]
+    },
+    "bull": "OKTA 技術與基本面共振，是目前市場弱勢下的強勢標的。",
+    "bear": "OKTA 目前的「V型」反轉已透支預期，建議避開：\n\n1. 總經環境惡劣：大盤處於 Risk-off。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "Okta，代號OKTA，現價202元。",
+     "subtitle": "Okta，代號OKTA，現價202元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "tech",
+     "text": "技術面偏多，信心4，股價收復50日線，MACD轉正。",
+     "subtitle": "技術面偏多，信心4，股價收復50日線，MACD轉正。"
+    },
+    {
+     "speaker": "host",
+     "cue": "fund",
+     "text": "基本面偏多，信心4，自由現金流強勁，但估值已不低。",
+     "subtitle": "基本面偏多，信心4，自由現金流強勁，但估值已不低。"
+    },
+    {
+     "speaker": "host",
+     "cue": "news",
+     "text": "新聞面中性，信心4，財報前市場轉趨謹慎觀望。",
+     "subtitle": "新聞面中性，信心4，財報前市場轉趨謹慎觀望。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "我認為OKTA技術與基本面共振，是弱勢大盤中的強勢股。",
+     "subtitle": "我認為OKTA技術與基本面共振，是弱勢大盤中的強勢股。"
+    },
+    {
+     "speaker": "bull",
+     "cue": "bull",
+     "text": "獲利能力轉正，自由現金流達10.4億美元，財報有望超預期。",
+     "subtitle": "獲利能力轉正，自由現金流達10.4億美元，財報有望超預期。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "我不同意，總經環境惡劣，QQQ已跌破200日線。",
+     "subtitle": "我不同意，總經環境惡劣，QQQ已跌破200日線。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "VIX月衝高到28.29，顯示市場波動劇烈。",
+     "subtitle": "VIX月衝高到28.29，顯示市場波動劇烈。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "高Beta成長股容易被大盤拖累，風險升高。",
+     "subtitle": "高Beta成長股容易被大盤拖累，風險升高。"
+    },
+    {
+     "speaker": "bear",
+     "cue": "bear",
+     "text": "財報前估值已偏高，指引不如預期會把股價打回180元支撐。",
+     "subtitle": "財報前估值已偏高，指引不如預期會把股價打回180元支撐。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "研究主管結論是避開，信心2，目標價213元，停損183元。",
+     "subtitle": "研究主管結論是避開，信心2，目標價213元，停損183元。"
+    },
+    {
+     "speaker": "manager",
+     "cue": "verdict",
+     "text": "技術雖強但財報前估值偏高，總經風險趨避環境缺乏安全邊際。",
+     "subtitle": "技術雖強但財報前估值偏高，總經風險趨避環境缺乏安全邊際。"
+    },
+    {
+     "speaker": "host",
+     "cue": "risk",
+     "text": "二審部分分歧，傾向持有觀望，風控不核准建倉，上限為零。",
+     "subtitle": "二審部分分歧，傾向持有觀望，風控不核准建倉，上限為零。"
+    }
+   ]
+  },
+  {
+   "id": "others",
+   "type": "others",
+   "chapter": "其餘標的",
+   "visual": {
+    "rows": [
+     {
+      "ticker": "CRL",
+      "name": "Charles River Laboratories",
+      "rating": "avoid",
+      "conviction": 2,
+      "approved": false,
+      "max_weight": 0.0
+     },
+     {
+      "ticker": "CRWD",
+      "name": "CrowdStrike",
+      "rating": "avoid",
+      "conviction": 3,
+      "approved": false,
+      "max_weight": 0.0
+     },
+     {
+      "ticker": "PSX",
+      "name": "Phillips 66",
+      "rating": "hold",
+      "conviction": 2,
+      "approved": true,
+      "max_weight": 0.05
+     },
+     {
+      "ticker": "MPC",
+      "name": "Marathon Petroleum",
+      "rating": "avoid",
+      "conviction": 2,
+      "approved": false,
+      "max_weight": 0.0
+     },
+     {
+      "ticker": "VTRS",
+      "name": "Viatris",
+      "rating": "avoid",
+      "conviction": 1,
+      "approved": false,
+      "max_weight": 0.0
+     },
+     {
+      "ticker": "APA",
+      "name": "APA Corporation",
+      "rating": "avoid",
+      "conviction": 2,
+      "approved": false,
+      "max_weight": 0.0
+     },
+     {
+      "ticker": "BBY",
+      "name": "Best Buy",
+      "rating": "hold",
+      "conviction": 2,
+      "approved": false,
+      "max_weight": 0.0
+     }
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "其餘7檔：Charles River Laboratories避開；CrowdStrike避開；Phillips 66持有觀望；Marathon Petroleum避開；Viatris避開；APA Corporation避開。",
+     "subtitle": "其餘7檔：Charles River Laboratories避開；CrowdStrike避開；Phillips 66持有觀望；Marathon Petroleum避開；Viatris避開；APA Corporation避開。"
+    }
+   ]
+  },
+  {
+   "id": "committee",
+   "type": "committee",
+   "chapter": "風險委員會",
+   "visual": {
+    "diag": {
+     "gross": 0.1,
+     "cash": 0.9,
+     "n_positions": 1,
+     "sector_weights": {
+      "ETF": 0.1
+     },
+     "top3_stock_weight": 0,
+     "weighted_beta": 0.1,
+     "avg_pairwise_corr": null,
+     "est_annual_vol": 0.02,
+     "turnover": 0.024
+    },
+    "draft": [
+     {
+      "ticker": "SPY",
+      "weight": 0.1,
+      "reason": "核心指數部位，因大盤跌破200日均線且VIX高檔，主動將曝險由14.77%下修至10%，降低系統性風險，提高現金緩衝以因應波動；待VIX回落或SPY站回200MA後再評估加碼。",
+      "stop": null,
+      "target": null
+     }
+    ],
+    "final": [
+     {
+      "ticker": "SPY",
+      "weight": 0.1,
+      "reason": "核心指數部位維持10%：在SPY/QQQ跌破200日均線、VIX高檔的環境下已主動由14.77%下修，提供足夠現金緩衝；惟目前無新證據支持進一步砍倉至5%（保守派）或加碼至15%（積極派），10%為風險與機會的合理平衡點，待VIX回落或SPY站回200MA後再評估。",
+      "stop": null,
+      "target": null
+     }
+    ],
+    "reviews": {
+     "aggressive": "組合極度保守，90%現金將嚴重拖累績效。雖指數破位，但 56.9% 個股仍高於 200MA，顯示廣度尚存，市場非全面潰敗，應積極篩選相對強勢股建倉。\n\n建議：\n1. **SPY**：回補至 **15%**。Breadth 背離暗示指數有超跌反彈空間。\n2. **PSX**：研究顯示估值具吸引力且有 5% 曝險許可，建議建倉 **5%** 參與能源價值修復。\n3. **OKTA**：技術面強勢收復 50MA，建議配置 **3%** 捕捉 V 型反轉機會。\n\n空等 VIX 回落將錯失高信心部位的佈局時機。",
+     "conservative": "我支持 CIO 保持 90% 現金的避險配置。在 VIX (28.29) 高企且指數跌破 200MA 的 Risk-off 環境下，首要任務是規避系統性回撤。\n\n建議與警告：\n1. **SPY (10% → 5%)**：SPY 與 QQQ 趨勢均向下，主動曝險應縮減至最低，待站回 200MA 再議。\n2. **嚴禁建倉 OKTA/PANW**：OKTA 12/1 財報風險極高，PANW 具會計誠信疑慮，避險環境不容此類黑天鵝風險。\n3. **拒絕加碼 PSX**：雖研究部給予 Hold，但技術破位且既有部位已套牢，不應增加任何能源或高 Beta 曝險。",
+     "neutral": "我支持目前 90% 高現金水位的避險基調，但在 VIX 高企（28.29）且防禦板塊領漲的環境下，建議進行以下兩點微調：\n\n1.  **納入 PSX（建議權重 3-5%）**：研究部已核准 5% 上限且估值具吸引力。建議保留此部位以平衡組合，而非僅持有 SPY；須嚴格執行 $227.5 停損，以應對能源板塊的弱勢。\n2.  **增配防禦型 ETF（建議權重 5%）**：市場資金明顯流入必備消費（+7.9%）與電力（+3.8%）。建議從現金撥出 5% 配置於 **XLP**，利用其避險動能來抵銷 SPY 跌破 200 日線的系統性風險。\n\n這能在維持極度謹慎的同時，參與目前市場唯一的強勢輪動。"
+    }
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "風控診斷顯示，組合目前只持有一檔部位，加權Beta僅0.1，現金部位高達九成。",
+     "subtitle": "風控診斷顯示，組合目前只持有一檔部位，加權Beta僅0.1，現金部位高達九成。"
+    },
+    {
+     "speaker": "host",
+     "text": "積極派批評現金太高恐拖累績效，主張SPY加碼到15%，並建議建倉PSX和OKTA。",
+     "subtitle": "積極派批評現金太高恐拖累績效，主張SPY加碼到15%，並建議建倉PSX和OKTA。"
+    },
+    {
+     "speaker": "host",
+     "text": "保守派反而認為該更保守，主張SPY降到5%，且堅決反對建倉OKTA、PANW或PSX。",
+     "subtitle": "保守派反而認為該更保守，主張SPY降到5%，且堅決反對建倉OKTA、PANW或PSX。"
+    },
+    {
+     "speaker": "host",
+     "text": "中立派建議納入PSX並加碼防禦型XLP，但CIO維持SPY在10%不變，只把XLP排入觀察名單待審查。",
+     "subtitle": "中立派建議納入PSX並加碼防禦型XLP，但CIO維持SPY在10%不變，只把XLP排入觀察名單待審查。"
+    }
+   ]
+  },
+  {
+   "id": "decision",
+   "type": "decision",
+   "chapter": "CIO 決策",
+   "visual": {
+    "target": [
+     {
+      "ticker": "SPY",
+      "weight": 0.1
+     }
+    ],
+    "cash": 0.8522723485704203,
+    "pending": [
+     {
+      "ticker": "SPY",
+      "from": 0.147727634250086,
+      "to": 0.1,
+      "reason": "核心指數部位維持10%：在SPY/QQQ跌破200日均線、VIX高檔的環境下已主動由14.77%下修，提供足夠現金緩衝；惟目前無新證據支持進一步砍倉至5%（保守派）或加碼至15%（積極派），10%為風險與機會的合理平衡點，待VIX回落或SPY站回200MA後再評估。"
+     }
+    ],
+    "stance": "持股 15%",
+    "view": "市場處於明顯風險趨避狀態：SPY/QQQ 均跌破200日均線，QQQ月跌12.1%、較高點回落16.5%，VIX飆升至28.29，資金明顯轉向必需消費、公用事業等防禦板塊。"
+   },
+   "lines": [
+    {
+     "speaker": "cio",
+     "text": "市場風險趨避，VIX衝上28。我把SPY部位降到10%，現金提高到85%。",
+     "subtitle": "市場風險趨避，VIX衝上28。我把SPY部位降到10%，現金提高到85%。"
+    },
+    {
+     "speaker": "cio",
+     "text": "今日個股全被判定avoid，我不新增部位。明天開盤將SPY調整到10%。",
+     "subtitle": "今日個股全被判定avoid，我不新增部位。明天開盤將SPY調整到10%。"
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "type": "memory",
+   "chapter": "記憶與待辦",
+   "visual": {
+    "watchlist": [
+     {
+      "ticker": "XLP",
+      "reason": "中立派指出必需消費板塊today+7.9%、公用事業+3.8%的防禦性輪動明顯。",
+      "triggers": null,
+      "expires": null
+     }
+    ],
+    "todos": [
+     {
+      "due": "2026-11-26",
+      "task": "請研究團隊對XLP（必需消費ETF）進行正式研究與風控審查。"
+     },
+     {
+      "due": "2026-12-02",
+      "task": "追蹤OKTA 12/1財報結果與股價是否站穩213元。"
+     },
+     {
+      "due": "2026-12-05",
+      "task": "觀察VIX是否回落至20以下、SPY/QQQ是否重新站上200日均線。"
+     },
+     {
+      "due": "2026-12-15",
+      "task": "複查CNC是否已跌破63.4週線支撐並觸發停損條件，若數據可得需立即執行"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "今天新增一檔觀察名單，必需消費ETF XLP，防禦輪動明顯。另外有四項待辦，最近一項是明天審查XLP研究與風控。",
+     "subtitle": "今天新增一檔觀察名單，必需消費ETF XLP，防禦輪動明顯。另外有四項待辦，最近一項是明天審查XLP研究與風控。"
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "type": "performance",
+   "chapter": "績效",
+   "visual": {
+    "funds": [
+     {
+      "label": "AI 基金",
+      "perf": {
+       "start": "2026-10-16",
+       "end": "2026-11-25",
+       "days": 29,
+       "nav": 97029.92,
+       "total_return": -0.02970079999999997,
+       "ret_1d": -0.00042855000107144825,
+       "max_drawdown": -0.037011099999999963,
+       "current_drawdown": -0.02970079999999997,
+       "cagr": -0.23765587143107658,
+       "volatility": 0.07092123080038357,
+       "sharpe": -3.7899081276806466,
+       "sortino": -5.595747053247545,
+       "calmar": -6.4212052987097605,
+       "beta": 0.23114221788362113,
+       "alpha": -0.1460675281692036,
+       "tracking_error": 0.20927594823437637,
+       "information_ratio": 1.2525683614495535,
+       "bench_return": -0.060989199999999966,
+       "excess_return": 0.031288399999999994
+      },
+      "stats": {
+       "n_trades": 51,
+       "n_closed": 30,
+       "win_rate": 0.3333333333333333,
+       "avg_win": 73.73499999999999,
+       "avg_loss": -136.49050000000003,
+       "realized_pnl": -1992.4599999999998,
+       "costs": 79.67,
+       "turnover": 7.009625308450694
+      }
+     },
+     {
+      "label": "純量化基金",
+      "perf": {
+       "start": "2026-10-16",
+       "end": "2026-11-25",
+       "days": 29,
+       "nav": 89606.03,
+       "total_return": -0.10393969999999997,
+       "ret_1d": -0.00793949280998274,
+       "max_drawdown": -0.1411617999999999,
+       "current_drawdown": -0.10393969999999997,
+       "cagr": -0.6275781725873343,
+       "volatility": 0.3951535585551321,
+       "sharpe": -2.3003278320850304,
+       "sortino": -2.394029856652342,
+       "calmar": -4.445807382644134,
+       "beta": 1.0510652667754272,
+       "alpha": -0.35095391040922125,
+       "tracking_error": 0.27692641309513344,
+       "information_ratio": -1.3652195320051002,
+       "bench_return": -0.060989199999999966,
+       "excess_return": -0.0429505
+      },
+      "stats": {
+       "n_trades": 27,
+       "n_closed": 9,
+       "win_rate": 0.4444444444444444,
+       "avg_win": 468.55499999999995,
+       "avg_loss": -1808.47,
+       "realized_pnl": -7168.13,
+       "costs": 119.75999999999999,
+       "turnover": 11.047321001400448
+      }
+     }
+    ],
+    "nav": {
+     "ai": [
+      {
+       "date": "2026-10-16",
+       "nav": 100000.0,
+       "bench": 100000.0
+      },
+      {
+       "date": "2026-10-26",
+       "nav": 100000.0,
+       "bench": 100277.76
+      },
+      {
+       "date": "2026-10-27",
+       "nav": 99746.5,
+       "bench": 100839.83
+      },
+      {
+       "date": "2026-10-28",
+       "nav": 99940.67,
+       "bench": 101187.03
+      },
+      {
+       "date": "2026-10-29",
+       "nav": 99661.39,
+       "bench": 100800.52
+      },
+      {
+       "date": "2026-10-30",
+       "nav": 98854.95,
+       "bench": 99013.43
+      },
+      {
+       "date": "2026-11-02",
+       "nav": 98736.06,
+       "bench": 98539.14
+      },
+      {
+       "date": "2026-11-03",
+       "nav": 98763.56,
+       "bench": 98833.93
+      },
+      {
+       "date": "2026-11-04",
+       "nav": 98964.42,
+       "bench": 100466.43
+      },
+      {
+       "date": "2026-11-05",
+       "nav": 98102.75,
+       "bench": 96036.69
+      },
+      {
+       "date": "2026-11-06",
+       "nav": 98162.29,
+       "bench": 96336.72
+      },
+      {
+       "date": "2026-11-09",
+       "nav": 98614.69,
+       "bench": 98616.44
+      },
+      {
+       "date": "2026-11-10",
+       "nav": 98723.55,
+       "bench": 98253.52
+      },
+      {
+       "date": "2026-11-11",
+       "nav": 99589.73,
+       "bench": 99549.3
+      },
+      {
+       "date": "2026-11-12",
+       "nav": 99666.28,
+       "bench": 99196.85
+      },
+      {
+       "date": "2026-11-13",
+       "nav": 99178.2,
+       "bench": 98836.55
+      },
+      {
+       "date": "2026-11-16",
+       "nav": 98261.06,
+       "bench": 96947.27
+      },
+      {
+       "date": "2026-11-17",
+       "nav": 97854.8,
+       "bench": 95963.32
+      },
+      {
+       "date": "2026-11-18",
+       "nav": 97531.18,
+       "bench": 95669.83
+      },
+      {
+       "date": "2026-11-19",
+       "nav": 97023.84,
+       "bench": 93792.33
+      },
+      {
+       "date": "2026-11-20",
+       "nav": 96298.89,
+       "bench": 90377.99
+      },
+      {
+       "date": "2026-11-23",
+       "nav": 97179.21,
+       "bench": 94633.47
+      },
+      {
+       "date": "2026-11-24",
+       "nav": 97071.52,
+       "bench": 94173.6
+      },
+      {
+       "date": "2026-11-25",
+       "nav": 97029.92,
+       "bench": 93901.08
+      }
+     ],
+     "quant": [
+      {
+       "date": "2026-10-16",
+       "nav": 100000.0,
+       "bench": 100000.0
+      },
+      {
+       "date": "2026-10-26",
+       "nav": 100000.0,
+       "bench": 100277.76
+      },
+      {
+       "date": "2026-10-27",
+       "nav": 100000.0,
+       "bench": 100839.83
+      },
+      {
+       "date": "2026-10-28",
+       "nav": 100000.0,
+       "bench": 101187.03
+      },
+      {
+       "date": "2026-10-29",
+       "nav": 100000.0,
+       "bench": 100800.52
+      },
+      {
+       "date": "2026-10-30",
+       "nav": 100000.0,
+       "bench": 99013.43
+      },
+      {
+       "date": "2026-11-02",
+       "nav": 95585.68,
+       "bench": 98539.14
+      },
+      {
+       "date": "2026-11-03",
+       "nav": 97556.78,
+       "bench": 98833.93
+      },
+      {
+       "date": "2026-11-04",
+       "nav": 93497.51,
+       "bench": 100466.43
+      },
+      {
+       "date": "2026-11-05",
+       "nav": 85884.97,
+       "bench": 96036.69
+      },
+      {
+       "date": "2026-11-06",
+       "nav": 87100.44,
+       "bench": 96336.72
+      },
+      {
+       "date": "2026-11-09",
+       "nav": 91011.82,
+       "bench": 98616.44
+      },
+      {
+       "date": "2026-11-10",
+       "nav": 90715.98,
+       "bench": 98253.52
+      },
+      {
+       "date": "2026-11-11",
+       "nav": 92591.84,
+       "bench": 99549.3
+      },
+      {
+       "date": "2026-11-12",
+       "nav": 92858.53,
+       "bench": 99196.85
+      },
+      {
+       "date": "2026-11-13",
+       "nav": 92221.81,
+       "bench": 98836.55
+      },
+      {
+       "date": "2026-11-16",
+       "nav": 90071.69,
+       "bench": 96947.27
+      },
+      {
+       "date": "2026-11-17",
+       "nav": 89118.97,
+       "bench": 95963.32
+      },
+      {
+       "date": "2026-11-18",
+       "nav": 89980.19,
+       "bench": 95669.83
+      },
+      {
+       "date": "2026-11-19",
+       "nav": 88280.59,
+       "bench": 93792.33
+      },
+      {
+       "date": "2026-11-20",
+       "nav": 85883.82,
+       "bench": 90377.99
+      },
+      {
+       "date": "2026-11-23",
+       "nav": 89344.7,
+       "bench": 94633.47
+      },
+      {
+       "date": "2026-11-24",
+       "nav": 90323.15,
+       "bench": 94173.6
+      },
+      {
+       "date": "2026-11-25",
+       "nav": 89606.03,
+       "bench": 93901.08
+      }
+     ]
+    }
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "績效方面，AI 基金淨值97,030元，純量化基金89,606元，相對 SPY 超額+3.1%。",
+     "subtitle": "績效方面，AI 基金淨值97,030元，純量化基金89,606元，相對 SPY 超額+3.1%。"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "outro",
+   "chapter": "結尾",
+   "visual": {
+    "disclaimer": "本影片由程式自動產生，旁白為 AI 合成語音。僅供研究與紙上交易，不構成投資建議。"
+   },
+   "lines": [
+    {
+     "speaker": "host",
+     "text": "以上就是今天的日報內容。提醒大家，這只是紙上交易實驗，不構成投資建議，旁白由AI合成語音播報。",
+     "subtitle": "以上就是今天的日報內容。提醒大家，這只是紙上交易實驗，不構成投資建議，旁白由AI合成語音播報。"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "reports": [
+   {
+    "scene": "open",
+    "source": "llm",
+    "attempts": 3
+   },
+   {
+    "scene": "quant",
+    "source": "llm",
+    "attempts": 1
+   },
+   {
+    "scene": "debate-PANW",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "debate-MRNA",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "debate-OKTA",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "others",
+    "source": "template",
+    "problems": [
+     "第 1 句長度 102 字，需在 5–60 字之間"
+    ]
+   },
+   {
+    "scene": "committee",
+    "source": "llm",
+    "attempts": 1
+   },
+   {
+    "scene": "decision",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "memory",
+    "source": "llm",
+    "attempts": 2
+   },
+   {
+    "scene": "performance",
+    "source": "template",
+    "problems": [
+     "英文詞 SPY4.3 不在素材中：純量化基金淨值89606元，下跌10.39%，落後SPY4.3%。"
+    ]
+   },
+   {
+    "scene": "outro",
+    "source": "llm",
+    "attempts": 1
+   }
+  ],
+  "usage": {
+   "spent_usd": 0.5704,
+   "budget_usd": 1.0,
+   "calls": 28,
+   "by_provider": {
+    "kaggle": {
+     "calls": 28,
+     "input_tokens": 87709,
+     "output_tokens": 42540,
+     "cost_usd": 0.5703
+    }
+   }
+  }
+ }
+}
