@@ -27,8 +27,10 @@
   created: '2026-10-16'
   due: '2026-11-27'
   task: DELL財報後重新評估：確認AI伺服器需求與毛利率是否優於預期，決定是否解除空頭觀點
-  status: open
+  status: done
   source: CIO
+  done_note: 今日研究批次未包含DELL結論，無法評估，已改期至11/28追蹤
+  done: '2026-11-27'
 - id: t-444a33
   created: '2026-10-16'
   due: '2026-10-23'
@@ -97,8 +99,10 @@
   created: '2026-10-26'
   due: '2026-11-27'
   task: 檢視DELL財報結果與watchlist w-3cee15觸發條件，決定是否納入部位
-  status: open
+  status: done
   source: CIO
+  done_note: 同上，DELL相關watchlist w-3cee15暫無新資料可供決策，延後評估
+  done: '2026-11-27'
 - id: t-6cc4b9
   created: '2026-10-26'
   due: '2026-11-10'
@@ -625,8 +629,10 @@
   created: '2026-11-25'
   due: '2026-11-26'
   task: 請研究團隊對XLP（必需消費ETF）進行正式研究與風控審查，包含停損/目標價與建議配置上限，評估是否納入防禦性配置
-  status: open
+  status: done
   source: CIO
+  done_note: 今日研究批次未收到XLP正式研究與風控結果，已改期至11/30追蹤
+  done: '2026-11-27'
 - id: t-a7b448
   created: '2026-11-25'
   due: '2026-12-02'
@@ -643,5 +649,17 @@
   created: '2026-11-25'
   due: '2026-12-15'
   task: 複查CNC是否已跌破63.4週線支撐並觸發停損條件，若數據可得需立即執行
+  status: open
+  source: CIO
+- id: t-cef8d0
+  created: '2026-11-27'
+  due: '2026-11-28'
+  task: 取得DELL財報後研究結論與風控意見，決定是否建倉（原t-45a39c/t-6a2423因今日無DELL研究資料而延遲處理）
+  status: open
+  source: CIO
+- id: t-0106a4
+  created: '2026-11-27'
+  due: '2026-11-30'
+  task: 追蹤研究團隊是否已完成XLP（必需消費ETF）正式研究與風控審查，若完成則評估納入防禦性配置（原t-a177fa延遲）
   status: open
   source: CIO
