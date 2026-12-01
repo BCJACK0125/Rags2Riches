@@ -3,13 +3,19 @@
   "inception": "2026-10-16",
   "last_rebalance": null,
   "pending": {
-    "decided": "2026-11-27",
+    "decided": "2026-11-30",
     "targets": {
       "SPY": {
-        "weight": 0.0974,
-        "reason": "維持現有核心大盤曝險作為主動現金的替代，不因今日個股研究（多為hold/avoid且建議觀望）而加碼風險；待權值科技股止跌或VIX回落至20以下再考慮擴大部位。"
+        "weight": 0.1,
+        "reason": "維持核心大盤曝險，對標基準並避免現金在反彈中過度落後，但QQQ未站回200日線故不加碼。"
+      },
+      "PSX": {
+        "weight": 0.03,
+        "reason": "估值極度低估(P/E 7.89, PEG 0.32)且已站穩245止跌訊號，agree共識支持buy評等，但產業動能疲弱(能源類股月跌9.92%)且過去進場均損，故僅給風控上限內的小部位試單。",
+        "stop": 233.5,
+        "target": 260.0
       }
     },
-    "ref": "reports/2026-11-27/summary.md"
+    "ref": "reports/2026-11-30/summary.md"
   }
 }
