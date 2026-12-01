@@ -1,0 +1,213 @@
+[
+  {
+    "name": "ai",
+    "label": "AI 基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-12-01",
+      "days": 32,
+      "nav": 97401.91,
+      "total_return": -0.025980899999999973,
+      "ret_1d": 0.0010230995424982403,
+      "max_drawdown": -0.037011099999999963,
+      "current_drawdown": -0.025980899999999973,
+      "cagr": -0.19264484755305067,
+      "volatility": 0.06828653945022436,
+      "sharpe": -3.0993370643636666,
+      "sortino": -4.406127326079343,
+      "calmar": -5.205055984638416,
+      "beta": 0.22849506899584485,
+      "alpha": -0.15945276727885652,
+      "tracking_error": 0.20505435817648923,
+      "information_ratio": 0.08176164916428127,
+      "bench_return": -0.03170649999999997,
+      "excess_return": 0.005725599999999997
+    },
+    "stats": {
+      "n_trades": 53,
+      "n_closed": 31,
+      "win_rate": 0.3225806451612903,
+      "avg_win": 73.73499999999999,
+      "avg_loss": -141.90285714285716,
+      "realized_pnl": -2242.6099999999997,
+      "costs": 83.58000000000001,
+      "turnover": 6.673455902241433
+    },
+    "weights": {
+      "SPY": 0.09863923634524092,
+      "PSX": 0.028327268651469492
+    },
+    "cash_weight": 0.8730334786779053,
+    "fills": [
+      {
+        "date": "2026-12-01",
+        "ticker": "PSX",
+        "side": "BUY",
+        "shares": 11,
+        "price": 248.9,
+        "value": 2737.9,
+        "cost": 1.37,
+        "realized_pnl": 0.0,
+        "reason": "估值極度低估(P/E 7.89, PEG 0.32)且已站穩245止跌訊號，agree共識支持buy評等，但產業動能疲弱(能源類股月跌9.92%)且過去進場均損，故僅給風控上限內的小部位試單。",
+        "ref": "reports/2026-11-30/summary.md"
+      }
+    ],
+    "pending": [
+      {
+        "ticker": "SPY",
+        "from": 0.09863923634524092,
+        "to": 0.15,
+        "reason": "核心大盤曝險：VIX低位+市場廣度穩健支撐反彈延續性，但QQQ未收復200MA、利率仍高，以SPY取代部分閒置現金並控制個股集中風險"
+      },
+      {
+        "ticker": "VLO",
+        "from": 0.0,
+        "to": 0.02,
+        "reason": "watchlist觸發訊號確認（收盤351.43≥346反轉訊號），基本面估值低、獲利動能轉強，但50MA仍下彎、二審僅partial，維持風控核定之2%輕倉，不因短線訊號追加放大曝險"
+      },
+      {
+        "ticker": "MPC",
+        "from": 0.0,
+        "to": 0.02,
+        "reason": "超跌估值極具吸引力(PEG0.06)且技術動能衰竭訊號浮現，惟尚未站穩400元確立反轉，維持風控核定之2%小額轉折倉位，不追加"
+      }
+    ],
+    "inception": "2026-10-16"
+  },
+  {
+    "name": "quant",
+    "label": "純量化基金",
+    "perf": {
+      "start": "2026-10-16",
+      "end": "2026-12-01",
+      "days": 32,
+      "nav": 92406.87,
+      "total_return": -0.07593130000000003,
+      "ret_1d": -0.002370381758208695,
+      "max_drawdown": -0.1411617999999999,
+      "current_drawdown": -0.07593130000000003,
+      "cagr": -0.47372974525101874,
+      "volatility": 0.3834869566057214,
+      "sharpe": -1.4825037359507471,
+      "sortino": -1.5028812578060846,
+      "calmar": -3.355934433047886,
+      "beta": 1.0501803397879226,
+      "alpha": -0.3286506402321005,
+      "tracking_error": 0.26703267027823213,
+      "information_ratio": -1.2736728442027043,
+      "bench_return": -0.03170649999999997,
+      "excess_return": -0.044224800000000064
+    },
+    "stats": {
+      "n_trades": 34,
+      "n_closed": 13,
+      "win_rate": 0.38461538461538464,
+      "avg_win": 411.544,
+      "avg_loss": -1230.7125,
+      "realized_pnl": -7787.98,
+      "costs": 147.63,
+      "turnover": 12.368395286241972
+    },
+    "weights": {
+      "MPC": 0.09043612669383337,
+      "VLO": 0.09507680032607486,
+      "CRL": 0.10074574935849262,
+      "APA": 0.10405286290215805,
+      "OKTA": 0.09598896332695532,
+      "MRNA": 0.09808945650149428,
+      "TGT": 0.10009125544112822,
+      "CRWD": 0.10084531314758292,
+      "BBY": 0.10089184238767651,
+      "VTRS": 0.09630171270705673
+    },
+    "cash_weight": 0.017479917782826947,
+    "fills": [
+      {
+        "date": "2026-12-01",
+        "ticker": "KDP",
+        "side": "SELL",
+        "shares": 241,
+        "price": 34.24,
+        "value": 8251.84,
+        "cost": 4.13,
+        "realized_pnl": -592.86,
+        "reason": "不在目標組合",
+        "ref": "reports/2026-11-30/summary.md"
+      },
+      {
+        "date": "2026-12-01",
+        "ticker": "RVTY",
+        "side": "SELL",
+        "shares": 56,
+        "price": 155.37,
+        "value": 8700.72,
+        "cost": 4.35,
+        "realized_pnl": -115.92,
+        "reason": "不在目標組合",
+        "ref": "reports/2026-11-30/summary.md"
+      },
+      {
+        "date": "2026-12-01",
+        "ticker": "EXPD",
+        "side": "SELL",
+        "shares": 49,
+        "price": 199.03,
+        "value": 9752.47,
+        "cost": 4.88,
+        "realized_pnl": -94.57,
+        "reason": "不在目標組合",
+        "ref": "reports/2026-11-30/summary.md"
+      },
+      {
+        "date": "2026-12-01",
+        "ticker": "MRNA",
+        "side": "SELL",
+        "shares": 5,
+        "price": 242.0,
+        "value": 1210.0,
+        "cost": 0.6,
+        "realized_pnl": 183.5,
+        "reason": "量化排名 #1",
+        "ref": "reports/2026-11-30/summary.md"
+      },
+      {
+        "date": "2026-12-01",
+        "ticker": "CRWD",
+        "side": "BUY",
+        "shares": 40,
+        "price": 230.15,
+        "value": 9206.0,
+        "cost": 4.6,
+        "realized_pnl": 0.0,
+        "reason": "量化排名 #4",
+        "ref": "reports/2026-11-30/summary.md"
+      },
+      {
+        "date": "2026-12-01",
+        "ticker": "BBY",
+        "side": "BUY",
+        "shares": 90,
+        "price": 103.47,
+        "value": 9312.3,
+        "cost": 4.66,
+        "realized_pnl": 0.0,
+        "reason": "量化排名 #6",
+        "ref": "reports/2026-11-30/summary.md"
+      },
+      {
+        "date": "2026-12-01",
+        "ticker": "VTRS",
+        "side": "BUY",
+        "shares": 458,
+        "price": 20.3,
+        "value": 9297.4,
+        "cost": 4.65,
+        "realized_pnl": 0.0,
+        "reason": "量化排名 #5",
+        "ref": "reports/2026-11-30/summary.md"
+      }
+    ],
+    "pending": [],
+    "inception": "2026-10-16"
+  }
+]

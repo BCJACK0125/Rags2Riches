@@ -26,3 +26,10 @@ date,ticker,side,shares,price,value,cost,realized_pnl,reason,ref
 2026-11-23,OKTA,SELL,8,206.33,1650.64,0.83,226.64,量化排名 #1,reports/2026-11-20/summary.md
 2026-11-23,MRNA,BUY,43,205.3,8827.9,4.41,0.0,量化排名 #2,reports/2026-11-20/summary.md
 2026-11-23,TGT,BUY,54,165.0,8910.0,4.46,0.0,量化排名 #6,reports/2026-11-20/summary.md
+2026-12-01,KDP,SELL,241,34.24,8251.84,4.13,-592.86,不在目標組合,reports/2026-11-30/summary.md
+2026-12-01,RVTY,SELL,56,155.37,8700.72,4.35,-115.92,不在目標組合,reports/2026-11-30/summary.md
+2026-12-01,EXPD,SELL,49,199.03,9752.47,4.88,-94.57,不在目標組合,reports/2026-11-30/summary.md
+2026-12-01,MRNA,SELL,5,242.0,1210.0,0.6,183.5,量化排名 #1,reports/2026-11-30/summary.md
+2026-12-01,CRWD,BUY,40,230.15,9206.0,4.6,0.0,量化排名 #4,reports/2026-11-30/summary.md
+2026-12-01,BBY,BUY,90,103.47,9312.3,4.66,0.0,量化排名 #6,reports/2026-11-30/summary.md
+2026-12-01,VTRS,BUY,458,20.3,9297.4,4.65,0.0,量化排名 #5,reports/2026-11-30/summary.md

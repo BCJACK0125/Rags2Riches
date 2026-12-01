@@ -3102,8 +3102,10 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-12-01'
+  trigger_note: 收盤 351.43 ≥ 346.00
 - id: w-bb9de1
   ticker: RVTY
   added: '2026-11-24'
@@ -3412,8 +3414,10 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-12-01'
+  trigger_note: 收盤 463.70 ≥ 434.00
 - id: w-2208d1
   ticker: HAS
   added: '2026-11-27'
@@ -3480,7 +3484,7 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-b2fbfe
   ticker: CRL
@@ -3494,7 +3498,7 @@
   - type: date
     value: '2026-12-06'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-350ff1
   ticker: CRWD
@@ -3506,7 +3510,7 @@
   - type: price_above
     value: 244.62
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-37b5db
   ticker: VTRS
@@ -3518,7 +3522,7 @@
   - type: price_above
     value: 21.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-b0c7bb
   ticker: BBY
@@ -3558,7 +3562,7 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-54a8d6
   ticker: APA
@@ -3572,7 +3576,7 @@
   - type: date
     value: '2026-12-05'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-d264ff
   ticker: OKTA
@@ -3584,5 +3588,141 @@
   - type: date
     value: '2026-12-02'
   expires: '2026-12-15'
+  status: replaced
+  source: CIO
+- id: w-466de7
+  ticker: PSX
+  added: '2026-12-01'
+  reason: 若股價放量突破SMA50(263.89)且殖利率回落，技術面與總經雙重轉強時可考慮加碼；若跌破236支撐則應停損離場
+  triggers:
+  - type: price_below
+    value: 236.0
+  - type: price_above
+    value: 264.0
+  - type: date
+    value: '2027-02-03'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-ec12be
+  ticker: MRNA
+  added: '2026-12-01'
+  reason: 若股價放量站穩254（前高壓力）且伴隨年底數據正面消息，可轉為偏多；若跌破210.9支撐則加碼看空
+  triggers:
+  - type: price_below
+    value: 210.9
+  - type: price_above
+    value: 254.0
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-e64144
+  ticker: OKTA
+  added: '2026-12-01'
+  reason: 若股價站穩213以上且大盤風險情緒（VIX、殖利率）同步改善，可重新評估買進；若跌破196則確認趨勢轉弱，應避開。
+  triggers:
+  - type: price_below
+    value: 196.0
+  - type: price_above
+    value: 213.0
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-81a564
+  ticker: CRL
+  added: '2026-12-01'
+  reason: 若股價有效站穩359（前高），顯示估值與籌碼疑慮已消化，可轉偏多評估；若跌破313確認結構性弱勢延續，應轉為明確規避
+  triggers:
+  - type: price_below
+    value: 313.0
+  - type: price_above
+    value: 359.0
+  - type: date
+    value: '2027-02-17'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-763be2
+  ticker: VTRS
+  added: '2026-12-01'
+  reason: 若股價站穩21.5以上且伴隨獲利轉正或去槓桿明確進展，可轉偏多；若跌破18.65則確認弱勢應避開
+  triggers:
+  - type: price_below
+    value: 18.65
+  - type: price_above
+    value: 21.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-a7922a
+  ticker: APA
+  added: '2026-12-01'
+  reason: 若放量站穩48.5以上確認突破均線壓力，或回踩43.5-44.5支撐區企穩且VIX回落至20以下，可重新評估買進；跌破42則放棄觀望
+  triggers:
+  - type: price_below
+    value: 42.0
+  - type: price_above
+    value: 48.5
+  - type: date
+    value: '2026-12-05'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-747ce0
+  ticker: CRWD
+  added: '2026-12-01'
+  reason: 若站穩SMA50(244.62)且成交量維持放大，顯示趨勢轉強可重新評估偏多；若跌破SMA20(226.79)則轉為觀察下檔支撐209.3是否失守
+  triggers:
+  - type: price_below
+    value: 226.79
+  - type: price_above
+    value: 244.62
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-a43b8d
+  ticker: HAS
+  added: '2026-12-01'
+  reason: 若股價站回SMA20(116.96)且量能配合，顯示修正結束可轉偏多；或若回測SMA50(105.92)獲得支撐止穩，亦可重新評估進場
+  triggers:
+  - type: price_below
+    value: 105.92
+  - type: price_above
+    value: 116.96
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-66aa11
+  ticker: WST
+  added: '2026-12-01'
+  reason: 若股價站穩365支撐並站回SMA50(388)以上，或財報顯示營收加速接軌獲利成長，可重新評估買進；若跌破365且殖利率續升，則應避開等待SMA200(329)區間承接訊號
+  triggers:
+  - type: price_below
+    value: 329
+  - type: price_above
+    value: 388
+  - type: date
+    value: '2027-02-18'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-882586
+  ticker: AMD
+  added: '2026-12-01'
+  reason: 雖已收復200MA且基本面強勁，但conviction僅1分(歷史命中率0%)、估值極端(PE99x)、2027-02-02財報binary風險未除，暫不進場，待QQQ站回200MA且估值收斂再評估
+  triggers:
+  - type: price_above
+    value: 500.0
+  - type: price_below
+    value: 417.0
+  - type: date
+    value: '2027-01-15'
+  expires: '2027-02-01'
   status: active
   source: CIO

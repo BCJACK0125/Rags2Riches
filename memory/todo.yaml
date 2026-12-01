@@ -337,8 +337,10 @@
   created: '2026-11-11'
   due: '2026-12-01'
   task: OKTA財報後重新評估：若指引優於預期且站穩196以上可轉買進，反之維持觀望
-  status: open
+  status: done
   source: CIO
+  done_note: OKTA財報後維持Hold評等，股價206.28仍低於213觸發價，未達進場條件，繼續以watchlist w-d264ff追蹤
+  done: '2026-12-01'
 - id: t-5922a5
   created: '2026-11-11'
   due: '2026-12-23'
@@ -413,8 +415,10 @@
   created: '2026-11-12'
   due: '2026-12-01'
   task: 追蹤HUM基本面與財報品質，若獲利能見度改善且第二輪覆核轉為一致買進，再評估是否重新納入組合
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無HUM新研究，維持watchlist w-4a4f59追蹤
+  done: '2026-12-01'
 - id: t-fe791b
   created: '2026-11-13'
   due: '2026-11-21'
@@ -427,8 +431,10 @@
   created: '2026-11-13'
   due: '2026-12-01'
   task: OKTA財報公布，依結果決定是否解除觀望並評估進場（w-7a7b21條件）
-  status: open
+  status: done
   source: CIO
+  done_note: OKTA財報後維持觀望，未達進場條件
+  done: '2026-12-01'
 - id: t-1c1a48
   created: '2026-11-13'
   due: '2026-11-20'
@@ -457,20 +463,26 @@
   created: '2026-11-16'
   due: '2026-12-01'
   task: 檢視PSX能否站穩20/50MA並守住245.5支撐，若跌破則出清
-  status: open
+  status: done
   source: CIO
+  done_note: PSX收盤250.83，站穩245.5支撐之上，經風險委員會review後將部位由2.83%下調至2.0%以符合conviction分級
+  done: '2026-12-01'
 - id: t-7edac1
   created: '2026-11-16'
   due: '2026-12-01'
   task: 檢視VLO、MPC是否跌破各自停損（344.0/372.7），或反彈至目標價附近評估獲利了結，並重新評估能源板塊整體配置上限
-  status: open
+  status: done
   source: CIO
+  done_note: VLO(351.43)、MPC(379.86)均未觸及停損；VLO觸發站穩346反轉訊號，MPC轉折訊號浮現，今日各新增2%小額部位
+  done: '2026-12-01'
 - id: t-3d210a
   created: '2026-11-16'
   due: '2026-12-01'
   task: 追蹤CNC是否觸及76目標價或回落至70.14停損，評估是否全數出清剩餘1.5%部位
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無CNC研究結論，維持原觀望狀態，持續以watchlist w-918e92追蹤
+  done: '2026-12-01'
 - id: t-84103e
   created: '2026-11-17'
   due: '2026-11-20'
@@ -499,8 +511,10 @@
   created: '2026-11-17'
   due: '2026-12-01'
   task: 追蹤VLO止損是否觸發；同時關注MPC(370以上)與PSX(245以上)是否收復前波支撐，視12月OPEC+/煉油利差數據評估是否重新建立能源曝險
-  status: open
+  status: done
   source: CIO
+  done_note: VLO/MPC停損未觸發，已依今日研究結論建立小倉位，能源板塊總曝險調整後為6.0%
+  done: '2026-12-01'
 - id: t-551d08
   created: '2026-11-18'
   due: '2026-11-25'
@@ -521,8 +535,10 @@
   created: '2026-11-18'
   due: '2026-12-01'
   task: 檢視OKTA財報結果，若站回197.3以上且營收指引穩健，重新評估買進
-  status: open
+  status: done
   source: CIO
+  done_note: OKTA未站回197.3以上且指引非明確利多，維持觀望
+  done: '2026-12-01'
 - id: t-eeb5f0
   created: '2026-11-18'
   due: '2026-11-21'
@@ -551,8 +567,10 @@
   created: '2026-11-19'
   due: '2026-12-01'
   task: 追蹤VIX是否回落至20以下、SPY/QQQ是否重新站回200日均線，作為重新評估科技股（AMD）與成長股（RVTY）進場時機的總經訊號
-  status: open
+  status: done
   source: CIO
+  done_note: VIX已降至19.26但QQQ仍低於200MA，條件未完全滿足，暫不加碼科技成長股，延續觀察
+  done: '2026-12-01'
 - id: t-e0ed69
   created: '2026-11-19'
   due: '2026-12-15'
@@ -563,8 +581,10 @@
   created: '2026-11-20'
   due: '2026-12-01'
   task: 持續追蹤MU股價（跌破815或站穩950）決定是否重新進場
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無MU新研究，延續todos_add追蹤
+  done: '2026-12-01'
 - id: t-ac500a
   created: '2026-11-20'
   due: '2026-12-05'
@@ -575,8 +595,10 @@
   created: '2026-11-20'
   due: '2026-12-01'
   task: OKTA財報後確認營收指引穩健且站回197.3以上，評估是否轉為買進（配合watchlist w-089713）
-  status: open
+  status: done
   source: CIO
+  done_note: OKTA維持觀望，未轉買進
+  done: '2026-12-01'
 - id: t-1d62f1
   created: '2026-11-20'
   due: '2026-12-15'
@@ -611,14 +633,18 @@
   created: '2026-11-24'
   due: '2026-12-01'
   task: 重新評估DELL：今日無研究結論，待下次有分析時檢視毛利率與訂單能見度，決定是否建倉
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無DELL研究，延續至t-cef8d0追蹤
+  done: '2026-12-01'
 - id: t-da827a
   created: '2026-11-24'
   due: '2026-12-01'
   task: 追蹤HUM股價是否收斂至SMA200(321)或反彈至SMA50(410)，今日無新研究，持續觀察watchlist w-4a9aad
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無HUM新研究，延續watchlist w-4a4f59追蹤
+  done: '2026-12-01'
 - id: t-5b134e
   created: '2026-11-24'
   due: '2026-12-08'
@@ -661,14 +687,18 @@
   created: '2026-11-27'
   due: '2026-11-28'
   task: 取得DELL財報後研究結論與風控意見，決定是否建倉（原t-45a39c/t-6a2423因今日無DELL研究資料而延遲處理）
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無DELL研究結論，延遲至下次更新todos_add
+  done: '2026-12-01'
 - id: t-0106a4
   created: '2026-11-27'
   due: '2026-11-30'
   task: 追蹤研究團隊是否已完成XLP（必需消費ETF）正式研究與風控審查，若完成則評估納入防禦性配置（原t-a177fa延遲）
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無XLP研究結論，延遲至下次todos_add追蹤
+  done: '2026-12-01'
 - id: t-877c2f
   created: '2026-11-30'
   due: '2026-12-03'
@@ -691,5 +721,47 @@
   created: '2026-11-30'
   due: '2026-12-02'
   task: 檢視OKTA財報結果，若站穩213以上且QQQ站回200日線，重新評估進場
+  status: open
+  source: CIO
+- id: t-1f3758
+  created: '2026-12-01'
+  due: '2026-12-15'
+  task: 追蹤QQQ是否站回200日均線且VIX<20，若成立則重新評估AMD/RVTY等高估值成長股加碼
+  status: open
+  source: CIO
+- id: t-b85471
+  created: '2026-12-01'
+  due: '2026-12-10'
+  task: 持續追蹤MU股價（跌破815或站穩950）決定是否重新進場
+  status: open
+  source: CIO
+- id: t-c7e825
+  created: '2026-12-01'
+  due: '2026-12-15'
+  task: 取得DELL最新財報與研究結論，決定是否建倉
+  status: open
+  source: CIO
+- id: t-20aa98
+  created: '2026-12-01'
+  due: '2026-12-10'
+  task: 追蹤XLP（必需消費ETF）研究團隊進度，若完成並通過風控，評估納入防禦性配置
+  status: open
+  source: CIO
+- id: t-2c23fe
+  created: '2026-12-01'
+  due: '2027-01-20'
+  task: AMD財報(2027-02-02)前若已持倉，提前檢視並考慮減碼或出清以避免binary event跳空風險
+  status: open
+  source: CIO
+- id: t-e16515
+  created: '2026-12-01'
+  due: '2026-12-10'
+  task: 檢視VLO(停損325)、MPC(停損363.8)、PSX(停損236)部位是否觸及停損，或反彈至目標價附近評估獲利了結
+  status: open
+  source: CIO
+- id: t-9cdac4
+  created: '2026-12-01'
+  due: '2026-12-17'
+  task: 評估是否有非能源、低相關性標的（如XLP防禦性配置或其他產業）可納入，降低目前能源三檔持股avg_pairwise_corr過高(0.93)之結構風險
   status: open
   source: CIO

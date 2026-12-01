@@ -244,3 +244,13 @@ p-41c55b,2026-11-30,CRL,avoid,down,3,15,346.64,,,"大師評審團 buf:avoid,lyn:
 p-521f2b,2026-11-30,CRWD,avoid,down,3,20,235.24,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
 p-4e7ff5,2026-11-30,VTRS,avoid,down,3,20,20.24,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
 p-982538,2026-11-30,BBY,avoid,down,3,20,102.75,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
+p-c4d10a,2026-12-01,VLO,buy,up,2,20,351.43,380.0,325.0,VLO基本面估值極低且獲利動能轉強，技術面已突破關鍵反轉訊號，短線可逢低布局但中期均線未轉多前不宜重倉。,open,,,,,,,manager
+p-1ab669,2026-12-01,AMD,buy,up,1,25,463.7,500.0,417.0,AMD已收復200日均線關鍵支撐且基本面動能強勁（營收+44.7%、資料中心+97%），短期有望向20/50日均線區間（478-540）修復，但極端估值與高利率環境限制漲幅空間。,open,,,,,,,manager
+p-06f8b7,2026-12-01,MRNA,avoid,down,2,15,238.53,210.0,210.9,技術面雖轉強但乖離SMA200達125%且尚未突破254關鍵壓力，基本面估值（PS 38x、FCF持續為負）與總經殖利率逆風（10年期5.05%）使風險報酬不對稱，不宜追高。,open,,,,,,,manager
+p-bdec92,2026-12-01,MRNA,avoid,down,3,15,238.53,,,"大師評審團 buf:avoid,lyn:avoid,dru:hold,bur:avoid",open,,,,,,,panel
+p-2cd3c7,2026-12-01,OKTA,avoid,down,3,15,206.28,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-c94e85,2026-12-01,CRL,avoid,down,3,20,344.8,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-e5195f,2026-12-01,MPC,buy,up,2,25,379.86,412.0,363.8,超跌後估值極具吸引力（PEG 0.06、前瞻P/E 6.6倍）疊加技術動能衰竭與機構回補，MPC於346支撐築底後具備反彈至SMA50壓力區的空間，但尚未站穩400元確立反轉前宜保守加碼。,open,,,,,,,manager
+p-1bd716,2026-12-01,VTRS,avoid,down,3,20,19.43,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
+p-f2c5d8,2026-12-01,CRWD,avoid,down,3,15,232.97,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-460c01,2026-12-01,WST,avoid,down,3,20,369.7,,,"大師評審團 buf:hold,lyn:avoid,dru:avoid,bur:avoid",open,,,,,,,panel
