@@ -615,8 +615,10 @@
   created: '2026-11-23'
   due: '2026-12-02'
   task: 檢視OKTA 12/1財報結果，確認指引是否支持站穩197.3以上訊號，決定是否以risk_max_weight 0.02建立小部位或跌破183.5放棄
-  status: open
+  status: done
   source: CIO
+  done_note: OKTA財報後指引疲軟、股價210.34仍低於213站穩門檻，維持觀望，不建倉。
+  done: '2026-12-02'
 - id: t-3dbb1f
   created: '2026-11-23'
   due: '2026-12-20'
@@ -669,8 +671,10 @@
   created: '2026-11-25'
   due: '2026-12-02'
   task: 追蹤OKTA 12/1財報結果與股價是否站穩213元，並確認QQQ是否重回200日均線，決定是否解除avoid評級
-  status: open
+  status: done
   source: CIO
+  done_note: OKTA未站穩213且QQQ仍低於200日線，維持avoid/觀望評級不變。
+  done: '2026-12-02'
 - id: t-0db558
   created: '2026-11-25'
   due: '2026-12-05'
@@ -721,8 +725,10 @@
   created: '2026-11-30'
   due: '2026-12-02'
   task: 檢視OKTA財報結果，若站穩213以上且QQQ站回200日線，重新評估進場
-  status: open
+  status: done
   source: CIO
+  done_note: 同上，條件未滿足，持續觀望，待價格與總經訊號同步轉強再評估。
+  done: '2026-12-02'
 - id: t-1f3758
   created: '2026-12-01'
   due: '2026-12-15'
@@ -763,5 +769,23 @@
   created: '2026-12-01'
   due: '2026-12-17'
   task: 評估是否有非能源、低相關性標的（如XLP防禦性配置或其他產業）可納入，降低目前能源三檔持股avg_pairwise_corr過高(0.93)之結構風險
+  status: open
+  source: CIO
+- id: t-e6f118
+  created: '2026-12-02'
+  due: '2026-12-10'
+  task: 檢視HUM投資者日結果，若上調展望且站穩461.25，評估以risk_max_weight 0.04建立部位；若跌破410.5則放棄。
+  status: open
+  source: CIO
+- id: t-d44e63
+  created: '2026-12-02'
+  due: '2026-12-20'
+  task: 檢視LLY是否持續高檔整理突破1470目標，或跌破1333.85停損，並留意10年期殖利率是否回落緩解評價壓力。
+  status: open
+  source: CIO
+- id: t-33ac9a
+  created: '2026-12-02'
+  due: '2026-12-15'
+  task: 追蹤PSX/VLO/MPC能源三檔是否放量突破各自SMA50壓力(263.84/348.8/415)，未突破則維持現有小倉位不加碼。
   status: open
   source: CIO

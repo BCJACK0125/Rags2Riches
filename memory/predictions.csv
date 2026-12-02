@@ -254,3 +254,19 @@ p-e5195f,2026-12-01,MPC,buy,up,2,25,379.86,412.0,363.8,超跌後估值極具吸�
 p-1bd716,2026-12-01,VTRS,avoid,down,3,20,19.43,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
 p-f2c5d8,2026-12-01,CRWD,avoid,down,3,15,232.97,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
 p-460c01,2026-12-01,WST,avoid,down,3,20,369.7,,,"大師評審團 buf:hold,lyn:avoid,dru:avoid,bur:avoid",open,,,,,,,panel
+p-1de376,2026-12-02,HUM,buy,up,2,8,432.21,455.0,410.5,技術面V型反彈站穩均線、12/10投資者日潛在上調展望為短期催化，惟獲利結構未改善與高利率環境限制追價空間，採中等信心短線布局。,open,,,,,,,manager
+p-60f1a6,2026-12-02,CRL,avoid,down,3,15,362.55,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
+p-345275,2026-12-02,PSX,buy,up,3,20,252.79,,,"大師評審團 buf:buy,lyn:buy,dru:hold,bur:hold",open,,,,,,,panel
+p-7de4cd,2026-12-02,VLO,buy,up,3,20,356.72,,,"大師評審團 buf:buy,lyn:buy,dru:hold,bur:hold",open,,,,,,,panel
+p-811aea,2026-12-02,MPC,buy,up,1,15,378.74,410.0,362.8,MPC 估值被嚴重低估（P/E 6.6倍、PEG 0.06）且長線多頭結構未破，但技術面尚未站穩20MA且宏觀環境（高殖利率、資金防禦性輪動）限制短期上攻空間，故採小倉位布局並嚴設停損。,open,,,,,,,manager
+p-ad371d,2026-12-02,MRNA,avoid,down,3,15,252.67,220.5,210.9,技術面雖強但乖離SMA200達135%、估值與基本面嚴重脫節，且宏觀殖利率逆風下追高風險報酬不佳，維持觀望等待回測確認或明確突破。,open,,,,,,,manager
+p-12625e,2026-12-02,MRNA,avoid,down,3,15,252.67,,,"大師評審團 buf:avoid,lyn:avoid,dru:hold,bur:avoid",open,,,,,,,panel
+p-010112,2026-12-02,OKTA,avoid,down,3,15,210.34,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-0cb60a,2026-12-02,CRWD,avoid,down,2,15,239.25,226.0,223.85,技術面短線反彈逼近SMA50解套壓力，但在高利率環境下極端估值（Forward P/E 144倍、營業利益率仍為負）與439億美元巨型併購的整合不確定性，使風險報酬比不佳，維持觀望。,open,,,,,,,manager
+p-585468,2026-12-02,CRWD,avoid,down,3,15,239.25,,,"大師評審團 buf:avoid,lyn:hold,dru:avoid,bur:avoid",open,,,,,,,panel
+p-f52dc7,2026-12-02,PANW,avoid,down,2,20,404.58,375.0,381.65,技術面雖強勢噴發，但估值極度透支（PEG 13.53、Forward PE 82倍）且GAAP營益率驟降至3%以下，近期漲幅主要由未證實傳聞與硬體需求透支推動，加上總經環境不利高估值成長股，追高風險報酬比差。,open,,,,,,,manager
+p-546158,2026-12-02,PANW,avoid,down,3,20,404.58,,,"大師評審團 buf:avoid,lyn:avoid,dru:hold,bur:avoid",open,,,,,,,panel
+p-1854d3,2026-12-02,LLY,buy,up,3,30,1410.55,1470.0,1333.85,LLY基本面強勁且獲UBS上調目標價至1720，技術面高檔旗狀整理待突破，但高殖利率總經環境限制追價空間，故採中等信心偏多配置。,open,,,,,,,manager
+p-06e6d5,2026-12-02,VTRS,avoid,down,3,20,19.76,,,"大師評審團 buf:avoid,lyn:hold,dru:hold,bur:avoid",open,,,,,,,panel
+p-9ab237,2026-12-02,WST,avoid,down,2,25,364.53,388.0,352.27,WST基本面穩健但估值極度溢價（PEG 20.8），技術面破位且放量下殺，在高殖利率環境下缺乏買進催化，宜等待站穩支撐或均線收復訊號。,open,,,,,,,manager
+p-879756,2026-12-02,WST,avoid,down,3,25,364.53,,,"大師評審團 buf:avoid,lyn:avoid,dru:avoid,bur:avoid",open,,,,,,,panel
