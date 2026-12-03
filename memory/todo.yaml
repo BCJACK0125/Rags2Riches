@@ -789,3 +789,21 @@
   task: 追蹤PSX/VLO/MPC能源三檔是否放量突破各自SMA50壓力(263.84/348.8/415)，未突破則維持現有小倉位不加碼。
   status: open
   source: CIO
+- id: t-51e04d
+  created: '2026-12-03'
+  due: '2026-12-05'
+  task: 追蹤DELL財報後研究結論與風控意見是否產出，決定是否建倉（原t-877c2f延續，今日無新結論）
+  status: open
+  source: CIO
+- id: t-44f199
+  created: '2026-12-03'
+  due: '2026-12-05'
+  task: 追蹤XLP（必需消費ETF）正式研究與風控審查進度，若完成則評估納入防禦性配置（原t-affced延續）
+  status: open
+  source: CIO
+- id: t-578ba2
+  created: '2026-12-03'
+  due: '2026-12-10'
+  task: 檢視VLO是否放量突破SMA50(387)確認趨勢，決定能源板塊加碼或停損；MPC已移除倉位，持續觀察340/400關鍵價位決定是否重新建倉
+  status: open
+  source: CIO
