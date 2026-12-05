@@ -807,3 +807,33 @@
   task: 檢視VLO是否放量突破SMA50(387)確認趨勢，決定能源板塊加碼或停損；MPC已移除倉位，持續觀察340/400關鍵價位決定是否重新建倉
   status: open
   source: CIO
+- id: t-0c6ae6
+  created: '2026-12-04'
+  due: '2026-12-05'
+  task: 追蹤DELL財報後研究結論與風控意見是否已產出，決定是否建倉（延續t-877c2f）
+  status: open
+  source: CIO
+- id: t-1b96de
+  created: '2026-12-04'
+  due: '2026-12-05'
+  task: 追蹤XLP（必需消費ETF）正式研究與風控審查是否完成，若完成評估納入防禦性配置（延續t-affced）
+  status: open
+  source: CIO
+- id: t-aaa60c
+  created: '2026-12-04'
+  due: '2026-12-07'
+  task: 觀察LLY創新日(Innovation Day)後股價反應，因已於會前降低曝險至1.0%，若結果正向且站穩新高則評估是否逐步回補，若利多出盡回落則考慮進一步減碼
+  status: open
+  source: CIO
+- id: t-462d6c
+  created: '2026-12-04'
+  due: '2026-12-10'
+  task: 追蹤10年期公債殖利率是否回落至5%以下，作為恢復風險部位的關鍵訊號
+  status: open
+  source: CIO
+- id: t-ecc5c0
+  created: '2026-12-04'
+  due: '2026-12-15'
+  task: 追蹤VTRS後續財報/債務相關新聞，若基本面進一步惡化或跌破19.4停損，執行歸零；若技術面持續走強且基本面無新惡化訊號，可評估是否回補至1.5%
+  status: open
+  source: CIO
