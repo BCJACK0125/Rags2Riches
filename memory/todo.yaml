@@ -589,8 +589,10 @@
   created: '2026-11-20'
   due: '2026-12-05'
   task: 若VIX回落至25以下且SPY收盤站回200日均線，重新評估加碼成長股與科技類持倉（含RVTY、AMD等觀察名單標的）
-  status: open
+  status: done
   source: CIO
+  done_note: VIX仍在23.26高檔未回落至25以下門檻已失效，風險環境反而惡化，合併至新的綜合監測待辦
+  done: '2026-12-07'
 - id: t-28d360
   created: '2026-11-20'
   due: '2026-12-01'
@@ -629,8 +631,10 @@
   created: '2026-11-23'
   due: '2026-12-05'
   task: 追蹤SPY/QQQ是否重新站回200日均線，若確認站回則評估將核心SPY部位由15%逐步上修回18-20%
-  status: open
+  status: done
   source: CIO
+  done_note: SPY/QQQ未站回200日均線，反而回落擴大，合併至新的綜合監測待辦
+  done: '2026-12-07'
 - id: t-b1ed2a
   created: '2026-11-24'
   due: '2026-12-01'
@@ -679,8 +683,10 @@
   created: '2026-11-25'
   due: '2026-12-05'
   task: 觀察VIX是否回落至20以下、SPY/QQQ是否重新站上200日均線，作為重新加碼SPY/個股的核心訊號
-  status: open
+  status: done
   source: CIO
+  done_note: VIX與SPY/QQQ訊號皆未達標，合併至新的綜合監測待辦
+  done: '2026-12-07'
 - id: t-19c53b
   created: '2026-11-25'
   due: '2026-12-15'
@@ -707,20 +713,26 @@
   created: '2026-11-30'
   due: '2026-12-03'
   task: 取得DELL財報後研究結論與風控意見，決定是否建倉（延續t-cef8d0）
-  status: open
+  status: done
   source: CIO
+  done_note: DELL研究結論尚未產出，合併延續為新待辦
+  done: '2026-12-07'
 - id: t-affced
   created: '2026-11-30'
   due: '2026-12-03'
   task: 追蹤研究團隊是否已完成XLP（必需消費ETF）正式研究與風控審查，若完成則評估納入防禦性配置（延續t-0106a4）
-  status: open
+  status: done
   source: CIO
+  done_note: XLP正式研究尚未完成，合併延續為新待辦
+  done: '2026-12-07'
 - id: t-b27da9
   created: '2026-11-30'
   due: '2026-12-05'
   task: 持續追蹤10年期殖利率（現4.92%）與VIX（現20.81），若10Y降至4.75%以下或VIX降至18以下，視為加碼科技/醫療成長股訊號
-  status: open
+  status: done
   source: CIO
+  done_note: 10Y殖利率已升至5.0%而非回落，VIX升至23.26，條件未觸發，合併至新的綜合監測待辦
+  done: '2026-12-07'
 - id: t-606526
   created: '2026-11-30'
   due: '2026-12-02'
@@ -793,14 +805,18 @@
   created: '2026-12-03'
   due: '2026-12-05'
   task: 追蹤DELL財報後研究結論與風控意見是否產出，決定是否建倉（原t-877c2f延續，今日無新結論）
-  status: open
+  status: done
   source: CIO
+  done_note: DELL研究結論尚未產出，合併延續為新待辦
+  done: '2026-12-07'
 - id: t-44f199
   created: '2026-12-03'
   due: '2026-12-05'
   task: 追蹤XLP（必需消費ETF）正式研究與風控審查進度，若完成則評估納入防禦性配置（原t-affced延續）
-  status: open
+  status: done
   source: CIO
+  done_note: XLP正式研究尚未完成，合併延續為新待辦
+  done: '2026-12-07'
 - id: t-578ba2
   created: '2026-12-03'
   due: '2026-12-10'
@@ -811,20 +827,26 @@
   created: '2026-12-04'
   due: '2026-12-05'
   task: 追蹤DELL財報後研究結論與風控意見是否已產出，決定是否建倉（延續t-877c2f）
-  status: open
+  status: done
   source: CIO
+  done_note: DELL研究結論尚未產出，合併延續為新待辦
+  done: '2026-12-07'
 - id: t-1b96de
   created: '2026-12-04'
   due: '2026-12-05'
   task: 追蹤XLP（必需消費ETF）正式研究與風控審查是否完成，若完成評估納入防禦性配置（延續t-affced）
-  status: open
+  status: done
   source: CIO
+  done_note: XLP正式研究尚未完成，合併延續為新待辦
+  done: '2026-12-07'
 - id: t-aaa60c
   created: '2026-12-04'
   due: '2026-12-07'
   task: 觀察LLY創新日(Innovation Day)後股價反應，因已於會前降低曝險至1.0%，若結果正向且站穩新高則評估是否逐步回補，若利多出盡回落則考慮進一步減碼
-  status: open
+  status: done
   source: CIO
+  done_note: LLY Innovation Day後反應平淡，股價僅小漲且突破1443.5未帶量確認，維持觀望不回補，已移至watchlist追蹤
+  done: '2026-12-07'
 - id: t-462d6c
   created: '2026-12-04'
   due: '2026-12-10'
@@ -835,5 +857,29 @@
   created: '2026-12-04'
   due: '2026-12-15'
   task: 追蹤VTRS後續財報/債務相關新聞，若基本面進一步惡化或跌破19.4停損，執行歸零；若技術面持續走強且基本面無新惡化訊號，可評估是否回補至1.5%
+  status: open
+  source: CIO
+- id: t-8d5a62
+  created: '2026-12-07'
+  due: '2027-01-15'
+  task: 持續監測VIX是否回落至20以下、10年期殖利率是否降至4.75%以下、SPY/QQQ是否重返200日均線，三者滿足任一明確轉強訊號則評估將SPY核心部位上修至15-18%並重新檢視成長股/科技股加碼
+  status: open
+  source: CIO
+- id: t-6da0bb
+  created: '2026-12-07'
+  due: '2026-12-10'
+  task: 追蹤DELL財報後研究結論與風控意見是否已產出，決定是否建倉
+  status: open
+  source: CIO
+- id: t-9a66f5
+  created: '2026-12-07'
+  due: '2026-12-15'
+  task: 追蹤XLP（必需消費ETF）正式研究與風控審查是否完成，若完成評估納入防禦性配置
+  status: open
+  source: CIO
+- id: t-039d98
+  created: '2026-12-07'
+  due: '2026-12-31'
+  task: 追蹤PSX、VLO是否放量站穩264/362（評估回補）或跌破235.5/326.9（確認放棄），能源股暫不參與risk-off環境下的曝險
   status: open
   source: CIO
