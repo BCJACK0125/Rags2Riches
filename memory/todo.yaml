@@ -655,14 +655,18 @@
   created: '2026-11-24'
   due: '2026-12-08'
   task: 持續追蹤VIX是否回落至20以下、SPY是否站回200日均線，若risk-off緩解則評估提升SPY或防禦性個股比重
-  status: open
+  status: done
   source: CIO
+  done_note: VIX仍達21.83（>20）、SPY仍低於200日均線，risk-off條件未緩解，維持現有SPY權重不變，持續觀察
+  done: '2026-12-08'
 - id: t-d251b8
   created: '2026-11-24'
   due: '2026-12-08'
   task: 監控VIX是否突破30或SPY是否創近期新低，若觸發則將SPY部位降至10%以下並檢視現金水位
-  status: open
+  status: done
   source: CIO
+  done_note: VIX 21.83尚未觸及30、SPY未創近期新低，未觸發降倉條件，SPY維持9.7%權重
+  done: '2026-12-08'
 - id: t-a177fa
   created: '2026-11-25'
   due: '2026-11-26'
@@ -881,5 +885,23 @@
   created: '2026-12-07'
   due: '2026-12-31'
   task: 追蹤PSX、VLO是否放量站穩264/362（評估回補）或跌破235.5/326.9（確認放棄），能源股暫不參與risk-off環境下的曝險
+  status: open
+  source: CIO
+- id: t-5f982f
+  created: '2026-12-08'
+  due: '2026-12-15'
+  task: 檢查VIX是否回落至20以下、SPY是否收復200日均線；若條件成立，評估將SPY權重上調或新增防禦性/科技個股部位
+  status: open
+  source: CIO
+- id: t-5e6c05
+  created: '2026-12-08'
+  due: '2026-12-15'
+  task: 追蹤ULTA是否放量突破674（原研究加碼觸發價）或跌破629停損，決定加碼或出清
+  status: open
+  source: CIO
+- id: t-e3a4bd
+  created: '2026-12-08'
+  due: '2026-12-15'
+  task: 追蹤HAS、VTRS等觀察名單或Hold評等標的是否有conviction升級(≥3分)或轉為Buy評等之最新研究，作為是否建倉的量化門檻；VTRS目前僅Hold評等，不符合建倉標準，暫不納入觀察名單
   status: open
   source: CIO

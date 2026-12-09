@@ -4276,7 +4276,7 @@
   - type: price_below
     value: 240
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-ad41c5
   ticker: MRNA
@@ -4290,7 +4290,7 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-a25228
   ticker: HAS
@@ -4304,8 +4304,10 @@
   - type: date
     value: '2026-12-15'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
+  triggered: '2026-12-08'
+  trigger_note: 收盤 117.08 ≥ 116.40
 - id: w-ef6315
   ticker: BIIB
   added: '2026-12-07'
@@ -4314,7 +4316,7 @@
   - type: price_below
     value: 284
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-9ccff0
   ticker: OKTA
@@ -4328,7 +4330,7 @@
   - type: date
     value: '2026-12-18'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-4745e8
   ticker: VTRS
@@ -4340,7 +4342,7 @@
   - type: price_above
     value: 21.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-2e95e2
   ticker: PANW
@@ -4352,7 +4354,7 @@
   - type: date
     value: '2027-01-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-28fe1d
   ticker: SWK
@@ -4364,7 +4366,7 @@
   - type: price_above
     value: 112.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-4a8b58
   ticker: APA
@@ -4400,7 +4402,7 @@
   - type: price_below
     value: 320.0
   expires: '2026-12-31'
-  status: active
+  status: replaced
   source: CIO
 - id: w-fa8d17
   ticker: PSX
@@ -4424,5 +4426,133 @@
   - type: price_below
     value: 326.9
   expires: '2026-12-31'
+  status: active
+  source: CIO
+- id: w-fbeefa
+  ticker: SN
+  added: '2026-12-08'
+  reason: 若股價回測237-243支撐區且量縮企穩，或大盤風險情緒改善（SPY重返年線、VIX回落），可重新評估進場佈局
+  triggers:
+  - type: price_below
+    value: 240
+  - type: price_above
+    value: 265
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-23cf40
+  ticker: MRNA
+  added: '2026-12-08'
+  reason: 若股價放量站穩269高點且臨床數據正面，可轉偏多評估；若跌破230支撐確認回檔則強化空方看法並可考慮逢高放空
+  triggers:
+  - type: price_below
+    value: 230.0
+  - type: price_above
+    value: 269.0
+  - type: date
+    value: '2026-12-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-a3c6c2
+  ticker: CRL
+  added: '2026-12-08'
+  reason: 若股價放量站穩376突破52週高點，顯示趨勢反轉確立；或若續破320支撐，則確認下行趨勢可考慮持續觀察空方續航力
+  triggers:
+  - type: price_below
+    value: 320.0
+  - type: price_above
+    value: 376.0
+  - type: date
+    value: '2026-12-31'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-d301ac
+  ticker: BIIB
+  added: '2026-12-08'
+  reason: 若股價回檔至264-284支撐區並獲撐，RSI回落至50-60中性區間，且大盤風險情緒改善（VIX回落、10年期殖利率趨穩），可重新評估逢低介入
+  triggers:
+  - type: price_below
+    value: 284
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-a53d9c
+  ticker: PANW
+  added: '2026-12-08'
+  reason: 待股價回落至支撐區（404附近）且乖離收斂、估值壓力緩解後，可重新評估資安龍頭的長期布局價值
+  triggers:
+  - type: price_below
+    value: 404.0
+  - type: date
+    value: '2027-01-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-32e095
+  ticker: VTRS
+  added: '2026-12-08'
+  reason: 若站穩21.5以上且基本面數據轉正或去槓桿明確，可轉偏多；若跌破18.65則確認弱勢應避開
+  triggers:
+  - type: price_below
+    value: 18.65
+  - type: price_above
+    value: 21.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-6f9cee
+  ticker: OKTA
+  added: '2026-12-08'
+  reason: 若股價回落至SMA20(200.6)附近企穩，且VIX回落、10年期殖利率見頂回落，顯示風險情緒緩解與乖離修復，可重新評估買進機會；若放量突破232.17新高則轉強可追蹤。
+  triggers:
+  - type: price_below
+    value: 200.6
+  - type: price_above
+    value: 232.17
+  - type: date
+    value: '2026-12-18'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-af6d46
+  ticker: SWK
+  added: '2026-12-08'
+  reason: 若股價回測105.8支撐企穩且成交量放大，或營收成長轉正、總經風險趨避情緒緩解（VIX回落、殖利率下滑），可重新評估買進；若跌破105.8則維持避開。
+  triggers:
+  - type: price_below
+    value: 105.8
+  - type: price_above
+    value: 112.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-4338a2
+  ticker: MAR
+  added: '2026-12-08'
+  reason: 若股價回測422(SMA20)支撐不破且大盤企穩（SPY/QQQ重新站回200日均線），可重新評估逢低介入；若跌破416則轉為趨勢轉弱訊號應避開
+  triggers:
+  - type: price_below
+    value: 422
+  - type: price_above
+    value: 440
+  - type: date
+    value: '2027-01-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-e0b35e
+  ticker: HAS
+  added: '2026-12-08'
+  reason: technicals轉強（站穩所有均線、MACD轉強）但conviction=1歷史命中率0%、平均超額報酬-21.68%、高槓桿（D/E 410%），暫不建倉；待VIX回落至20以下或conviction提升、或放量突破120再評估
+  triggers:
+  - type: price_above
+    value: 120.0
+  - type: price_below
+    value: 107.0
+  - type: date
+    value: '2026-12-28'
+  expires: '2026-12-28'
   status: active
   source: CIO
