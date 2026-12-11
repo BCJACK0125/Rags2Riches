@@ -1,0 +1,82 @@
+{
+  "session": "2026-12-11",
+  "generated": "2026-12-11 21:25 UTC",
+  "stage": "quant_screen",
+  "picks": [
+    {
+      "ticker": "SN",
+      "rank": 1,
+      "score": 1.4582
+    },
+    {
+      "ticker": "MRNA",
+      "rank": 2,
+      "score": 1.2803
+    },
+    {
+      "ticker": "HAS",
+      "rank": 3,
+      "score": 1.0487
+    },
+    {
+      "ticker": "CRL",
+      "rank": 4,
+      "score": 0.9674
+    },
+    {
+      "ticker": "VTRS",
+      "rank": 5,
+      "score": 0.8822
+    },
+    {
+      "ticker": "MPC",
+      "rank": 6,
+      "score": 0.8456
+    },
+    {
+      "ticker": "MAR",
+      "rank": 7,
+      "score": 0.8046
+    },
+    {
+      "ticker": "SWK",
+      "rank": 8,
+      "score": 0.7635
+    },
+    {
+      "ticker": "BIIB",
+      "rank": 9,
+      "score": 0.742
+    },
+    {
+      "ticker": "MSI",
+      "rank": 10,
+      "score": 0.7363
+    },
+    {
+      "ticker": "REGN",
+      "rank": 11,
+      "score": 0.7172
+    },
+    {
+      "ticker": "BDX",
+      "rank": 12,
+      "score": 0.7134
+    },
+    {
+      "ticker": "LLY",
+      "rank": 13,
+      "score": 0.7063
+    },
+    {
+      "ticker": "WST",
+      "rank": 14,
+      "score": 0.6812
+    },
+    {
+      "ticker": "CBOE",
+      "rank": 15,
+      "score": 0.6762
+    }
+  ]
+}
