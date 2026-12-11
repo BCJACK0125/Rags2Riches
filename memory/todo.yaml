@@ -757,8 +757,10 @@
   created: '2026-12-01'
   due: '2026-12-10'
   task: 持續追蹤MU股價（跌破815或站穩950）決定是否重新進場
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無MU研究結論更新，維持觀察不動作
+  done: '2026-12-10'
 - id: t-c7e825
   created: '2026-12-01'
   due: '2026-12-15'
@@ -769,8 +771,10 @@
   created: '2026-12-01'
   due: '2026-12-10'
   task: 追蹤XLP（必需消費ETF）研究團隊進度，若完成並通過風控，評估納入防禦性配置
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無XLP研究結論產出，持續待辦
+  done: '2026-12-10'
 - id: t-2c23fe
   created: '2026-12-01'
   due: '2027-01-20'
@@ -781,8 +785,10 @@
   created: '2026-12-01'
   due: '2026-12-10'
   task: 檢視VLO(停損325)、MPC(停損363.8)、PSX(停損236)部位是否觸及停損，或反彈至目標價附近評估獲利了結
-  status: open
+  status: done
   source: CIO
+  done_note: VLO/MPC/PSX今日無新研究，持倉中已無這些部位，維持觀察名單追蹤
+  done: '2026-12-10'
 - id: t-9cdac4
   created: '2026-12-01'
   due: '2026-12-17'
@@ -793,8 +799,10 @@
   created: '2026-12-02'
   due: '2026-12-10'
   task: 檢視HUM投資者日結果，若上調展望且站穩461.25，評估以risk_max_weight 0.04建立部位；若跌破410.5則放棄。
-  status: open
+  status: done
   source: CIO
+  done_note: HUM投資者日已於12/10公布，釋出2028 EPS 42美元強勁指引，依risk_max_weight 0.04評估後，採3%保守部位建倉，委員會意見分歧後維持3%不變
+  done: '2026-12-10'
 - id: t-d44e63
   created: '2026-12-02'
   due: '2026-12-20'
@@ -827,8 +835,10 @@
   created: '2026-12-03'
   due: '2026-12-10'
   task: 檢視VLO是否放量突破SMA50(387)確認趨勢，決定能源板塊加碼或停損；MPC已移除倉位，持續觀察340/400關鍵價位決定是否重新建倉
-  status: open
+  status: done
   source: CIO
+  done_note: VLO/MPC今日無新研究結論，持續觀察名單追蹤相關價位
+  done: '2026-12-10'
 - id: t-0c6ae6
   created: '2026-12-04'
   due: '2026-12-05'
@@ -857,8 +867,10 @@
   created: '2026-12-04'
   due: '2026-12-10'
   task: 追蹤10年期公債殖利率是否回落至5%以下，作為恢復風險部位的關鍵訊號
-  status: open
+  status: done
   source: CIO
+  done_note: 10年期殖利率回落至4.93%，仍處6個月高位區間，尚未達風險部位恢復門檻，持續追蹤
+  done: '2026-12-10'
 - id: t-ecc5c0
   created: '2026-12-04'
   due: '2026-12-15'
@@ -875,8 +887,10 @@
   created: '2026-12-07'
   due: '2026-12-10'
   task: 追蹤DELL財報後研究結論與風控意見是否已產出，決定是否建倉
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無DELL研究結論產出，持續待辦
+  done: '2026-12-10'
 - id: t-9a66f5
   created: '2026-12-07'
   due: '2026-12-15'
@@ -917,5 +931,29 @@
   created: '2026-12-09'
   due: '2026-12-11'
   task: 檢視HUM 12/10投資者日後反應，確認是否觸發w-4e9998觀察名單條件（跌破410.5或突破461.25）
+  status: open
+  source: CIO
+- id: t-72519b
+  created: '2026-12-10'
+  due: '2026-12-15'
+  task: 檢視HUM是否放量站穩461.25壓力區，若量能確認且無新CMS監管利空，評估加碼至風控上限4%；若跌破408停損價則出清
+  status: open
+  source: CIO
+- id: t-0fd8de
+  created: '2026-12-10'
+  due: '2026-12-17'
+  task: 追蹤VIX是否回落至20以下、10年期殖利率是否跌破4.8%，作為恢復risk-on配置的關鍵訊號
+  status: open
+  source: CIO
+- id: t-d6df48
+  created: '2026-12-10'
+  due: '2026-12-18'
+  task: 觀察CRWD期權結算後波動是否收斂，若站穩244以上且大盤轉強，重新評估
+  status: open
+  source: CIO
+- id: t-9984b6
+  created: '2026-12-10'
+  due: '2026-12-31'
+  task: 追蹤SPY/QQQ是否重新站回200日均線，作為恢復SPY核心曝險至9.45%與個股主動配置的核心前提
   status: open
   source: CIO
