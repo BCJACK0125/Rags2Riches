@@ -977,3 +977,21 @@
   task: 檢視MSI 2027-02-09財報前估值與盈餘成長是否轉佳，決定是否啟動2%觀察倉位
   status: open
   source: CIO
+- id: t-ffc187
+  created: '2026-12-14'
+  due: '2026-12-21'
+  task: 檢查SPY/QQQ是否重新站回200日均線且VIX回落至20以下，若是則評估恢復個股主動配置；若持續破位則維持高現金防禦。
+  status: open
+  source: CIO
+- id: t-1ad270
+  created: '2026-12-14'
+  due: '2026-12-21'
+  task: 為新納入的MSI小倉位補設ATR基礎停損與目標價，並持續追蹤其技術結構是否維持偏多。
+  status: open
+  source: CIO
+- id: t-4c64d7
+  created: '2026-12-14'
+  due: '2027-02-10'
+  task: 追蹤HUM是否站穩418以上或Q4財報顯示基本面改善，評估是否重新建倉（目前已全數出清，列入觀察名單）。
+  status: open
+  source: CIO
