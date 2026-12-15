@@ -577,8 +577,10 @@
   created: '2026-11-19'
   due: '2026-12-15'
   task: 檢視HUM是否止穩於SMA200附近且CMS監管新規是否出現放緩訊號，評估逢低布局
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無HUM新研究資料，無法驗證止穩訊號，延後至12/22追蹤
+  done: '2026-12-15'
 - id: t-617e2a
   created: '2026-11-20'
   due: '2026-12-01'
@@ -607,8 +609,10 @@
   created: '2026-11-20'
   due: '2026-12-15'
   task: 檢視PSX是否站回245、TGT是否回踩160或站穩168.7，評估是否建立2%試探性部位
-  status: open
+  status: done
   source: CIO
+  done_note: PSX今日研究維持avoid（risk_max_weight=0），未站回244；TGT無新資料延後追蹤
+  done: '2026-12-15'
 - id: t-d52e24
   created: '2026-11-20'
   due: '2026-12-20'
@@ -697,8 +701,10 @@
   created: '2026-11-25'
   due: '2026-12-15'
   task: 複查CNC是否已跌破63.4週線支撐並觸發停損條件，若數據可得需立即執行
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無CNC新資料，延後至12/22複查
+  done: '2026-12-15'
 - id: t-cef8d0
   created: '2026-11-27'
   due: '2026-11-28'
@@ -751,8 +757,10 @@
   created: '2026-12-01'
   due: '2026-12-15'
   task: 追蹤QQQ是否站回200日均線且VIX<20，若成立則重新評估AMD/RVTY等高估值成長股加碼
-  status: open
+  status: done
   source: CIO
+  done_note: QQQ仍跌破200日均線且VIX為25.4（>20），未符合重新評估條件，維持觀望
+  done: '2026-12-15'
 - id: t-b85471
   created: '2026-12-01'
   due: '2026-12-10'
@@ -765,8 +773,10 @@
   created: '2026-12-01'
   due: '2026-12-15'
   task: 取得DELL最新財報與研究結論，決定是否建倉
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無DELL研究資料，延後至12/22追蹤
+  done: '2026-12-15'
 - id: t-20aa98
   created: '2026-12-01'
   due: '2026-12-10'
@@ -813,8 +823,10 @@
   created: '2026-12-02'
   due: '2026-12-15'
   task: 追蹤PSX/VLO/MPC能源三檔是否放量突破各自SMA50壓力(263.84/348.8/415)，未突破則維持現有小倉位不加碼。
-  status: open
+  status: done
   source: CIO
+  done_note: PSX/MPC今日研究維持avoid，均未放量突破SMA50壓力，維持觀望；VLO無新資料延後追蹤
+  done: '2026-12-15'
 - id: t-51e04d
   created: '2026-12-03'
   due: '2026-12-05'
@@ -875,8 +887,10 @@
   created: '2026-12-04'
   due: '2026-12-15'
   task: 追蹤VTRS後續財報/債務相關新聞，若基本面進一步惡化或跌破19.4停損，執行歸零；若技術面持續走強且基本面無新惡化訊號，可評估是否回補至1.5%
-  status: open
+  status: done
   source: CIO
+  done_note: VTRS今日研究維持avoid（risk_max_weight=0），基本面未改善，目前未持倉，維持觀望
+  done: '2026-12-15'
 - id: t-8d5a62
   created: '2026-12-07'
   due: '2027-01-15'
@@ -895,8 +909,10 @@
   created: '2026-12-07'
   due: '2026-12-15'
   task: 追蹤XLP（必需消費ETF）正式研究與風控審查是否完成，若完成評估納入防禦性配置
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無XLP研究完成資訊，延後至12/22追蹤
+  done: '2026-12-15'
 - id: t-039d98
   created: '2026-12-07'
   due: '2026-12-31'
@@ -907,20 +923,26 @@
   created: '2026-12-08'
   due: '2026-12-15'
   task: 檢查VIX是否回落至20以下、SPY是否收復200日均線；若條件成立，評估將SPY權重上調或新增防禦性/科技個股部位
-  status: open
+  status: done
   source: CIO
+  done_note: VIX為25.4且SPY未收復200日均線，條件未成立，維持現有保守配置
+  done: '2026-12-15'
 - id: t-5e6c05
   created: '2026-12-08'
   due: '2026-12-15'
   task: 追蹤ULTA是否放量突破674（原研究加碼觸發價）或跌破629停損，決定加碼或出清
-  status: open
+  status: done
   source: CIO
+  done_note: ULTA今日研究轉avoid（stop 548），未突破674，已更新watchlist觸發條件
+  done: '2026-12-15'
 - id: t-e3a4bd
   created: '2026-12-08'
   due: '2026-12-15'
   task: 追蹤HAS、VTRS等觀察名單或Hold評等標的是否有conviction升級(≥3分)或轉為Buy評等之最新研究，作為是否建倉的量化門檻；VTRS目前僅Hold評等，不符合建倉標準，暫不納入觀察名單
-  status: open
+  status: done
   source: CIO
+  done_note: HAS、VTRS今日研究conviction均為2，未達升級門檻，不符合建倉標準
+  done: '2026-12-15'
 - id: t-2039ed
   created: '2026-12-09'
   due: '2026-12-16'
@@ -939,8 +961,10 @@
   created: '2026-12-10'
   due: '2026-12-15'
   task: 檢視HUM是否放量站穩461.25壓力區，若量能確認且無新CMS監管利空，評估加碼至風控上限4%；若跌破408停損價則出清
-  status: open
+  status: done
   source: CIO
+  done_note: 今日無HUM新資料，無法驗證461.25壓力區，延後至12/22追蹤
+  done: '2026-12-15'
 - id: t-0fd8de
   created: '2026-12-10'
   due: '2026-12-17'
@@ -993,5 +1017,53 @@
   created: '2026-12-14'
   due: '2027-02-10'
   task: 追蹤HUM是否站穩418以上或Q4財報顯示基本面改善，評估是否重新建倉（目前已全數出清，列入觀察名單）。
+  status: open
+  source: CIO
+- id: t-0e8759
+  created: '2026-12-15'
+  due: '2026-12-22'
+  task: 取得DELL最新財報與研究結論，決定是否建倉
+  status: open
+  source: CIO
+- id: t-05fc68
+  created: '2026-12-15'
+  due: '2026-12-22'
+  task: 追蹤XLP（必需消費ETF）正式研究與風控審查是否完成，評估納入防禦性配置
+  status: open
+  source: CIO
+- id: t-2a3521
+  created: '2026-12-15'
+  due: '2026-12-22'
+  task: 追蹤HUM是否放量站穩461.25壓力區或跌破408停損價
+  status: open
+  source: CIO
+- id: t-daaace
+  created: '2026-12-15'
+  due: '2026-12-22'
+  task: 複查CNC是否已跌破57支撐或收復67.29，決定watchlist去留
+  status: open
+  source: CIO
+- id: t-adc2ca
+  created: '2026-12-15'
+  due: '2026-12-22'
+  task: 追蹤TGT是否回踩155或站穩170，評估是否建立試探性部位
+  status: open
+  source: CIO
+- id: t-793635
+  created: '2026-12-15'
+  due: '2026-12-22'
+  task: 追蹤VLO是否放量突破362或跌破326.9，決定watchlist去留
+  status: open
+  source: CIO
+- id: t-9b3b68
+  created: '2026-12-15'
+  due: '2026-12-31'
+  task: 追蹤VIX是否回落至20以下、SPY/QQQ是否重返200日均線，若成立評估上調SPY權重與重新評估高估值成長股
+  status: open
+  source: CIO
+- id: t-807910
+  created: '2026-12-15'
+  due: '2026-12-22'
+  task: 取得CBOE正式研究結論與風控max_weight審查，驗證風險委員會所稱「VIX受惠/相對強度」論點是否成立，作為是否納入觀察名單或建倉的依據
   status: open
   source: CIO
