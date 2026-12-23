@@ -124,16 +124,43 @@ def _quality(summary: str) -> dict:
 
 
 def _headline(cio: dict | None, funds: list[dict]) -> str:
+    """What the AI fund will actually trade at the next open, not how many names it lists."""
     if not cio:
         return "CIO 缺席，維持原持倉"
-    targets = [t for t in cio.get("target_portfolio") or [] if (t.get("weight") or 0) > 0]
-    if targets:
-        return f"建立 {len(targets)} 檔部位"
-    held = any(f.get("weights") for f in funds if f.get("name") == "ai")
-    return "維持持倉" if held else "全數保留現金"
+    ai = next((f for f in funds if f.get("name") == "ai"), {})
+    moves: dict[str, list[str]] = {"新進": [], "出清": [], "加碼": [], "減碼": []}
+    for p in ai.get("pending") or []:
+        old, new = p.get("from") or 0.0, p.get("to") or 0.0
+        kind = "出清" if new <= 0 else "新進" if old <= 0 else "加碼" if new > old else "減碼"
+        moves[kind].append(p["ticker"])
+    parts = [f"{k} {'、'.join(v) if len(v) <= 2 else f'{len(v)} 檔'}" for k, v in moves.items() if v]
+    if parts:
+        return "，".join(parts[:2])
+    return "按兵不動" if ai.get("weights") else "全數保留現金"
 
 
-def build_day(day: str, universe: dict[str, dict]) -> dict:
+def _predictions() -> list[dict]:
+    """Every scored call, oldest first: the season's report card."""
+    rows = [{"date": r["date"], "ticker": r["ticker"], "rating": r["rating"], "up": r["direction"] == "up",
+             "conviction": int(_num(r.get("conviction")) or 0), "p": _num(r.get("p_outperform")),
+             "resolved": r["resolve_date"], "ret": _num(r["return"]), "bench": _num(r["bench_return"]),
+             "excess": _num(r["excess_return"]), "hit": r["hit"].lower() in ("true", "1"),
+             "source": r.get("source") or "manager"}
+            for r in _csv(ROOT / "memory" / "predictions.csv") if r.get("status") == "resolved"]
+    return sorted(rows, key=lambda r: (r["resolved"], r["ticker"]))
+
+
+def _prices(days: list[str], tickers: set[str]) -> dict:
+    """Closes on report days for every name the site shows, from the daily screens."""
+    close: dict[str, list] = {t: [None] * len(days) for t in sorted(tickers)}
+    for i, day in enumerate(days):
+        for r in _csv(REPORTS / day / "screen.csv"):
+            if r["ticker"] in close:
+                close[r["ticker"]][i] = _num(r.get("price"))
+    return {"dates": days, "close": {t: c for t, c in close.items() if any(c)}}
+
+
+def build_day(day: str, universe: dict[str, dict], outcomes: dict | None = None) -> dict:
     d = REPORTS / day
     summary = (d / "summary.md").read_text(encoding="utf-8") if (d / "summary.md").exists() else ""
     llm = _json(d / "llm.json") or {}
@@ -150,7 +177,8 @@ def build_day(day: str, universe: dict[str, dict]) -> dict:
             "ticker": t, "name": meta.get("name"), "sector": meta.get("sector"), "close": close,
             **{k: verdict.get(k) for k in ("rating", "conviction", "horizon_days", "target_price", "stop_price",
                                            "thesis", "key_points", "key_risks", "catalysts", "agreement",
-                                           "second_opinion")},
+                                           "second_opinion", "p_outperform")},
+            "outcome": (outcomes or {}).get((day, t)),
             "risk": {k: risk.get(k) for k in ("approved", "max_weight", "notes")},
             "panel": {p: panel[p] for p in _PERSONAS if isinstance(panel.get(p), dict)} | {"score": panel.get("score")},
             "debate": turns,
@@ -175,7 +203,7 @@ def build_day(day: str, universe: dict[str, dict]) -> dict:
         "funds": [{"name": f.get("name"), "label": f.get("label"), "cash_weight": f.get("cash_weight"),
                    "weights": f.get("weights"), "fills": f.get("fills"), "pending": f.get("pending"),
                    **{k: (f.get("perf") or {}).get(k) for k in ("nav", "ret_1d", "total_return", "excess_return",
-                                                                 "bench_return", "max_drawdown", "sharpe")}}
+                                                                 "bench_return", "max_drawdown", "sharpe", "beta")}}
                   for f in funds],
         "tickers": tickers,
         "screen": screen,
@@ -199,15 +227,19 @@ def build(out: Path) -> dict:
     if out.exists():
         shutil.rmtree(out)
     data.mkdir(parents=True)
-    index = []
+    index, shown = [], set()
+    scored = _predictions()
+    outcomes = {(p["date"], p["ticker"]): p for p in scored if p["source"] == "manager"}
     for day in days:
-        rec = build_day(day, universe)
+        rec = build_day(day, universe, outcomes)
+        shown |= {t["ticker"] for t in rec["tickers"]} | {t for f in rec["funds"] for t in f.get("weights") or {}}
         _write(data / f"{day}.json", rec)
         ai = next((f for f in rec["funds"] if f["name"] == "ai"), {})
         index.append({"date": day, "headline": rec["headline"], "stance": rec["macro"].get("stance"),
                       "degraded": rec["quality"].get("degraded", False), "cio": rec["cio"] is not None,
-                      "n_tickers": len(rec["tickers"]), "ai_nav": ai.get("nav")})
-    _write(data / "index.json", {"days": index, "nav": {"ai": _nav("ai"), "quant": _nav("quant")}})
+                      "n_tickers": len(rec["tickers"]), "ai_nav": ai.get("nav"), "ai_ret": ai.get("ret_1d")})
+    _write(data / "index.json", {"days": index, "nav": {"ai": _nav("ai"), "quant": _nav("quant")}, "scored": scored})
+    _write(data / "prices.json", _prices(days, shown))
     page = (WEB / "index.html").read_text(encoding="utf-8")
     # web/index.html is a page fragment (the artifact preview adds its own skeleton); Pages needs a full document.
     (out / "index.html").write_text("<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n"

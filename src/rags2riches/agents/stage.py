@@ -16,7 +16,7 @@ from rags2riches.llm.client import BudgetExceeded, LLMClient, LLMUnavailable
 log = logging.getLogger(__name__)
 
 RATINGS = ("strong_buy", "buy", "hold", "sell", "avoid")
-SCORE = {"strong_buy": 2, "buy": 1, "hold": 0, "sell": -1, "avoid": -2}
+DIRECTION = {"strong_buy": 1, "buy": 1, "hold": 0, "sell": -1, "avoid": -1}
 PANEL_SCORE = {"buy": 1, "hold": 0, "avoid": -1}
 PERSONAS = ("buffett", "lynch", "druckenmiller", "burry")
 STANCES = {"aggressive": "積極派", "conservative": "保守派", "neutral": "中立派"}
@@ -49,6 +49,11 @@ def _num(x, lo=None, hi=None):
 def _clean_verdict(v: dict, last: float) -> dict:
     v["rating"] = v.get("rating") if v.get("rating") in RATINGS else "hold"
     v["conviction"] = int(_num(v.get("conviction"), 1, 5) or 3)
+    v["p_outperform"] = p = _num(v.get("p_outperform"), 0.01, 0.99)
+    # A directional call must agree with the model's own probability of beating SPY.
+    if p is not None and ((DIRECTION[v["rating"]] > 0 and p < 0.55) or (DIRECTION[v["rating"]] < 0 and p > 0.45)):
+        v["stated_rating"], v["rating"] = v["rating"], "hold"
+        v["conviction"] = min(v["conviction"], 2)
     v["horizon_days"] = int(_num(v.get("horizon_days"), 5, 63) or 21)
     tp, sp = _num(v.get("target_price")), _num(v.get("stop_price"))
     # Reject numbers that are clearly off (e.g. a different share class or a typo).
@@ -59,8 +64,9 @@ def _clean_verdict(v: dict, last: float) -> dict:
 
 def reconcile(v1: dict, v2: dict) -> None:
     """Fold an independent second opinion into the research manager's verdict (in place)."""
-    s1, s2 = SCORE[v1["rating"]], SCORE[v2["rating"]]
-    v1["second_opinion"] = {k: v2.get(k) for k in ("rating", "conviction", "thesis", "target_price")}
+    # sell and avoid both mean "will lag SPY", so they agree; only the direction is compared.
+    s1, s2 = DIRECTION[v1["rating"]], DIRECTION[v2["rating"]]
+    v1["second_opinion"] = {k: v2.get(k) for k in ("rating", "conviction", "thesis", "target_price", "p_outperform")}
     if s1 * s2 < 0:
         v1["agreement"] = "conflict"
         v1["original_rating"] = v1["rating"]
@@ -105,7 +111,9 @@ def debate_ticker(llm: LLMClient, bundle: dict, t: str, macro: str | None = None
     memory = bundle.get("memory", {}).get(t, {})
     last = pack["technical"]["last_close"]
     s: dict[str, str] = {}
+    relative = pack.get("relative") or {}
     s["technical"] = llm.chat(_msgs(prompts.TECHNICAL, f"{t} 技術資料：\n{_dump(pack['technical'])}\n"
+                                    f"relative（相對 SPY 與同產業）：{_dump(relative)}\n"
                                     f"量化初篩：{_dump(pack['screen'])}", bundle), agent="technical", ticker=t)
     s["fundamental"] = llm.chat(_msgs(prompts.FUNDAMENTAL, f"{t} 基本面資料：\n{_dump(pack['fundamentals'])}",
                                       bundle), agent="fundamental", ticker=t)
@@ -113,8 +121,8 @@ def debate_ticker(llm: LLMClient, bundle: dict, t: str, macro: str | None = None
                          agent="news", ticker=t)
     reports = (f"# {t}（收盤 {last}）\n\n## 技術分析師\n{s['technical']}\n\n## 基本面分析師\n{s['fundamental']}"
                f"\n\n## 新聞分析師\n{s['news']}")
-    if macro:
-        reports += f"\n\n## 市場環境（總經分析師）\n{macro}"
+    if relative:
+        reports += f"\n\n## 相對強弱（relative）\n{_dump(relative)}"
     if memory:
         reports += f"\n\n## 基金記憶（過去對這檔的看法、持倉與教訓）\n{_dump(memory)}"
     debate = ""
@@ -126,7 +134,12 @@ def debate_ticker(llm: LLMClient, bundle: dict, t: str, macro: str | None = None
         debate += f"\n\n### 第 {r + 1} 輪 空方\n{bear}"
     s["debate"] = debate.strip()
 
-    manager_user = f"{reports}\n\n# 多空辯論\n{debate}"
+    # The debaters argue without the macro view: it is the same for every stock and used to drown out
+    # company evidence. The manager sees it for beta and sector tilt, the risk manager for sizing.
+    macro_note = f"\n\n## 市場環境（總經分析師；對所有股票都相同）\n{macro}" if macro else ""
+    track = bundle.get("track_record")
+    track_note = f"\n\n## 本基金過去預測的成績\n{_dump(track)}" if track else ""
+    manager_user = f"{reports}{macro_note}{track_note}\n\n# 多空辯論\n{debate}"
     verdict = _clean_verdict(llm.chat_json(_msgs(prompts.MANAGER, manager_user, bundle), tier="deep",
                                            agent="manager", ticker=t), last)
     if agents.get("second_opinion"):
@@ -137,7 +150,7 @@ def debate_ticker(llm: LLMClient, bundle: dict, t: str, macro: str | None = None
             reconcile(verdict, second)
         except SOFT as e:
             log.info("second opinion for %s failed: %s", t, e)
-    panel = _panel(llm, bundle, t, reports) if agents.get("personas") else None
+    panel = _panel(llm, bundle, t, reports + macro_note) if agents.get("personas") else None
 
     second_note = ""
     if verdict.get("second_opinion"):
@@ -145,9 +158,12 @@ def debate_ticker(llm: LLMClient, bundle: dict, t: str, macro: str | None = None
         second_note = f"\n二審（另一個獨立模型）：{so['rating']}（信心 {so['conviction']}），一致性 {verdict['agreement']}"
     risk = llm.chat_json(_msgs(prompts.RISK, f"{t} 研究結論：\n{_dump(verdict)}{second_note}\n\n技術與波動：\n"
                                f"{_dump({k: pack['technical'][k] for k in ('last_close', 'atr14', 'atr14_pct', 'vol_60d_annual')})}\n"
-                               f"產業：{pack['fundamentals'].get('sector')}；下次財報：{pack['fundamentals'].get('next_earnings')}",
+                               f"60 日 Beta：{relative.get('beta_60d')}；產業：{pack['fundamentals'].get('sector')}；"
+                               f"下次財報：{pack['fundamentals'].get('next_earnings')}{macro_note}",
                                bundle), agent="risk", ticker=t)
     risk["max_weight"] = _num(risk.get("max_weight"), 0, 0.10) or 0.0
+    if DIRECTION[verdict["rating"]] < 0:   # expected to lag SPY: never hold it in a long-only fund
+        risk["max_weight"] = 0.0
     if verdict.get("agreement") == "partial":
         risk["max_weight"] = min(risk["max_weight"], 0.05)
     risk["approved"] = bool(risk.get("approved")) and risk["max_weight"] > 0
@@ -160,7 +176,7 @@ def _verdict_brief(d: dict, pack: dict) -> dict:
     v, r = d["verdict"], d["risk"]
     return {"ticker": d["ticker"], "sector": pack["fundamentals"].get("sector"),
             "close": pack["technical"]["last_close"], "rating": v["rating"], "conviction": v["conviction"],
-            "horizon_days": v["horizon_days"], "target": v.get("target_price"), "stop": r.get("stop_price"),
+            "p_outperform": v.get("p_outperform"), "horizon_days": v["horizon_days"], "target": v.get("target_price"), "stop": r.get("stop_price"),
             "thesis": v.get("thesis"), "risks": v.get("key_risks"), "risk_approved": r["approved"],
             "risk_max_weight": r["max_weight"], "risk_notes": r.get("notes"),
             "agreement": v.get("agreement"), "second_opinion_rating": (v.get("second_opinion") or {}).get("rating"),
@@ -231,7 +247,8 @@ def review_portfolio(llm: LLMClient, bundle: dict, draft: dict, briefs: list[dic
     if reviews:
         text = "\n\n".join(f"## {STANCES[k]}\n{v}" for k, v in reviews.items())
         revised = llm.chat_json(_msgs(prompts.CIO_REVISE, f"# CIO 初稿（完整 JSON）\n{_dump(draft)}\n\n"
-                                      f"# 組合風險診斷\n{_dump(diag)}\n\n# 風險委員會意見\n{text}", bundle),
+                                      f"# 組合風險診斷\n{_dump(diag)}\n\n# 風險委員會意見\n{text}\n\n"
+                                      f"# 市場環境\n{macro or '（無）'}\n\n# 各檔研究結論\n{_dump(briefs)}", bundle),
                                 tier="deep", agent="cio_final", max_tokens=8000, optional=True)
         if _weights(revised) or not _weights(draft):   # an empty book is only accepted if the draft was empty
             final = {**draft, **{k: v for k, v in revised.items() if v is not None}}
@@ -279,8 +296,10 @@ def run_stage(bundle: dict, llm: LLMClient) -> dict:
 
     if bundle.get("reflect"):
         try:
-            res = llm.chat_json(_msgs(prompts.REFLECT, _dump(bundle["reflect"]), bundle), tier="deep", agent="reflect")
-            out["lessons"] = [str(x) for x in res.get("lessons", [])][:3]
+            res = llm.chat_json(_msgs(prompts.REFLECT, f"# 今天到期的預測\n{_dump(bundle['reflect'])}\n\n"
+                                       f"# 累積命中統計\n{_dump(bundle.get('track_record') or {})}\n\n"
+                                       f"# 既有教訓\n{_dump(bundle['cio'].get('lessons') or [])}", bundle), tier="deep", agent="reflect")
+            out["lessons"] = [str(x) for x in res.get("lessons") or [] if str(x).strip()][:2]
         except (BudgetExceeded, LLMUnavailable, ValueError) as e:
             out["errors"]["reflect"] = f"{type(e).__name__}: {e}"
 

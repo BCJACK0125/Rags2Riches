@@ -53,12 +53,13 @@ jobs:
         run: python -m rags2riches weekly-status
 
       - name: Push ML kernel to Kaggle
-        if: inputs.ml != false && steps.status.outputs.done != 'true'
+        # inputs are empty on a schedule, and in Actions null != false is false: test the event instead
+        if: (github.event_name == 'schedule' || inputs.ml) && steps.status.outputs.done != 'true'
         run: python -m rags2riches ml-push
 
       - name: Factor mining
         id: mine
-        if: inputs.mining != false && steps.status.outputs.done != 'true'
+        if: (github.event_name == 'schedule' || inputs.mining) && steps.status.outputs.done != 'true'
         run: python -m rags2riches factor-mine
 
       - name: Commit results

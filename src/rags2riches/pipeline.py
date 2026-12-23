@@ -7,6 +7,7 @@ data -> quant screen -> roll funds forward -> memory (triggers, to-dos, scoring)
 import json
 import logging
 import os
+import re
 from datetime import date, datetime, timezone
 
 import pandas as pd
@@ -42,8 +43,21 @@ def _forced_exits(port: Portfolio) -> dict:
     return {t: s for t, s in port.pending["targets"].items() if s.get("force")}
 
 
-def _debate_list(ranked: pd.DataFrame, ai: Portfolio, fired: list[dict], cfg: dict, benchmarks: list[str]) -> list[str]:
-    ordered = [w["ticker"] for w in fired] + list(ai.shares()) + list(ranked.index[:cfg["top_screen"]])
+_NOT_TICKERS = {"PEG", "CMS", "MA", "IT"}   # real tickers, but in our notes: a ratio, a regulator, an average, a sector
+
+
+def _todo_tickers(due: list[dict], known: set[str], limit: int = 4) -> list[str]:
+    """Tickers named in due to-dos. Only 2+ letters: a lone "A" or "V" is usually not a ticker."""
+    found = [m for t in due for m in re.findall(r"(?<![A-Za-z0-9.])[A-Z]{2,5}(?![A-Za-z0-9])", str(t.get("task", "")))]
+    return [t for t in dict.fromkeys(found) if t in known and t not in _NOT_TICKERS][:limit]
+
+
+def _debate_list(ranked: pd.DataFrame, ai: Portfolio, fired: list[dict], cfg: dict, benchmarks: list[str],
+                 due: list[dict] = (), known: set[str] = frozenset()) -> list[str]:
+    # Holdings first (they carry money), then what past decisions asked to revisit, then new ideas.
+    # Revisits get at most half the slots so a burst of triggers cannot crowd out the screen.
+    revisit = list(dict.fromkeys(_todo_tickers(due, known) + [w["ticker"] for w in fired]))
+    ordered = list(ai.shares()) + revisit[:cfg["max_tickers"] // 2] + list(ranked.index[:cfg["top_screen"]]) + revisit
     seen, out = set(), []
     for t in ordered:
         if t not in seen and t not in benchmarks:
@@ -80,6 +94,14 @@ def _cio_context(session, ports, close, sectors, perf, fired, watch, due, lesson
     }
 
 
+def _track_record(stats: dict) -> dict | None:
+    """Compact scorecard for the research manager and the reviewer; None until there is something to learn."""
+    if (stats.get("resolved") or 0) < 10:
+        return None
+    return {"note": "hit = 相對 SPY 的方向正確；樣本期重疊且偏少，只能小幅參考"} | {
+        k: stats[k] for k in ("resolved", "hit_rate", "avg_excess", "by_direction", "by_conviction", "brier") if k in stats}
+
+
 def write_video_inputs(session: str, prices: dict, tickers: list[str], market: dict | None, events: dict,
                        days: int = 90) -> None:
     """Small raw inputs the daily video needs and the report does not keep (see docs/VIDEO_PLAN.md)."""
@@ -88,6 +110,7 @@ def write_video_inputs(session: str, prices: dict, tickers: list[str], market: d
     series = {t: [round(float(x), 2) for x in close[t].dropna().iloc[-days:]] for t in names}
     dates = [d.strftime("%Y-%m-%d") for d in close.index[-days:]]
     out = report_dir(session)
+    out.mkdir(parents=True, exist_ok=True)   # nothing else has created it yet at this point
     (out / "chart_data.json").write_text(json.dumps({"dates": dates, "close": series}, ensure_ascii=False),
                                          encoding="utf-8")
     if market:
@@ -189,8 +212,8 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
     if run_llm:
         from rags2riches.llm.runner import run_llm_stage
         ai = ports["ai"]
-        names = _debate_list(ranked, ai, fired, llm_cfg["debate"], benchmarks)
-        packs = build_packs(names, prices, ranked, llm_cfg["debate"]["news_days"], session)
+        names = _debate_list(ranked, ai, fired, llm_cfg["debate"], benchmarks, due, set(ranked.index))
+        packs = build_packs(names, prices, ranked, llm_cfg["debate"]["news_days"], session, sectors)
         month = month_to_report(ai, session)
         bundle = {
             "session": session.isoformat(), "lang": llm_cfg["output_language"],
@@ -203,6 +226,7 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
                             ["date", "ticker", "rating", "conviction", "horizon_days", "thesis", "return",
                              "bench_return", "excess_return", "hit"]].to_dict("records")
                         if newly is not None and len(newly) else []),
+            "track_record": _track_record(store.prediction_stats(preds)),
             "letter": letter_data(ports, month, preds) if month else None,
             "agents": llm_cfg["agents"],
             "market": market_pack(prices, factors, sectors, benchmarks, session) if llm_cfg["agents"]["macro"] else None,

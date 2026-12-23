@@ -79,6 +79,27 @@ def technicals(prices: dict[str, pd.DataFrame], t: str) -> dict:
     }
 
 
+def relative_strength(prices: dict[str, pd.DataFrame], t: str, peers: list[str], bench: str = "SPY") -> dict:
+    """Excess return over SPY and over the sector median, plus 60-day beta: what ratings are scored on."""
+    close = prices["Close"]
+    if t not in close.columns or bench not in close.columns:
+        return {}
+    peers = [p for p in peers if p in close.columns and p != t]
+    out = {"excess_vs_spy": {}, "excess_vs_sector_median": {}}
+    for name, n in (("5d", 5), ("1m", 21), ("3m", 63), ("6m", 126)):
+        if len(close) <= n:
+            continue
+        window = close[[t, bench, *peers]]
+        ret = window.iloc[-1] / window.iloc[-1 - n] - 1
+        out["excess_vs_spy"][name] = _r(ret[t] - ret[bench])
+        if len(peers) >= 3:
+            out["excess_vs_sector_median"][name] = _r(ret[t] - ret[peers].median())
+    daily = close[[t, bench]].pct_change(fill_method=None).iloc[-60:].dropna()
+    if len(daily) >= 40 and daily[bench].var() > 0:
+        out["beta_60d"] = _r(daily[t].cov(daily[bench]) / daily[bench].var(), 2)
+    return out
+
+
 def _fundamentals(tk: yf.Ticker) -> dict:
     info = tk.info or {}
     out = {v: _r(info.get(k)) for k, v in _INFO_KEYS.items() if info.get(k) is not None}
@@ -168,7 +189,8 @@ def _external(t: str, news_days: int) -> dict:
 
 
 def build_packs(tickers: list[str], prices: dict[str, pd.DataFrame], ranked: pd.DataFrame,
-                news_days: int, session: date) -> dict[str, dict]:
+                news_days: int, session: date, sectors: dict[str, str] | None = None) -> dict[str, dict]:
+    sectors = sectors or {}
     with ThreadPoolExecutor(max_workers=4) as pool:
         ext = dict(zip(tickers, pool.map(lambda t: _external(t, news_days), tickers)))
     packs = {}
@@ -181,6 +203,7 @@ def build_packs(tickers: list[str], prices: dict[str, pd.DataFrame], ranked: pd.
             screen = {"rank": int(r["rank"]), "of": len(ranked), "score": _r(r["score"], 3)}
             screen.update({c[2:]: _r(r[c], 2) for c in ranked.columns if c.startswith("z_")})
         packs[t] = {"ticker": t, "session": session.isoformat(), "technical": technicals(prices, t),
+                    "relative": relative_strength(prices, t, [p for p, s in sectors.items() if s and s == sectors.get(t)]),
                     "screen": screen, **ext[t]}
     return packs
 

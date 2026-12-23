@@ -24,7 +24,7 @@ PREDICTIONS = MEMORY / "predictions.csv"
 
 PRED_COLS = ["id", "date", "ticker", "rating", "direction", "conviction", "horizon_days", "entry_price",
              "target_price", "stop_price", "thesis", "status", "resolve_date", "exit_price", "return",
-             "bench_return", "excess_return", "hit", "source"]
+             "bench_return", "excess_return", "hit", "source", "p_outperform"]
 
 
 def _new_id(prefix: str) -> str:
@@ -159,6 +159,8 @@ def load_predictions() -> pd.DataFrame:
     if "source" not in df:
         df["source"] = "manager"
     df["source"] = df["source"].fillna("manager")
+    if "p_outperform" not in df:
+        df["p_outperform"] = math.nan
     return df
 
 
@@ -177,7 +179,7 @@ def add_predictions(df: pd.DataFrame, debates: dict, session: date) -> pd.DataFr
                          "conviction": v["conviction"], "horizon_days": v["horizon_days"],
                          "entry_price": d["close"], "target_price": v.get("target_price"),
                          "stop_price": d["risk"].get("stop_price"), "thesis": v.get("thesis"),
-                         "status": "open", "source": "manager"})
+                         "status": "open", "source": "manager", "p_outperform": v.get("p_outperform")})
         panel = d.get("panel")   # shadow: scored like any prediction, never used for trading
         if panel and abs(panel["score"]) >= 0.5:
             up = panel["score"] > 0
@@ -233,7 +235,11 @@ def prediction_stats(df: pd.DataFrame) -> dict:
 
     if len(done):
         out |= {"hit_rate": round(float(done["hit"].mean()), 3), "avg_excess": round(float(done["excess_return"].mean()), 4),
-                "by_rating": by(done, "rating"), "by_conviction": by(done, "conviction")}
+                "by_direction": by(done, "direction"), "by_rating": by(done, "rating"), "by_conviction": by(done, "conviction")}
+    p = pd.to_numeric(done["p_outperform"], errors="coerce") if len(done) else pd.Series(dtype=float)
+    if p.notna().any():   # Brier score of "beats SPY"; 0.25 is what always saying 50% scores
+        won = (done.loc[p.notna(), "excess_return"] > 0).astype(float)
+        out["brier"] = {"n": int(p.notna().sum()), "score": round(float(((p.dropna() - won) ** 2).mean()), 4)}
     if len(done_all):
         out["by_source"] = by(done_all, "source")
     return out

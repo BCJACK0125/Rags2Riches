@@ -53,7 +53,7 @@ def extract_json(text: str) -> dict:
     start, end = text.find("{"), text.rfind("}")
     if start < 0 or end <= start:
         raise ValueError("no JSON object in reply")
-    return json.loads(text[start:end + 1])
+    return json.loads(text[start:end + 1], strict=False)   # allow raw newlines inside strings
 
 
 class LLMClient:
