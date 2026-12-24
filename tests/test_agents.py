@@ -11,10 +11,11 @@ import numpy as np
 import pandas as pd
 
 from rags2riches import pipeline
-from rags2riches.agents import stage
+from rags2riches.agents import prompts, stage
 from rags2riches.agents.context import relative_strength
 from rags2riches.llm.client import extract_json
 from rags2riches.memory import store
+from rags2riches.memory.apply import apply_updates
 
 
 def verdict(rating, conviction=4, **kw):
@@ -59,6 +60,10 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(verdict("avoid", p_outperform=0.5)["rating"], "hold")
         self.assertEqual(verdict("buy", p_outperform=0.6)["rating"], "buy")
         self.assertEqual(verdict("avoid")["rating"], "avoid")   # models that omit it still work
+
+    def test_own_track_record_is_not_a_stock_risk(self):
+        v = verdict("buy", key_risks=["估值過高", "基金過去命中率僅28.6%"], key_points=["毛利率上升"])
+        self.assertEqual((v["key_risks"], v["key_points"]), (["估值過高"], ["毛利率上升"]))
 
     def test_sell_and_avoid_agree(self):
         v = verdict("avoid")
@@ -115,6 +120,51 @@ class Pipeline(unittest.TestCase):
             with mock.patch.object(pipeline, "report_dir", lambda s: Path(tmp) / s):
                 pipeline.write_video_inputs("2026-01-07", prices, ["AAA"], {"x": 1}, {})
             self.assertEqual(len(json.loads((Path(tmp) / "2026-01-07" / "chart_data.json").read_text())["dates"]), 5)
+
+
+class Todos(unittest.TestCase):
+    KNOWN = {"DELL", "CBOE", "HUM", "MU", "TGT", "CNC"}
+    DAY = date(2026, 12, 23)
+
+    def todo(self, i, task, due="2026-12-22", **kw):
+        return {"id": i, "due": due, "task": task, "status": "open", **kw}
+
+    def apply(self, todos, debates=(), cio=None, day=DAY):
+        out = {"debates": {t: {"verdict": {"rating": "hold"}} for t in debates}, "cio": cio or {}}
+        return apply_updates(out, [], todos, day, None, self.KNOWN)
+
+    def test_unresearched_stock_stays_open_and_goes_first(self):
+        todos = [self.todo("a", "取得DELL研究結論"), self.todo("b", "檢視HUM")]
+        cio = {"todos_done": [{"id": "a"}, {"id": "b"}], "todos_add": [{"due": "2027-01-05", "task": "DELL 取得研究"}]}
+        self.apply(todos, ["HUM"], cio)
+        self.assertEqual([(t["id"], t["status"]) for t in todos], [("a", "open"), ("b", "done")])
+        todos = [self.todo(str(i), f"檢視{t}", "2026-12-01") for i, t in enumerate(("HUM", "MU", "TGT", "CNC"))] + todos
+        self.assertEqual(pipeline._todo_tickers(todos, self.KNOWN)[0], "DELL")
+        self.apply(todos, ["DELL"], {"todos_done": [{"id": "a"}]}, date(2026, 12, 24))
+        self.assertEqual(todos[4]["status"], "done")
+
+    def test_every_overdue_stock_is_reached(self):
+        todos, seen = [self.todo(t, f"檢視{t}") for t in sorted(self.KNOWN)], set()
+        for d in (23, 24):
+            day = date(2026, 12, d)
+            names = pipeline._todo_tickers(store.due_todos(todos, day), self.KNOWN)
+            seen |= set(names)
+            self.apply(todos, names, {"todos_done": [{"id": t} for t in self.KNOWN]}, day)
+        self.assertEqual(seen, self.KNOWN)
+        self.assertEqual({t["status"] for t in todos}, {"done"})
+
+    def test_etf_research_is_closed_and_not_reopened(self):
+        todos = [self.todo("x", "XLP（必需消費ETF）取得正式研究與風控審查結果", "2027-01-05"),
+                 self.todo("y", "追蹤SPY/QQQ是否重新站回200日均線", "2027-01-05")]
+        self.apply(todos, cio={"todos_add": [{"due": "2027-01-10", "task": "QQQ 取得正式研究結論"}]})
+        self.assertEqual([(t["id"], t["status"]) for t in todos], [("x", "done"), ("y", "open")])
+
+
+class Prompts(unittest.TestCase):
+    def test_revision_carries_the_cio_rules(self):
+        text = prompts.CIO_REVISE.format(lang="繁體中文", session="2026-12-23")
+        self.assertIn("也不需要個股研究結論或風控核准", text)
+        self.assertIn('"target_portfolio"', text)
 
 
 class Data(unittest.TestCase):

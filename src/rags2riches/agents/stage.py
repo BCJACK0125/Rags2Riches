@@ -8,6 +8,7 @@ runs in GitHub Actions against an API, or inside a GPU kernel against a local mo
 import json
 import logging
 import math
+import re
 from concurrent.futures import ThreadPoolExecutor
 
 from rags2riches.agents import prompts
@@ -56,6 +57,9 @@ def _clean_verdict(v: dict, last: float) -> dict:
         v["conviction"] = min(v["conviction"], 2)
     v["horizon_days"] = int(_num(v.get("horizon_days"), 5, 63) or 21)
     tp, sp = _num(v.get("target_price")), _num(v.get("stop_price"))
+    for k in ("key_points", "key_risks"):   # the fund's own record is already in p_outperform; do not count it twice
+        if isinstance(v.get(k), list):
+            v[k] = [x for x in v[k] if not re.search("命中率|勝率", str(x))]
     # Reject numbers that are clearly off (e.g. a different share class or a typo).
     v["target_price"] = tp if tp and 0.3 * last < tp < 3 * last else None
     v["stop_price"] = sp if sp and 0.3 * last < sp < last else None

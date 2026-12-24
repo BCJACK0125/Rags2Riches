@@ -7,6 +7,7 @@ memory/predictions.csv  every rated call, scored when its horizon ends
 """
 
 import math
+import re
 import uuid
 from datetime import date
 
@@ -132,6 +133,28 @@ def save_todos(items: list[dict]) -> None:
 
 def due_todos(items: list[dict], session: date) -> list[dict]:
     return [t for t in items if t["status"] == "open" and str(t.get("due", "")) <= session.isoformat()]
+
+
+NOT_TICKERS = {"PEG", "CMS", "MA", "IT"}   # real tickers, but in our notes: a ratio, a regulator, an average, a sector
+ETFS = {"SPY", "QQQ", "IWM", "DIA", "SMH", "TLT", "GLD", "XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE",
+        "XLU", "XLV", "XLY"}
+
+
+def _symbols(text) -> list[str]:
+    """Upper-case words of 2+ letters: a lone "A" or "V" is usually not a ticker."""
+    return list(dict.fromkeys(re.findall(r"(?<![A-Za-z0-9.])[A-Z]{2,5}(?![A-Za-z0-9])", str(text or ""))))
+
+
+def task_tickers(todo: dict, known: set[str]) -> list[str]:
+    """Stocks named in a to-do that the research stage can cover."""
+    return [t for t in _symbols(todo.get("task")) if t in known and t not in NOT_TICKERS]
+
+
+def never_researchable(todo: dict, known: set[str]) -> bool:
+    """Waits for a formal research verdict on an ETF, which the stock-only research stage never produces."""
+    task = str(todo.get("task") or "")
+    return (bool(re.search("正式研究|研究結論|研究團隊|風控審查", task)) and not task_tickers(todo, known)
+            and any(s in ETFS for s in _symbols(task)))
 
 
 # ------------------------------------------------------------------ lessons

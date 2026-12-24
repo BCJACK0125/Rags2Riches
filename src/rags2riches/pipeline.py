@@ -7,7 +7,6 @@ data -> quant screen -> roll funds forward -> memory (triggers, to-dos, scoring)
 import json
 import logging
 import os
-import re
 from datetime import date, datetime, timezone
 
 import pandas as pd
@@ -43,20 +42,17 @@ def _forced_exits(port: Portfolio) -> dict:
     return {t: s for t, s in port.pending["targets"].items() if s.get("force")}
 
 
-_NOT_TICKERS = {"PEG", "CMS", "MA", "IT"}   # real tickers, but in our notes: a ratio, a regulator, an average, a sector
-
-
 def _todo_tickers(due: list[dict], known: set[str], limit: int = 4) -> list[str]:
-    """Tickers named in due to-dos. Only 2+ letters: a lone "A" or "V" is usually not a ticker."""
-    found = [m for t in due for m in re.findall(r"(?<![A-Za-z0-9.])[A-Z]{2,5}(?![A-Za-z0-9])", str(t.get("task", "")))]
-    return [t for t in dict.fromkeys(found) if t in known and t not in _NOT_TICKERS][:limit]
+    """Tickers named in due to-dos: those already passed over once go first, then the longest overdue."""
+    order = sorted(due, key=lambda t: (str(t.get("deferred") or "9999"), str(t.get("due") or "")))
+    return list(dict.fromkeys(s for t in order for s in store.task_tickers(t, known)))[:limit]
 
 
 def _debate_list(ranked: pd.DataFrame, ai: Portfolio, fired: list[dict], cfg: dict, benchmarks: list[str],
                  due: list[dict] = (), known: set[str] = frozenset()) -> list[str]:
     # Holdings first (they carry money), then what past decisions asked to revisit, then new ideas.
     # Revisits get at most half the slots so a burst of triggers cannot crowd out the screen.
-    revisit = list(dict.fromkeys(_todo_tickers(due, known) + [w["ticker"] for w in fired]))
+    revisit = list(dict.fromkeys(_todo_tickers(due, set(known) - set(ai.shares())) + [w["ticker"] for w in fired]))
     ordered = list(ai.shares()) + revisit[:cfg["max_tickers"] // 2] + list(ranked.index[:cfg["top_screen"]]) + revisit
     seen, out = set(), []
     for t in ordered:
@@ -257,7 +253,7 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
                 targets = cio_targets(out["cio"], out["debates"], ai, close, sectors, fund_cfg)
                 targets.update(_forced_exits(ai))
                 ai.set_targets(session, targets, ref)
-            changes = apply_updates(out, watch, todos, session, close)
+            changes = apply_updates(out, watch, todos, session, close, set(ranked.index))
             ctx["memory_changes"] = changes
             (report_dir(session.isoformat()) / "llm.json").write_text(json.dumps(
                 {k: out.get(k) for k in ("backend", "usage", "errors", "cio", "cio_draft", "lessons", "macro")}
