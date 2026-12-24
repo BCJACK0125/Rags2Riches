@@ -1,19 +1,45 @@
 {
-  "cash": 91297.593,
+  "cash": 92377.053,
   "inception": "2026-10-16",
   "last_rebalance": null,
   "pending": {
-    "decided": "2026-12-15",
+    "decided": "2026-12-23",
     "targets": {
       "SPY": {
-        "weight": 0.0428,
-        "reason": "維持現有核心大盤曝險作為基準參考，不加碼也不減碼（變動<2%門檻內）。風險診斷顯示目前組合beta僅0.04、年化波動率0.9%，已屬極度防禦狀態，無進一步減碼之必要性，待廣度與VIX訊號改善後再考慮上調。"
+        "weight": 0.12,
+        "reason": "核心Beta部位，承接risk-on環境；VIX低位、SPY站回200MA，取代部分閒置現金。維持12%，未採納委員會大幅加碼建議（詳見commentary）。"
       },
-      "MSI": {
-        "weight": 0.0,
-        "reason": "CIO 未列入目標組合"
+      "CRWD": {
+        "weight": 0.04,
+        "reason": "Buy評級，二審一致同意，併購強化資安龍頭地位，技術面站上所有均線，符合當前成長股輪動主軸。4%為risk_max_weight上限，維持不變，未採納保守派降至3%之建議。",
+        "stop": 243.0,
+        "target": 275.0
+      },
+      "OKTA": {
+        "weight": 0.04,
+        "reason": "Buy評級、conviction 3，AI資安首選，獲利結構快速轉強，相對動能顯著強於大盤。4%為risk_max_weight上限，維持不變，未採納保守派降至2%之建議。",
+        "stop": 213.0,
+        "target": 245.0
+      },
+      "CAH": {
+        "weight": 0.04,
+        "reason": "Buy評級、conviction 3，技術面強勢突破且獲利結構優化，為healthcare族群中少數符合當前風險偏好環境的個股。",
+        "stop": 270.0,
+        "target": 288.0
+      },
+      "HUM": {
+        "weight": 0.02,
+        "reason": "觀察名單已觸發（收盤434.76≥418），轉機故事獲價格確認，惟評等仍為Hold，維持風控上限小額配置。",
+        "stop": 421.0,
+        "target": 455.0
+      },
+      "MRNA": {
+        "weight": 0.01,
+        "reason": "Buy但二審分歧(partial)且conviction僅1，估值極端透支（P/S 40倍、FCF為負），內部人顯著拋售。採納保守派與中立派意見，由2%下修至1%，嚴守停損，未採納積極派調升至2.5%之建議。",
+        "stop": 233.0,
+        "target": 270.0
       }
     },
-    "ref": "reports/2026-12-15/summary.md"
+    "ref": "reports/2026-12-23/summary.md"
   }
 }

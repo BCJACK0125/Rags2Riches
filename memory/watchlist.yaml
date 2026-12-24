@@ -2930,7 +2930,7 @@
   - type: price_above
     value: 67.29
   expires: '2026-12-20'
-  status: active
+  status: expired
   source: CIO
 - id: w-2e01f1
   ticker: MRNA
@@ -3118,7 +3118,7 @@
   - type: price_above
     value: 160.0
   expires: '2026-12-20'
-  status: active
+  status: expired
   source: CIO
 - id: w-6ee5ed
   ticker: TGT
@@ -4442,8 +4442,10 @@
   - type: price_below
     value: 326.9
   expires: '2026-12-31'
-  status: active
+  status: handled
   source: CIO
+  triggered: '2026-12-23'
+  trigger_note: 收盤 367.29 ≥ 362.00
 - id: w-fbeefa
   ticker: SN
   added: '2026-12-08'
@@ -4932,7 +4934,7 @@
   - type: price_above
     value: 1443.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-2d5e21
   ticker: TGT
@@ -4956,8 +4958,10 @@
   - type: price_above
     value: 430
   expires: '2027-01-09'
-  status: active
+  status: handled
   source: CIO
+  triggered: '2026-12-23'
+  trigger_note: 收盤 487.62 ≥ 430.00
 - id: w-48b3fa
   ticker: CRWD
   added: '2026-12-10'
@@ -4968,8 +4972,10 @@
   - type: price_above
     value: 245
   expires: '2026-12-31'
-  status: active
+  status: handled
   source: CIO
+  triggered: '2026-12-23'
+  trigger_note: 收盤 257.07 ≥ 245.00
 - id: w-c1d290
   ticker: ULTA
   added: '2026-12-10'
@@ -5030,7 +5036,7 @@
   - type: date
     value: '2027-01-15'
   expires: '2027-01-15'
-  status: active
+  status: replaced
   source: CIO
 - id: w-47af2f
   ticker: BIIB
@@ -5284,8 +5290,10 @@
   - type: date
     value: '2027-02-10'
   expires: null
-  status: active
+  status: handled
   source: 研究主管
+  triggered: '2026-12-23'
+  trigger_note: 收盤 434.76 ≥ 418.00
 - id: w-117e93
   ticker: SN
   added: '2026-12-14'
@@ -5518,7 +5526,7 @@
   - type: date
     value: '2027-01-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-5b6729
   ticker: SN
@@ -5532,7 +5540,7 @@
   - type: date
     value: '2027-02-10'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-19d7bb
   ticker: MRNA
@@ -5546,7 +5554,7 @@
   - type: date
     value: '2027-02-12'
   expires: null
-  status: active
+  status: removed
   source: 研究主管
 - id: w-55e750
   ticker: HAS
@@ -5560,8 +5568,10 @@
   - type: date
     value: '2027-01-15'
   expires: null
-  status: active
+  status: handled
   source: 研究主管
+  triggered: '2026-12-23'
+  trigger_note: 收盤 107.45 ≤ 114.50
 - id: w-1295b0
   ticker: MPC
   added: '2026-12-15'
@@ -5574,8 +5584,10 @@
   - type: date
     value: '2026-12-23'
   expires: null
-  status: active
+  status: handled
   source: 研究主管
+  triggered: '2026-12-23'
+  trigger_note: 到達日期 2026-12-23
 - id: w-08e54e
   ticker: VTRS
   added: '2026-12-15'
@@ -5586,7 +5598,7 @@
   - type: price_above
     value: 21.5
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-f658bf
   ticker: PSX
@@ -5624,8 +5636,10 @@
   - type: date
     value: '2027-02-17'
   expires: null
-  status: active
+  status: handled
   source: 研究主管
+  triggered: '2026-12-23'
+  trigger_note: 收盤 352.73 ≥ 339.20
 - id: w-2a8840
   ticker: BIIB
   added: '2026-12-15'
@@ -5636,7 +5650,7 @@
   - type: date
     value: '2027-01-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-dc837e
   ticker: HPE
@@ -5648,8 +5662,10 @@
   - type: price_above
     value: 44.0
   expires: '2027-01-15'
-  status: active
+  status: handled
   source: CIO
+  triggered: '2026-12-23'
+  trigger_note: 收盤 49.95 ≥ 44.00
 - id: w-5bcb97
   ticker: OKTA
   added: '2026-12-15'
@@ -5662,8 +5678,10 @@
   - type: date
     value: '2027-03-03'
   expires: '2027-03-03'
-  status: active
+  status: handled
   source: CIO
+  triggered: '2026-12-23'
+  trigger_note: 收盤 231.07 ≥ 218.00
 - id: w-a7d9a9
   ticker: ULTA
   added: '2026-12-15'
@@ -5712,5 +5730,187 @@
   - type: date
     value: '2027-02-09'
   expires: '2027-02-09'
+  status: active
+  source: CIO
+- id: w-4b9212
+  ticker: MU
+  added: '2026-12-23'
+  reason: 若股價帶量突破SMA50(779.3)並站穩SMA200(808.2)，顯示政策利多與估值修復動能重啟，屆時可轉為買進；若跌破713.5則應避開
+  triggers:
+  - type: price_below
+    value: 713.5
+  - type: price_above
+    value: 808.2
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-e6ba5a
+  ticker: LLY
+  added: '2026-12-23'
+  reason: 若股價跌破1314-1328確認轉空則維持觀望甚至轉空；若站回1399以上並帶量突破1443.5新高，可重新評估轉多佈局
+  triggers:
+  - type: price_below
+    value: 1314
+  - type: price_above
+    value: 1399
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-d33306
+  ticker: HUM
+  added: '2026-12-23'
+  reason: 若量能回升並帶量突破52週高點461.25，轉機論點獲價格確認可轉buy；若跌破SMA20(422.6)則防禦性論點動搖應轉avoid
+  triggers:
+  - type: price_below
+    value: 422.6
+  - type: price_above
+    value: 461.25
+  - type: date
+    value: '2027-02-10'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-a303c5
+  ticker: VLO
+  added: '2026-12-23'
+  reason: 若放量站穩50MA且RSI未過熱，可提升至buy；若跌破20MA支撐則轉為avoid
+  triggers:
+  - type: price_below
+    value: 346.3
+  - type: price_above
+    value: 368.63
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-6ac19f
+  ticker: AMD
+  added: '2026-12-23'
+  reason: 若放量突破512近期高點，顯示動能確認，可重新評估轉多；若跌破456 SMA200則確認弱勢，應避開
+  triggers:
+  - type: price_below
+    value: 456
+  - type: price_above
+    value: 512
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-e6d94e
+  ticker: HAS
+  added: '2026-12-23'
+  reason: 若股價放量站穩50日線114.2之上，顯示技術面轉強且利空出盡；或跌破200日線95.12後出現止跌訊號，可重新評估基本面價值吸引力
+  triggers:
+  - type: price_below
+    value: 95.12
+  - type: price_above
+    value: 114.2
+  - type: date
+    value: '2027-02-09'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-5d8be7
+  ticker: MPC
+  added: '2026-12-23'
+  reason: 若股價放量站穩SMA50($396)確立中線反轉，或跌破200日線($316.7)確認破位後出現止跌訊號，可重新評估
+  triggers:
+  - type: price_below
+    value: 316.7
+  - type: price_above
+    value: 400.0
+  - type: date
+    value: '2027-02-02'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-066f8d
+  ticker: SN
+  added: '2026-12-23'
+  reason: 若股價量縮回測235-240支撐企穩且無進一步監管負面消息，或帶量站回SMA20(247)以上確立動能恢復，可重新評估轉多；若有效跌破230則確認補跌風險加劇，應轉為避開
+  triggers:
+  - type: price_below
+    value: 230
+  - type: price_above
+    value: 247
+  - type: date
+    value: '2027-02-05'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-37c27e
+  ticker: PANW
+  added: '2026-12-23'
+  reason: 若回落至SMA20/支撐區（444附近）且大盤風險偏好未惡化，估值壓力釋放後可重新評估多單
+  triggers:
+  - type: price_below
+    value: 444
+  - type: price_above
+    value: 505
+  - type: date
+    value: '2027-01-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-da4b86
+  ticker: VTRS
+  added: '2026-12-23'
+  reason: 若站穩21.5以上且基本面數據轉正或去槓桿明確，可轉偏多；若跌破18.65則確認弱勢應避開
+  triggers:
+  - type: price_below
+    value: 18.65
+  - type: price_above
+    value: 21.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-bffc79
+  ticker: BIIB
+  added: '2026-12-23'
+  reason: 若股價回落至276.6支撐且反壟斷利空明朗化不再擴大，或財報前獲利轉折訊號明確，可重新評估逢低布局
+  triggers:
+  - type: price_below
+    value: 276.6
+  - type: price_above
+    value: 308.25
+  - type: date
+    value: '2027-01-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-2916ef
+  ticker: MSI
+  added: '2026-12-23'
+  reason: 若站穩565以上且大盤風險偏好情緒持續，顯示動能延續可轉為買入；若跌破552（SMA20）則下修風險升高應轉為迴避
+  triggers:
+  - type: price_below
+    value: 552.0
+  - type: price_above
+    value: 567.0
+  - type: date
+    value: '2027-01-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-273ec6
+  ticker: MU
+  added: '2026-12-23'
+  reason: 基本面與政策利多強勁但短線受阻SMA50，動能疲弱，等待放量突破800或跌破713.5停損確認方向
+  triggers:
+  - type: price_above
+    value: 800.0
+  - type: price_below
+    value: 713.5
+  expires: '2027-02-01'
+  status: active
+  source: CIO
+- id: w-154617
+  ticker: AMD
+  added: '2026-12-23'
+  reason: Beta 3.33具高進攻性，積極派與中立派皆建議配置，惟研究顯示卡在50日均線壓力且量能不足，評等仍為Hold（risk_max_weight僅1.5%）。納入觀察，待放量站穩512或觸及456停損再評估建倉，暫不直接建倉。
+  triggers:
+  - type: price_above
+    value: 512.0
+  - type: price_below
+    value: 456.0
+  expires: '2027-02-01'
   status: active
   source: CIO
