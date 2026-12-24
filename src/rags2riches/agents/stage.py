@@ -66,6 +66,44 @@ def _clean_verdict(v: dict, last: float) -> dict:
     return v
 
 
+def median_verdict(votes: list[dict]) -> dict:
+    """The complete verdict whose probability is the median, so target, stop and thesis still belong together.
+    With two votes, the one closer to 0.5. `votes` records every probability for the reports."""
+    rated = sorted((v for v in votes if v.get("p_outperform") is not None), key=lambda v: v["p_outperform"])
+    if not rated:
+        return votes[0]
+    if len(rated) % 2:
+        pick = rated[len(rated) // 2]
+    else:
+        pick = min(rated[len(rated) // 2 - 1:len(rated) // 2 + 1], key=lambda v: abs(v["p_outperform"] - 0.5))
+    return pick | {"votes": [v["p_outperform"] for v in rated]}
+
+
+def _manager(llm: LLMClient, bundle: dict, t: str, user: str, last: float) -> dict:
+    """One required verdict plus optional repeats. A single run moves by several points on the same evidence,
+    enough to cross a rating threshold. Repeats are skipped when the money left is needed for the CIO."""
+    msgs = _msgs(prompts.MANAGER, user, bundle)
+
+    def ask(extra: bool) -> dict:
+        kw = {"agent": "manager_repeat", "optional": True} if extra else {"agent": "manager"}
+        return _clean_verdict(llm.chat_json(msgs, tier="deep", ticker=t, **kw), last)
+
+    def repeat(_) -> dict | None:
+        try:
+            return ask(True)
+        except (*SOFT, AttributeError) as e:
+            log.info("repeat verdict for %s failed: %s", t, e)
+            return None
+
+    extra = bundle["debate"].get("manager_samples", 1) - 1
+    if extra < 1 or llm.remaining < bundle["debate"].get("repeat_reserve_usd", 0):
+        return ask(False)
+    with ThreadPoolExecutor(max_workers=extra) as pool:
+        repeats = [pool.submit(repeat, i) for i in range(extra)]
+        first = ask(False)
+        return median_verdict([first] + [v for f in repeats if (v := f.result())])
+
+
 def reconcile(v1: dict, v2: dict) -> None:
     """Fold an independent second opinion into the research manager's verdict (in place)."""
     # sell and avoid both mean "will lag SPY", so they agree; only the direction is compared.
@@ -144,8 +182,7 @@ def debate_ticker(llm: LLMClient, bundle: dict, t: str, macro: str | None = None
     track = bundle.get("track_record")
     track_note = f"\n\n## 本基金過去預測的成績\n{_dump(track)}" if track else ""
     manager_user = f"{reports}{macro_note}{track_note}\n\n# 多空辯論\n{debate}"
-    verdict = _clean_verdict(llm.chat_json(_msgs(prompts.MANAGER, manager_user, bundle), tier="deep",
-                                           agent="manager", ticker=t), last)
+    verdict = _manager(llm, bundle, t, manager_user, last)
     if agents.get("second_opinion"):
         try:   # another model family, same evidence, no sight of the first verdict
             second = _clean_verdict(llm.chat_json(_msgs(prompts.MANAGER, manager_user, bundle), tier="second",
@@ -180,7 +217,7 @@ def _verdict_brief(d: dict, pack: dict) -> dict:
     v, r = d["verdict"], d["risk"]
     return {"ticker": d["ticker"], "sector": pack["fundamentals"].get("sector"),
             "close": pack["technical"]["last_close"], "rating": v["rating"], "conviction": v["conviction"],
-            "p_outperform": v.get("p_outperform"), "horizon_days": v["horizon_days"], "target": v.get("target_price"), "stop": r.get("stop_price"),
+            "p_outperform": v.get("p_outperform"), "p_votes": v.get("votes"), "horizon_days": v["horizon_days"], "target": v.get("target_price"), "stop": r.get("stop_price"),
             "thesis": v.get("thesis"), "risks": v.get("key_risks"), "risk_approved": r["approved"],
             "risk_max_weight": r["max_weight"], "risk_notes": r.get("notes"),
             "agreement": v.get("agreement"), "second_opinion_rating": (v.get("second_opinion") or {}).get("rating"),

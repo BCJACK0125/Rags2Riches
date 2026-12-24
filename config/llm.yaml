@@ -60,6 +60,8 @@ debate:
   max_tickers: 16      # cap including AI holdings and triggered watchlist names
   rounds: 1            # bull/bear rounds
   parallel: 4          # tickers debated concurrently
+  manager_samples: 3   # independent verdicts per ticker; the one with the median probability is used
+  repeat_reserve_usd: 0.8   # with less than this left of daily_budget_usd, take one verdict: the CIO still has to run
   news_days: 14
 
 # Offload when no API provider works: run the whole LLM stage on a GPU with a

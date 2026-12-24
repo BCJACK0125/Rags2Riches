@@ -213,7 +213,7 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
         month = month_to_report(ai, session)
         bundle = {
             "session": session.isoformat(), "lang": llm_cfg["output_language"],
-            "debate": {k: llm_cfg["debate"][k] for k in ("rounds", "parallel")},
+            "debate": {k: llm_cfg["debate"][k] for k in ("rounds", "parallel", "manager_samples", "repeat_reserve_usd")},
             "packs": packs,
             "memory": {t: m for t in packs if (m := store.ticker_memory(t, preds, watch, lessons))},
             "cio": _cio_context(session, ports, close, sectors, perf, fired, watch, due, lessons,

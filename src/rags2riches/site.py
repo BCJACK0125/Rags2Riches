@@ -177,7 +177,7 @@ def build_day(day: str, universe: dict[str, dict], outcomes: dict | None = None)
             "ticker": t, "name": meta.get("name"), "sector": meta.get("sector"), "close": close,
             **{k: verdict.get(k) for k in ("rating", "conviction", "horizon_days", "target_price", "stop_price",
                                            "thesis", "key_points", "key_risks", "catalysts", "agreement",
-                                           "second_opinion", "p_outperform")},
+                                           "second_opinion", "p_outperform", "votes")},
             "outcome": (outcomes or {}).get((day, t)),
             "risk": {k: risk.get(k) for k in ("approved", "max_weight", "notes")},
             "panel": {p: panel[p] for p in _PERSONAS if isinstance(panel.get(p), dict)} | {"score": panel.get("score")},

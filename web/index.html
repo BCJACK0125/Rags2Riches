@@ -831,7 +831,7 @@ footer { color: var(--muted); font-size: .8rem; text-align: center; }
     $("transcript").innerHTML = `${big ? `<div class="proof"><div class="eyebrow">呈堂證物 · 收盤走勢（虛線是開庭之後）</div>${big}${later(t)}</div>` : ""}<div class="divider">— 證人與辯論 —</div>${turns || '<div class="empty">這檔沒有留下辯論逐字稿。</div>'}
       <div class="divider">— 研究主管宣判 —</div>
       <div class="ruling say-final"><span class="stamp r-${cls}">${zh}</span>
-        <div class="eyebrow">收盤 ${fx(t.close)} · 目標 ${fx(t.target_price)}${bearish(t) ? "" : ` · 停損 ${fx(t.stop_price)}`}${t.p_outperform != null ? ` · 贏 SPY 機率 ${pct(t.p_outperform, false, 0)}` : ""}</div>
+        <div class="eyebrow">收盤 ${fx(t.close)} · 目標 ${fx(t.target_price)}${bearish(t) ? "" : ` · 停損 ${fx(t.stop_price)}`}${t.p_outperform != null ? ` · 贏 SPY 機率 ${pct(t.p_outperform, false, 0)}${t.votes?.length > 1 ? `（${t.votes.length} 次判斷取中位數：${t.votes.map((p) => pct(p, false, 0)).join("、")}）` : ""}` : ""}</div>
         <div style="font-family:var(--f-voice);font-size:1.08rem;padding-right:90px">${esc(t.thesis)}</div>
         ${t.key_points?.length ? `<div><b>要點</b>${list(t.key_points)}</div>` : ""}
         ${t.key_risks?.length ? `<div><b>風險</b>${list(t.key_risks)}</div>` : ""}

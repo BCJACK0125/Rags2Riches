@@ -26,7 +26,8 @@ class FakeLLM:
     """Records every prompt; answers JSON agents with canned objects."""
 
     def __init__(self):
-        self.seen, self.usage = [], []
+        self.seen, self.usage, self.remaining = [], [], 3.0
+        self.repeats = iter([0.7, 0.4])
 
     def chat(self, messages, agent="", ticker=None, **kw):
         self.seen.append((agent, messages[1]["content"]))
@@ -34,6 +35,11 @@ class FakeLLM:
 
     def chat_json(self, messages, agent="", ticker=None, **kw):
         self.seen.append((agent, messages[1]["content"]))
+        if agent == "manager_repeat":
+            p = next(self.repeats)
+            if isinstance(p, Exception):
+                raise p
+            return {"rating": "buy" if p > 0.5 else "avoid", "p_outperform": p, "thesis": f"P{p}"}
         cio = {"market_view": "", "target_portfolio": [{"ticker": "AAA", "weight": 0.03}], "commentary": ""}
         return {"manager": {"rating": "buy", "conviction": 4, "p_outperform": 0.6, "thesis": "THESIS-AAA"},
                 "second_opinion": {"rating": "strong_buy", "conviction": 4, "p_outperform": 0.7},
@@ -97,6 +103,31 @@ class Stage(unittest.TestCase):
 
     def test_no_errors(self):
         self.assertEqual(self.out["errors"], {})
+
+
+class MedianOfThree(unittest.TestCase):
+    def run_one(self, repeats, remaining=3.0, samples=3):
+        llm, b = FakeLLM(), bundle()
+        llm.repeats, llm.remaining = iter(repeats), remaining
+        b["debate"] |= {"manager_samples": samples, "repeat_reserve_usd": 0.8}
+        return stage._manager(llm, b, "AAA", "x", 100.0), [a for a, _ in llm.seen]
+
+    def test_takes_the_whole_median_verdict(self):
+        v, _ = self.run_one([0.58, 0.4])          # the required verdict says 0.6
+        self.assertEqual((v["p_outperform"], v["thesis"], v["rating"]), (0.58, "P0.58", "buy"))
+        self.assertEqual(v["votes"], [0.4, 0.58, 0.6])
+        self.assertEqual(self.run_one([0.5, 0.4])[0]["rating"], "hold")
+
+    def test_failed_repeats_are_tolerated(self):
+        v, _ = self.run_one([ValueError("x"), 0.52])
+        self.assertEqual((v["p_outperform"], v["votes"]), (0.52, [0.52, 0.6]))
+        v, _ = self.run_one([ValueError("x"), stage.LLMUnavailable("y")])
+        self.assertEqual((v["p_outperform"], v["votes"]), (0.6, [0.6]))
+
+    def test_one_verdict_when_money_is_short_or_switched_off(self):
+        for kw in ({"remaining": 0.5}, {"samples": 1}):
+            v, seen = self.run_one([], **kw)
+            self.assertEqual((seen, "votes" in v), (["manager"], False))
 
 
 class Pipeline(unittest.TestCase):

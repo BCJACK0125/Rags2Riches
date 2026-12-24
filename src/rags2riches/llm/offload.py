@@ -138,6 +138,8 @@ def _colab_run(bundle: dict, cfg: dict) -> dict | None:
 
 def offload_stage(target: str, bundle: dict, cfg: dict) -> dict | None:
     log.info("offloading LLM stage to %s", target)
+    # One local GPU answers one request at a time, so repeats would only eat into the time limit.
+    bundle = bundle | {"debate": bundle["debate"] | {"manager_samples": 1}}
     if target == "kaggle":
         return _kaggle(bundle, cfg)
     if target == "colab":

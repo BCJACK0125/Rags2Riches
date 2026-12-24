@@ -203,6 +203,9 @@ def write_debates(session: str, debates: dict) -> None:
         md = [f"# {t} 研究紀錄 {session}", DISCLAIMER,
               "## 結論\n\n" + table(["項目", "內容"], [
                   ["評等", f"{RATING_ZH.get(v['rating'], v['rating'])}（信心 {v['conviction']}/5）"],
+                  *([["贏過 SPY 的機率", f"{pct(v['p_outperform'], False)}"
+                      + (f"（{len(v['votes'])} 次判斷：{'、'.join(pct(p, False) for p in v['votes'])}）" if v.get("votes") else "")]]
+                    if v.get("p_outperform") is not None else []),
                   ["收盤 / 目標 / 停損", f"{num(d['close'])} / {num(v.get('target_price'))} / {num(r.get('stop_price'))}"],
                   ["時間範圍", f"{v['horizon_days']} 個交易日"],
                   ["核心論點", v.get("thesis", "")],
