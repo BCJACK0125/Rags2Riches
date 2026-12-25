@@ -1121,11 +1121,33 @@
   created: '2026-12-23'
   due: '2027-01-05'
   task: XLP（必需消費ETF）取得正式研究與風控審查結果，評估納入防禦性配置
-  status: open
+  status: done
   source: CIO
+  done: '2026-12-24'
+  done_note: 系統結案：研究流程只涵蓋個股，ETF 不會有研究結論
 - id: t-42b1e5
   created: '2026-12-23'
   due: '2027-01-10'
   task: QQQ 取得正式研究結論與風控max_weight審查，評估是否納入核心Beta配置（積極派/中立派皆提出建議，惟目前無研究支持，暫不核准）
+  status: done
+  source: CIO
+  done: '2026-12-24'
+  done_note: 系統結案：研究流程只涵蓋個股，ETF 不會有研究結論
+- id: t-ff922d
+  created: '2026-12-24'
+  due: '2027-01-10'
+  task: 追蹤CAH Hercules Pharmaceuticals反壟斷訴訟進展，若案情擴大或股價跌破265則考慮出清
+  status: open
+  source: CIO
+- id: t-fbd11a
+  created: '2026-12-24'
+  due: '2027-01-05'
+  task: 檢視MSI站穩565後動能是否延續，若有效突破前高588或跌破552(SMA20)則調整評等
+  status: open
+  source: CIO
+- id: t-4d8448
+  created: '2026-12-24'
+  due: '2026-12-31'
+  task: 檢查10年期公債殖利率是否回落至5%以下且QQQ是否創波段新高，若同時成立則依計畫將總曝險上調至50%
   status: open
   source: CIO

@@ -4946,7 +4946,7 @@
   - type: price_above
     value: 170
   expires: '2026-12-31'
-  status: active
+  status: replaced
   source: CIO
 - id: w-6b80e5
   ticker: AMD
@@ -5622,7 +5622,7 @@
   - type: price_below
     value: 367.0
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-54acca
   ticker: CRL
@@ -5768,7 +5768,7 @@
   - type: date
     value: '2027-02-10'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-a303c5
   ticker: VLO
@@ -5834,7 +5834,7 @@
   - type: date
     value: '2027-02-05'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-37c27e
   ticker: PANW
@@ -5848,7 +5848,7 @@
   - type: date
     value: '2027-01-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-da4b86
   ticker: VTRS
@@ -5874,7 +5874,7 @@
   - type: date
     value: '2027-01-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-2916ef
   ticker: MSI
@@ -5888,8 +5888,10 @@
   - type: date
     value: '2027-01-15'
   expires: null
-  status: active
+  status: handled
   source: 研究主管
+  triggered: '2026-12-24'
+  trigger_note: 收盤 568.70 ≥ 567.00
 - id: w-273ec6
   ticker: MU
   added: '2026-12-23'
@@ -5912,5 +5914,147 @@
   - type: price_below
     value: 456.0
   expires: '2027-02-01'
+  status: active
+  source: CIO
+- id: w-4c0145
+  ticker: HUM
+  added: '2026-12-24'
+  reason: 若帶量突破52週高點461.25，轉機論點獲價格確認可轉buy；若跌破SMA20(422.6)則防禦性論點動搖應轉avoid
+  triggers:
+  - type: price_below
+    value: 422.6
+  - type: price_above
+    value: 461.25
+  - type: date
+    value: '2027-02-10'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-cb5207
+  ticker: CAH
+  added: '2026-12-24'
+  reason: 若股價回落至SMA20支撐附近且訴訟風險未進一步惡化，可重新評估逢低介入；若突破52週高點且訴訟風險消化，則轉為積極看多
+  triggers:
+  - type: price_below
+    value: 270.2
+  - type: price_above
+    value: 283.85
+  expires: null
+  status: replaced
+  source: 研究主管
+- id: w-28c802
+  ticker: OKTA
+  added: '2026-12-24'
+  reason: 若股價帶量突破232.2新高且基本面數據補齊顯示估值合理，可重新評估轉多；若跌破20日線214.7則確認動能轉弱。
+  triggers:
+  - type: price_below
+    value: 214.7
+  - type: price_above
+    value: 232.2
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-64fdfb
+  ticker: SN
+  added: '2026-12-24'
+  reason: 若股價量縮回測235-240支撐企穩且無進一步監管負面消息，或帶量站回SMA20(247)以上確立動能恢復，可重新評估轉多；若有效跌破230則確認補跌風險加劇
+  triggers:
+  - type: price_below
+    value: 230
+  - type: price_above
+    value: 247
+  - type: date
+    value: '2027-02-05'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-26bd79
+  ticker: BIIB
+  added: '2026-12-24'
+  reason: 若股價帶量站穩308.25新高，動能背離解除則轉偏多；若跌破292支撐則轉偏空觀察276.6
+  triggers:
+  - type: price_below
+    value: 276.6
+  - type: price_above
+    value: 308.25
+  - type: date
+    value: '2027-01-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-68b946
+  ticker: PANW
+  added: '2026-12-24'
+  reason: 若股價回落至SMA20/支撐區（約444-451）且大盤風險偏好未惡化，估值壓力釋放後可重新評估多單；若突破505顯示動能持續擴張，亦可能轉為偏多
+  triggers:
+  - type: price_below
+    value: 444
+  - type: price_above
+    value: 505
+  - type: date
+    value: '2027-01-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-412328
+  ticker: TGT
+  added: '2026-12-24'
+  reason: 若股價站回50日均線162.1且帶量，顯示空頭動能減弱，可重新評估防禦性價值
+  triggers:
+  - type: price_below
+    value: 153
+  - type: price_above
+    value: 162.1
+  - type: date
+    value: '2026-12-31'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-c282dc
+  ticker: CPAY
+  added: '2026-12-24'
+  reason: 若股價放量站穩突破52週高點472以上三日，或回測20日線456.8不破並反彈，可重新評估買進
+  triggers:
+  - type: price_below
+    value: 456.8
+  - type: price_above
+    value: 472.0
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-318d0b
+  ticker: CBOE
+  added: '2026-12-24'
+  reason: 若股價回落至SMA20/支撐363.5附近且大盤風險偏好出現降溫跡象（VIX回升、殖利率逼近5.2%），屆時CBOE防禦特性價值提升，可重新評估買進
+  triggers:
+  - type: price_below
+    value: 363.5
+  - type: price_above
+    value: 389.0
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-a78695
+  ticker: LH
+  added: '2026-12-24'
+  reason: 若股價突破386.4確立新高且5日/1月相對強弱轉正，顯示動能恢復，可重新評估買入；若跌破372則確認回檔風險兌現
+  triggers:
+  - type: price_below
+    value: 372.0
+  - type: price_above
+    value: 386.4
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-54fe52
+  ticker: CAH
+  added: '2026-12-24'
+  reason: 12/24新增聯邦反壟斷訴訟(Hercules Pharmaceuticals)，若案情擴大或股價因此重挫，需重新評估是否出場；若順利化解且站穩新高則可提升信心
+  triggers:
+  - type: price_below
+    value: 265.0
+  - type: date
+    value: '2027-01-15'
+  expires: '2027-01-15'
   status: active
   source: CIO

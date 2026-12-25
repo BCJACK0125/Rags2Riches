@@ -1,0 +1,105 @@
+{
+ "session": "2026-12-24",
+ "indexes": {
+  "SPY": {
+   "close": 740.23,
+   "ret_1d": 0.0079,
+   "ret_5d": 0.0327,
+   "ret_1m": 0.0332,
+   "ret_3m": -0.0372,
+   "gap_to_sma200": 0.0101,
+   "pct_from_52w_high": -0.0468
+  },
+  "QQQ": {
+   "close": 680.84,
+   "ret_1d": 0.0053,
+   "ret_5d": 0.0219,
+   "ret_1m": 0.0688,
+   "ret_3m": -0.0839,
+   "gap_to_sma200": -0.0084,
+   "pct_from_52w_high": -0.1022
+  }
+ },
+ "breadth": {
+  "pct_above_50d": 0.544,
+  "pct_above_200d": 0.589,
+  "pct_up_1m": 0.558,
+  "pct_within_5pct_of_52w_high": 0.239,
+  "pct_20pct_below_52w_high": 0.347,
+  "n": 518
+ },
+ "sectors": {
+  "Communication Services": {
+   "n": 22,
+   "median_ret_1m": 0.1009,
+   "median_ret_3m": 0.0794
+  },
+  "Information Technology": {
+   "n": 76,
+   "median_ret_1m": 0.096,
+   "median_ret_3m": -0.0892
+  },
+  "Unknown": {
+   "n": 15,
+   "median_ret_1m": 0.0576,
+   "median_ret_3m": -0.2324
+  },
+  "Real Estate": {
+   "n": 30,
+   "median_ret_1m": 0.0371,
+   "median_ret_3m": 0.0662
+  },
+  "Energy": {
+   "n": 21,
+   "median_ret_1m": 0.0309,
+   "median_ret_3m": -0.0145
+  },
+  "Industrials": {
+   "n": 83,
+   "median_ret_1m": 0.03,
+   "median_ret_3m": 0.0665
+  },
+  "Health Care": {
+   "n": 59,
+   "median_ret_1m": 0.0,
+   "median_ret_3m": 0.0817
+  },
+  "Utilities": {
+   "n": 30,
+   "median_ret_1m": -0.0015,
+   "median_ret_3m": 0.1146
+  },
+  "Materials": {
+   "n": 24,
+   "median_ret_1m": -0.0166,
+   "median_ret_3m": -0.0137
+  },
+  "Consumer Staples": {
+   "n": 33,
+   "median_ret_1m": -0.0221,
+   "median_ret_3m": 0.0801
+  },
+  "Financials": {
+   "n": 77,
+   "median_ret_1m": -0.0261,
+   "median_ret_3m": -0.0041
+  },
+  "Consumer Discretionary": {
+   "n": 48,
+   "median_ret_1m": -0.0264,
+   "median_ret_3m": 0.0665
+  }
+ },
+ "vix": {
+  "last": 14.82,
+  "chg_5d": -5.56,
+  "chg_1m": -13.47,
+  "pct_of_6m_range": 0.03
+ },
+ "us10y_pct": {
+  "last": 5.03,
+  "chg_5d": 0.06,
+  "chg_1m": 0.12,
+  "pct_of_6m_range": 0.7
+ }
+}

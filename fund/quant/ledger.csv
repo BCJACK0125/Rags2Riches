@@ -48,3 +48,6 @@ date,ticker,side,shares,price,value,cost,realized_pnl,reason,ref
 2026-12-15,HAS,SELL,8,118.4,947.2,0.47,39.84,量化排名 #3,reports/2026-12-14/summary.md
 2026-12-15,MSI,BUY,15,553.85,8307.75,4.15,0.0,量化排名 #8,reports/2026-12-14/summary.md
 2026-12-15,MPC,BUY,26,338.02,8788.52,4.39,0.0,量化排名 #4,reports/2026-12-14/summary.md
+2026-12-24,MAR,SELL,22,398.85,8774.7,4.39,-582.12,不在目標組合,reports/2026-12-23/summary.md
+2026-12-24,HAS,BUY,10,107.1,1071.0,0.54,0.0,量化排名 #10,reports/2026-12-23/summary.md
+2026-12-24,OKTA,BUY,38,231.55,8798.9,4.4,0.0,量化排名 #3,reports/2026-12-23/summary.md
