@@ -54,7 +54,7 @@ def cmd_video(args: argparse.Namespace) -> int:
     try:
         res = run(session.isoformat(), force=args.force, speech=not args.no_speech,
                   use_narration=not args.no_narration, send_email=not args.no_email,
-                  renarrate=args.renarrate)
+                  renarrate=args.renarrate, reupload=args.reupload)
     except Exception:
         logging.exception("video pipeline failed")
         _set_output("status", "failed")
@@ -123,6 +123,7 @@ def main() -> int:
     p.add_argument("--date", help="session (default: last closed session)")
     p.add_argument("--force", action="store_true", help="make it even on a quiet day or when it exists")
     p.add_argument("--no-speech", action="store_true", help="silent video, no GPU")
+    p.add_argument("--reupload", action="store_true", help="upload to YouTube again although this day is already there")
     p.add_argument("--no-narration", action="store_true", help="template narration, no editor agent")
     p.add_argument("--renarrate", action="store_true", help="ask the editor agent again even if a narrated storyboard exists")
     p.add_argument("--no-email", action="store_true")

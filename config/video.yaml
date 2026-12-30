@@ -1,4 +1,5 @@
-# Daily video (see docs/VIDEO_PLAN.md). Everything heavy runs in one Kaggle kernel.
+# Daily video (see docs/VIDEO_PLAN.md). Kaggle makes the voice-over; the machine that runs the
+# pipeline (GitHub Actions) renders the picture.
 enabled: true
 
 # Only make a video on days that matter: first trading day, AI fund trades, watchlist trigger,
@@ -14,13 +15,24 @@ voices:
   cio:     {speaker: Vivian,   instruct: "用沉穩、果斷的語氣說"}
 
 kaggle:
-  accelerators: [NvidiaTeslaP100, NvidiaTeslaT4]
-  queue_minutes: 25
+  accelerators: [NvidiaTeslaT4]   # Kaggle retired the P100: its queue never moves
+  queue_minutes: 45               # then the voice-over is made on a CPU kernel instead
   timeout_minutes: 150
   slug: rags2riches-video
 
+render:
+  timeout_minutes: 75
+
 narration:
   budget_usd: 1.0          # hard cap for the editor agent (measured ~0.3 per day)
+
+youtube:                   # setup: docs/YOUTUBE_SETUP.md
+  enabled: true            # does nothing until the three YOUTUBE_* secrets exist
+  privacy: unlisted        # private | unlisted (anyone with the link) | public
+  category_id: 27          # 27 education, 25 news and politics
+  synthetic_label: true    # declare the AI voice to YouTube
+  upload_without_speech: false
+  site_url: https://bcjack0125.github.io/Rags2Riches/
 
 release:
   keep_days: 14            # video-YYYY-MM-DD releases older than this are deleted

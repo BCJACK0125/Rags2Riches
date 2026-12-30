@@ -3,48 +3,52 @@ import type { Speaker } from "./schema";
 export const W = 1920;
 export const H = 1080;
 export const FPS = 30;
+/** outer margin; the picture lives between MX and W - MX, from TOP to BOTTOM (subtitles are below) */
+export const MX = 120;
+export const CW = W - MX * 2;
+export const TOP = 300;
+export const BOTTOM = 880;
 
+// Same palette as the website (web/index.html). Rising prices are red and falling ones green, as in Taiwan;
+// direction is always shown with a sign or an arrow too.
 export const C = {
-  bg: "#0D1520",
-  bg2: "#142033",
-  panel: "#1A2A40",
-  panelHi: "#22364F",
-  line: "#2D4361",
-  text: "#F1F5FA",
-  muted: "#93A6BC",
-  gold: "#F5B942",
-  up: "#3DDC97",
-  down: "#FF6B6B",
-  flat: "#7AA2F7",
-  purple: "#C792EA",
+  bg: "#0A0F1A",
+  bg2: "#111A2B",
+  line: "#2A3750",
+  text: "#EEF2F8",
+  muted: "#93A2BC",
+  gold: "#F4B73B",
+  up: "#FF6B6B",
+  down: "#39C98A",
+  flat: "#7AA2FF",
+  purple: "#B393FF",
 };
 
-export const FONT =
-  '"Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Segoe UI", sans-serif';
+export const SANS =
+  '"Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif';
+export const SERIF =
+  '"Noto Serif CJK TC", "Noto Serif TC", "Noto Sans CJK TC", serif';
 
-export const SPEAKERS: Record<Speaker, { label: string; color: string; glyph: string }> = {
-  host: { label: "主持人", color: C.gold, glyph: "主" },
-  bull: { label: "多方研究員", color: C.up, glyph: "多" },
-  bear: { label: "空方研究員", color: C.down, glyph: "空" },
-  manager: { label: "研究主管", color: C.purple, glyph: "管" },
-  cio: { label: "投資長 CIO", color: C.gold, glyph: "CIO" },
+export const SPEAKERS: Record<Speaker, { label: string; color: string }> = {
+  host: { label: "主持人", color: C.gold },
+  bull: { label: "多方", color: C.up },
+  bear: { label: "空方", color: C.down },
+  manager: { label: "研究主管", color: C.purple },
+  cio: { label: "投資長", color: C.gold },
 };
 
-export const RATING: Record<string, { label: string; color: string; arrow: string }> = {
-  buy: { label: "買進", color: C.up, arrow: "▲" },
-  hold: { label: "持有觀望", color: C.flat, arrow: "■" },
-  sell: { label: "賣出", color: C.down, arrow: "▼" },
-  avoid: { label: "避開", color: C.down, arrow: "▼" },
+export const RATING: Record<string, { label: string; color: string }> = {
+  buy: { label: "買進", color: C.up },
+  hold: { label: "觀望", color: C.gold },
+  sell: { label: "賣出", color: C.down },
+  avoid: { label: "避開", color: C.down },
 };
 
-export const AGREE: Record<string, string> = { agree: "二審一致", partial: "二審部分分歧", conflict: "二審意見相反" };
+export const AGREE: Record<string, string> = { agree: "二審同意", partial: "二審部分分歧", conflict: "二審意見相反" };
 
-export const pct = (x: number | null | undefined, signed = false, digits = 1) =>
-  x == null ? "—" : `${signed && x > 0 ? "+" : ""}${(x * 100).toFixed(digits)}%`;
-export const money = (x: number | null | undefined) => (x == null ? "—" : Math.round(x).toLocaleString("en-US"));
-
-export const SECTOR_ZH: Record<string, string> = {
-  "Information Technology": "資訊科技", "Health Care": "醫療保健", Financials: "金融", "Consumer Discretionary": "非必需消費",
-  "Communication Services": "通訊服務", Industrials: "工業", "Consumer Staples": "必需消費", Energy: "能源",
-  Utilities: "公用事業", "Real Estate": "不動產", Materials: "原物料",
-};
+type Num = number | null | undefined;
+export const pct = (x: Num, signed = false, digits = 1) =>
+  x == null ? "—" : `${signed && x > 0 ? "+" : ""}${(x * 100).toFixed(digits).replace(/^-(0\.?0*)$/, "$1").replace("-", "−")}%`;
+export const money = (x: Num) => (x == null ? "—" : Math.round(x).toLocaleString("en-US"));
+export const tone = (x: Num) => (x == null || x === 0 ? C.muted : x > 0 ? C.up : C.down);
+export const md = (day: string) => `${Number(day.slice(5, 7))}/${Number(day.slice(8, 10))}`;

@@ -1,7 +1,7 @@
 name: video
 
 # Daily video on notable days (config/video.yaml). Runs after the daily report is committed; the
-# heavy work (speech + render) happens in one Kaggle kernel. A failure here never touches the report.
+# voice-over is made in a Kaggle kernel and the picture is rendered here. A failure here never touches the report.
 on:
   workflow_run:
     workflows: [daily]
@@ -16,13 +16,17 @@ on:
         type: boolean
         default: false
       speech:
-        description: "Generate the voice-over on a Kaggle GPU (off = silent video)"
+        description: "Generate the voice-over on Kaggle (off = silent video)"
         type: boolean
         default: true
       narration:
         description: "Rewrite the narration with the editor agent (off = template narration)"
         type: boolean
         default: true
+      reupload:
+        description: "Upload to YouTube again although this day is already there (the old video stays)"
+        type: boolean
+        default: false
       email:
         description: "Send the video email"
         type: boolean
@@ -39,11 +43,11 @@ jobs:
   video:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}   # main, or the branch a manual run was started from
 
       - uses: actions/setup-python@v5
         with:
@@ -53,6 +57,15 @@ jobs:
 
       - name: Install
         run: pip install -e .
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: Chinese fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
 
       - name: Make the video
         id: run
@@ -64,12 +77,16 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
           args=()
           [ -n "${{ inputs.date }}" ] && args+=(--date "${{ inputs.date }}")
           [ "${{ inputs.force }}" = "true" ] && args+=(--force)
           [ "${{ inputs.speech }}" = "false" ] && args+=(--no-speech)
           [ "${{ inputs.narration }}" = "false" ] && args+=(--no-narration)
+          [ "${{ inputs.reupload }}" = "true" ] && args+=(--reupload)
           [ "${{ inputs.email }}" = "false" ] && args+=(--no-email)
           python -m rags2riches video "${args[@]}"
 

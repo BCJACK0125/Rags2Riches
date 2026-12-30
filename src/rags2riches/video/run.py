@@ -1,4 +1,5 @@
-"""Daily video pipeline: storyboard -> narration -> Kaggle kernel (speech + render) -> GitHub Release -> email.
+"""Daily video pipeline: storyboard -> narration -> voice-over (Kaggle kernel)
+-> render (this machine) -> GitHub Release + YouTube -> email.
 
 python -m rags2riches video --date 2026-10-16 [--force] [--no-speech] [--no-narration]
 Failures here never touch the report, the funds or the daily email.
@@ -18,6 +19,9 @@ from pathlib import Path
 from rags2riches import kaggle_kernels
 from rags2riches.paths import CACHE, REPORTS, ROOT, load_config
 from rags2riches.video import storyboard as sbmod
+from rags2riches.video import youtube
+from rags2riches.video.render import render
+from rags2riches.video.timeline import chapters
 from rags2riches.video.tts_text import speak
 
 log = logging.getLogger(__name__)
@@ -33,17 +37,11 @@ def build_lines(sb: dict) -> list[dict]:
     return lines
 
 
-def payload(sb: dict, lines: list[dict], voices: dict, video_dir: Path) -> bytes:
+def payload(lines: list[dict], voices: dict) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in video_dir.rglob("*"):
-            rel = p.relative_to(video_dir)
-            if p.is_dir() or rel.parts[0] in ("node_modules", "out", ".git"):
-                continue
-            z.write(p, f"video/{rel.as_posix()}")
         z.writestr("lines.json", json.dumps(lines, ensure_ascii=False))
         z.writestr("voices.json", json.dumps(voices, ensure_ascii=False))
-        z.writestr("props.json", json.dumps({"storyboard": sb, "audio": None}, ensure_ascii=False))
     return buf.getvalue()
 
 
@@ -67,9 +65,9 @@ def run_kernel(code: str, cfg: dict, tag: str, gpu: bool) -> Path | None:
             except RuntimeError as e:
                 log.warning("%s", e)
                 continue
-            if (dest / "daily.mp4").exists():
+            if (dest / "audio.json").exists():
                 return dest
-            log.warning("kernel %s ended as %s without a video; report: %s", kid, st,
+            log.warning("kernel %s ended as %s without a voice-over; report: %s", kid, st,
                         (dest / "report.json").read_text(encoding="utf-8")[:500] if (dest / "report.json").exists() else "none")
         else:
             kaggle_kernels.delete(kid)
@@ -101,20 +99,45 @@ def publish_release(session: str, mp4: Path, notes: str, keep_days: int) -> str 
     return url
 
 
-def write_index(session: str, sb: dict, report: dict | None, url: str | None, narration: dict | None) -> None:
+def publish_youtube(session: str, sb: dict, folder: Path, speech_ok: bool, cfg: dict, reupload: bool = False) -> dict:
+    """{"url", ...} or {"note": why there is no upload}. Never raises: the release and the email go out regardless."""
+    yt, day = cfg.get("youtube") or {}, REPORTS / session / "video"
+    before = youtube.saved(day)
+    if not yt.get("enabled"):
+        return {"note": "未啟用"}
+    if before and not reupload:
+        return {**before, "note": "這一天已經上傳過，沿用原本的影片"}
+    if not youtube.configured():
+        return {"note": "還沒有設定 YouTube 授權（docs/YOUTUBE_SETUP.md）"}
+    if not speech_ok and not yt.get("upload_without_speech"):
+        return {"note": "這支影片的旁白不完整，沒有上傳"}
+    audio = folder / "audio.json"
+    marks = chapters(sb, json.loads(audio.read_text(encoding="utf-8")) if audio.exists() else None)
+    try:
+        info = youtube.upload(folder / "daily.mp4", youtube.metadata(sb, marks, yt), folder / "thumbnail.jpg")
+    except Exception as e:
+        log.warning("youtube upload failed: %s", e)
+        return {"note": f"上傳失敗：{e}"}
+    youtube.save(day, info)     # committed with the storyboard, so a rerun does not upload twice
+    log.info("youtube: %s (%s)", info["url"], info["privacy"])
+    return info
+
+
+def write_index(session: str, sb: dict, report: dict, url: str | None, narration: dict | None, yt: dict) -> None:
     d = REPORTS / session / "video"
     d.mkdir(parents=True, exist_ok=True)
     src = {r["scene"]: r["source"] for r in (narration or {}).get("reports", [])}
-    parts = [f"# 每日影片 {session}", "", f"- 影片：{url or '（未發佈）'}",
+    parts = [f"# 每日影片 {session}", "", f"- 標題：{sb['headline']}", f"- YouTube：{yt.get('url') or '—'}"
+             + (f"（{yt['note']}）" if yt.get("note") else ""), f"- 影片檔：{url or '（未發佈）'}",
              f"- 值得做的原因：{'、'.join(sb['significant']['reasons']) or '手動指定'}",
              "- 旁白：" + ("、".join(f"{k}={v}" for k, v in src.items()) or "範本"),
-             f"- 語音檢查：{json.dumps(report, ensure_ascii=False) if report else '無語音'}",
+             f"- 語音檢查：{json.dumps(report, ensure_ascii=False) if 'speech_ok' in report else '無語音'}",
              "", "旁白為 AI 合成語音；僅供研究與紙上交易，不構成投資建議。"]
     (d / "index.md").write_text("\n".join(parts) + "\n", encoding="utf-8")
 
 
 def run(session: str, force: bool = False, speech: bool = True, use_narration: bool = True,
-        send_email: bool = True, renarrate: bool = False) -> dict:
+        send_email: bool = True, renarrate: bool = False, reupload: bool = False) -> dict:
     cfg = load_config("video")
     result = {"session": session, "status": "skipped"}
     if not cfg["enabled"]:
@@ -130,8 +153,9 @@ def run(session: str, force: bool = False, speech: bool = True, use_narration: b
 
     narration = None
     done_before = out / "storyboard.json"
-    if use_narration and not renarrate and done_before.exists() and json.loads(done_before.read_text(encoding="utf-8")).get("narration"):
-        sb = json.loads(done_before.read_text(encoding="utf-8"))   # keep yesterday's paid-for narration on a rerun
+    old = json.loads(done_before.read_text(encoding="utf-8")) if done_before.exists() else {}
+    if use_narration and not renarrate and old.get("narration") and old.get("version") == sbmod.VERSION:
+        sb = old   # keep the paid-for narration on a rerun
         narration = sb["narration"]
         log.info("reusing the existing narrated storyboard")
     elif use_narration:
@@ -145,30 +169,42 @@ def run(session: str, force: bool = False, speech: bool = True, use_narration: b
     (out / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False, indent=1), encoding="utf-8")
 
     lines = build_lines(sb)
-    video_dir = ROOT / "video"
-    pl = base64.b64encode(payload(sb, lines, cfg["voices"], video_dir)).decode()
-    code = KERNEL.read_text(encoding="utf-8").replace('"__PAYLOAD__"', f'"{pl}"')
-    folder = run_kernel(code.replace('"__RENDER__" == "1"', "True").replace('"__SPEECH__" == "1"', str(speech)),
-                        cfg, "gpu" if speech else "cpu", gpu=speech)
-    if folder is None and speech:   # no GPU anywhere: a silent video is better than none
-        folder = run_kernel(code.replace('"__RENDER__" == "1"', "True").replace('"__SPEECH__" == "1"', "False"),
-                            cfg, "silent", gpu=False)
-        result["silent"] = True
-    if folder is None:
+    voice = None
+    if speech:
+        pl = base64.b64encode(payload(lines, cfg["voices"])).decode()
+        code = KERNEL.read_text(encoding="utf-8").replace('"__PAYLOAD__"', f'"{pl}"')
+        # when the GPU queue does not move, a CPU kernel makes the same voices more slowly
+        voice = run_kernel(code, cfg, "gpu", gpu=True) or run_kernel(code, cfg, "voice", gpu=False)
+        result["silent"] = voice is None     # a silent video is better than none
+    folder = CACHE / "video_out" / session
+    shutil.rmtree(folder, ignore_errors=True)
+    try:
+        stages = render(sb, voice, folder, ROOT / "video", cfg["render"]["timeout_minutes"])
+    except Exception as e:
+        log.error("render failed: %s", e)
         result["status"] = "failed"
         return result
 
-    report = json.loads((folder / "report.json").read_text(encoding="utf-8")) if (folder / "report.json").exists() else None
+    report = {}
+    if voice is not None:
+        shutil.copy(voice / "audio.json", folder / "audio.json")     # chapter marks need the clip lengths
+        if (voice / "report.json").exists():
+            report = json.loads((voice / "report.json").read_text(encoding="utf-8"))
+    report.setdefault("stages", {}).update(stages)
     mp4 = folder / "daily.mp4"
     notes = (f"{session} 每日影片。旁白為 AI 合成語音；僅供研究與紙上交易，不構成投資建議。\n\n"
              f"值得做的原因：{'、'.join(sb['significant']['reasons']) or '手動指定'}")
     url = publish_release(session, mp4, notes, cfg["release"]["keep_days"])
-    write_index(session, sb, report, url, narration)
-    result.update(status="done", url=url, report=report)
+    yt = publish_youtube(session, sb, folder, bool(report.get("speech_ok")), cfg, reupload)
+    write_index(session, sb, report, url, narration, yt)
+    result.update(status="done", url=url, youtube=yt.get("url"), report=report)
     if send_email:
         from rags2riches.notify.email import send_markdown
         send_markdown(f"[Rags2Riches] 今日影片 {session}",
-                      f"# 今日影片 {session}\n\n{('[觀看／下載影片](' + url + ')') if url else '影片已產生，但 Release 發佈失敗，請查看 Actions 紀錄。'}\n\n"
+                      f"# {sb['headline']}\n\n"
+                      + (f"[在 YouTube 觀看]({yt['url']})\n\n" if yt.get("url") else "")
+                      + (f"YouTube：{yt['note']}\n\n" if yt.get("note") else "")
+                      + (f"[下載影片檔]({url})\n\n" if url else "影片檔的 Release 發佈失敗，請查看 Actions 紀錄。\n\n") +
                       f"值得做的原因：{'、'.join(sb['significant']['reasons']) or '手動指定'}\n\n"
                       "旁白為 AI 合成語音；僅供研究與紙上交易，不構成投資建議。")
     return result

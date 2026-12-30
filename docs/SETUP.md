@@ -10,6 +10,7 @@ repo → **Settings → Secrets and variables → Actions → New repository sec
 | `SMTP_USERNAME`、`SMTP_PASSWORD`、`MAIL_TO` | ✅ | Email。密碼用 Gmail 應用程式密碼 |
 | `GEMINI_API_KEY` | 選用 | LLM 退回鏈第 2 層（Google AI Studio 免費 key） |
 | `FINNHUB_API_KEY` | 選用 | 個股新聞來源（沒有時改用 Google News RSS） |
+| `YOUTUBE_CLIENT_ID`、`YOUTUBE_CLIENT_SECRET`、`YOUTUBE_REFRESH_TOKEN` | 選用 | 自動上傳影片到 YouTube，由授權程式寫入（見 [YOUTUBE_SETUP.md](YOUTUBE_SETUP.md)） |
 | `COLAB_CLI_CONFIG` | 選用 | LLM 退回鏈最後一層：免費 Colab T4（見下方） |
 
 ## 排程

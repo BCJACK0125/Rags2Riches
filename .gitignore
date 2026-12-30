@@ -13,6 +13,7 @@ venv/
 .env.*
 kaggle.json
 *.pem
+client_secret*.json
 
 # OS / editor
 .DS_Store

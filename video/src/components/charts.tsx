@@ -1,83 +1,35 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
-import { C } from "../theme";
+import { C, money, pct } from "../theme";
 
-/** Horizontal bar: grows to `value / max` once `since >= 0`. */
-export const HBar: React.FC<{
-  label: string; value: number; max: number; text: string; color: string; since: number; width: number; height?: number;
-}> = ({ label, value, max, text, color, since, width, height = 40 }) => {
-  const grow = interpolate(since, [0, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const labelW = 250, textW = 140;
-  const barW = Math.max(0, width - labelW - textW - 20);
-  return (
-    <div style={{ display: "flex", alignItems: "center", height, width, opacity: grow }}>
-      <div style={{ width: labelW, fontSize: 28, color: C.text, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{label}</div>
-      <div style={{ width: barW, height: height * 0.55, background: `${C.line}88`, borderRadius: 8, overflow: "hidden" }}>
-        <div style={{ width: `${Math.min(1, Math.abs(value) / (max || 1)) * 100 * grow}%`, height: "100%", background: color, borderRadius: 8 }} />
-      </div>
-      <div style={{ width: textW, textAlign: "right", fontSize: 28, fontWeight: 700, color }}>{text}</div>
-    </div>
-  );
-};
-
-/** Ring chart of {label, value, color} slices (values sum to ≤ 1). */
-export const Donut: React.FC<{ slices: { label: string; value: number; color: string }[]; size: number; center?: React.ReactNode; since: number }> = ({
-  slices, size, center, since,
-}) => {
-  const r = size * 0.38, sw = size * 0.16, cx = size / 2, circ = 2 * Math.PI * r;
-  const grow = interpolate(since, [0, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  let acc = 0;
-  return (
-    <div style={{ position: "relative", width: size, height: size }}>
-      <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
-        <circle cx={cx} cy={cx} r={r} fill="none" stroke={`${C.line}88`} strokeWidth={sw} />
-        {slices.map((s, i) => {
-          const len = s.value * circ * grow;
-          const el = (
-            <circle key={i} cx={cx} cy={cx} r={r} fill="none" stroke={s.color} strokeWidth={sw}
-              strokeDasharray={`${Math.max(0, len - 3)} ${circ}`} strokeDashoffset={-acc * circ * grow} />
-          );
-          acc += s.value;
-          return el;
-        })}
-      </svg>
-      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center" }}>{center}</div>
-    </div>
-  );
-};
-
-/** Several series rebased to 100 at the first point; line draws left to right. */
-export const MultiLine: React.FC<{
-  series: { label: string; values: number[]; color: string }[]; width: number; height: number; drawBy?: number;
-}> = ({ series, width, height, drawBy = 60 }) => {
-  const frame = useCurrentFrame();
-  const rebased = series.map((s) => ({ ...s, values: s.values.map((v) => (v / s.values[0]) * 100) })).filter((s) => s.values.length > 1);
-  if (!rebased.length) return null;
-  const all = rebased.flatMap((s) => s.values);
+/** Lines on one scale (rebased to 0% at the start), labelled at their ends. `grow` 0 → 1 draws them. */
+export const Lines: React.FC<{
+  series: { label: string; values: number[]; color: string; width?: number }[]; width: number; height: number; grow: number; padR?: number;
+}> = ({ series, width, height, grow, padR = 250 }) => {
+  const rows = series.filter((s) => s.values.length > 1).map((s) => ({ ...s, values: s.values.map((v) => v / s.values[0] - 1) }));
+  if (!rows.length) return null;
+  const all = rows.flatMap((s) => s.values).concat(0);
   const lo = Math.min(...all), hi = Math.max(...all), span = hi - lo || 1;
-  const padL = 20, padR = 230, padT = 30, padB = 20;
-  const n = Math.max(...rebased.map((s) => s.values.length));
-  const x = (i: number) => padL + (i / (n - 1)) * (width - padL - padR);
-  const y = (v: number) => padT + (1 - (v - lo) / span) * (height - padT - padB);
-  const shown = Math.max(2, Math.round(interpolate(frame, [0, drawBy], [2, n], { extrapolateRight: "clamp" })));
+  const top = 24, bottom = 24;
+  const y = (v: number) => top + (1 - (v - lo) / span) * (height - top - bottom);
+  // labels keep 40px between each other, in the order of the values, and stay inside the picture
+  const ends = rows.map((s, i) => ({ i, y: y(s.values[s.values.length - 1]) })).sort((a, b) => a.y - b.y);
+  ends.forEach((e, k) => { if (k) e.y = Math.max(e.y, ends[k - 1].y + 40); });
+  const over = Math.max(0, ends[ends.length - 1].y - (height - 14));
+  const labelY = Object.fromEntries(ends.map((e) => [e.i, e.y - over]));
   return (
-    <svg width={width} height={height}>
-      <line x1={padL} x2={width - padR} y1={y(100)} y2={y(100)} stroke={C.line} strokeDasharray="8 8" strokeWidth={2} />
-      {rebased.map((s, si) => {
-        const vals = s.values.slice(0, shown);
-        const last = vals[vals.length - 1];
-        // keep end labels apart: push a label down when an earlier series ends within 34px of it
-        let ly = y(last);
-        rebased.slice(0, si).forEach((o) => {
-          const oy = y(o.values[Math.min(shown, o.values.length) - 1]);
-          if (Math.abs(oy - ly) < 34) ly = oy + 34;
-        });
+    <svg width={width} height={height} style={{ overflow: "visible" }}>
+      <line x1={0} x2={width - padR} y1={y(0)} y2={y(0)} stroke={C.line} strokeWidth={2} strokeDasharray="4 8" />
+      {rows.map((s, i) => {
+        const x = (k: number) => (k / (s.values.length - 1)) * (width - padR);
+        const n = Math.max(2, Math.ceil(grow * s.values.length));
+        const vals = s.values.slice(0, n);
         return (
           <g key={s.label}>
-            <polyline points={vals.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke={s.color} strokeWidth={5} strokeLinejoin="round" />
-            <circle cx={x(vals.length - 1)} cy={y(last)} r={8} fill={s.color} />
-            <text x={x(n - 1) + 16} y={ly + 9} fill={s.color} fontSize={28} fontWeight={800}>
-              {s.label} {(last - 100 >= 0 ? "+" : "") + (last - 100).toFixed(1)}%
+            <polyline points={vals.map((v, k) => `${x(k)},${y(v)}`).join(" ")} fill="none" stroke={s.color} strokeWidth={s.width ?? 5}
+              strokeLinejoin="round" strokeLinecap="round" />
+            <circle cx={x(n - 1)} cy={y(vals[n - 1])} r={8} fill={s.color} />
+            <text x={width - padR + 24} y={labelY[i] + 11} fill={s.color} fontSize={32} fontWeight={700} opacity={Math.max(0, grow * 4 - 3)}>
+              {s.label} {pct(s.values[s.values.length - 1], true)}
             </text>
           </g>
         );
@@ -85,3 +37,81 @@ export const MultiLine: React.FC<{
     </svg>
   );
 };
+
+/** One price series with a soft area under it. */
+export const Price: React.FC<{ values: number[]; width: number; height: number; grow: number; color: string }> = ({ values, width, height, grow, color }) => {
+  if (values.length < 2) return null;
+  const padR = 130, lo = Math.min(...values), hi = Math.max(...values), span = hi - lo || 1;
+  const x = (k: number) => (k / (values.length - 1)) * (width - padR);
+  const y = (v: number) => 30 + (1 - (v - lo) / span) * (height - 80);
+  const n = Math.max(2, Math.ceil(grow * values.length));
+  const pts = values.slice(0, n).map((v, k) => `${x(k)},${y(v)}`).join(" ");
+  return (
+    <svg width={width} height={height} style={{ overflow: "visible" }}>
+      <defs>
+        <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor={color} stopOpacity={0.28} />
+          <stop offset="1" stopColor={color} stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      <polygon points={`0,${height} ${pts} ${x(n - 1)},${height}`} fill="url(#area)" />
+      <polyline points={pts} fill="none" stroke={color} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={x(n - 1)} cy={y(values[n - 1])} r={9} fill={color} />
+      <text x={x(n - 1) + 22} y={y(values[n - 1]) + 12} fill={C.text} fontSize={36} fontWeight={700}>{money(values[n - 1])}</text>
+    </svg>
+  );
+};
+
+/** Stop – price – target on one line: how much can be lost and won from here. */
+export const Ladder: React.FC<{ stop: number | null; price: number; target: number | null; width: number; grow: number }> = ({ stop, price, target, width, grow }) => {
+  const pts = [stop, price, target].filter((v): v is number => v != null);
+  const lo = Math.min(...pts), hi = Math.max(...pts), span = hi - lo || 1;
+  const inset = 90;
+  // keep the three labels at least 210px apart even when the price sits next to a level
+  const raw = (v: number) => inset + ((v - lo) / span) * (width - inset * 2);
+  const inner = pts.length === 3 && price > lo && price < hi;
+  const px = inner ? Math.min(width - inset - 210, Math.max(inset + 210, raw(price))) : raw(price);
+  const mark = (at: number, value: number, label: string, color: string) => (
+    <g key={label}>
+      <circle cx={at} cy={90} r={13} fill={color} />
+      <text x={at} y={48} textAnchor="middle" fill={color} fontSize={44} fontWeight={700}>{money(value)}</text>
+      <text x={at} y={142} textAnchor="middle" fill={C.muted} fontSize={28}>{label}</text>
+    </g>
+  );
+  const seg = (a: number, b: number, color: string) => <line x1={a} x2={a + (b - a) * grow} y1={90} y2={90} stroke={color} strokeWidth={10} strokeLinecap="round" />;
+  return (
+    <svg width={width} height={160} style={{ overflow: "visible" }}>
+      {stop != null && seg(px, raw(stop), C.down)}
+      {target != null && seg(px, raw(target), C.up)}
+      {stop != null && mark(raw(stop), stop, "停損", C.down)}
+      {target != null && mark(raw(target), target, "目標", C.up)}
+      {mark(px, price, "現價", C.text)}
+    </svg>
+  );
+};
+
+/** Bars to the left and right of a shared zero line. */
+export const Diverging: React.FC<{ label: string; value: number; max: number; grow: number; width: number; height: number; strong?: boolean }> = ({
+  label, value, max, grow, width, height, strong,
+}) => {
+  const labelW = 180, valueW = 130, half = (width - labelW - valueW) / 2;
+  const len = (Math.abs(value) / (max || 1)) * half * grow;
+  const color = value >= 0 ? C.up : C.down;
+  return (
+    <div style={{ position: "relative", height, width, fontSize: 28, lineHeight: `${height}px`, whiteSpace: "nowrap" }}>
+      <span style={{ color: strong ? C.text : C.muted, fontWeight: strong ? 700 : 400 }}>{label}</span>
+      <div style={{ position: "absolute", left: labelW + half, top: 0, width: 2, height, background: C.line }} />
+      <div style={{ position: "absolute", top: height * 0.25, height: height * 0.5, borderRadius: 3, background: color, opacity: strong ? 1 : 0.55,
+        left: labelW + half + (value >= 0 ? 2 : -len), width: len }} />
+      <span style={{ position: "absolute", right: 0, color, fontWeight: strong ? 700 : 500, fontVariantNumeric: "tabular-nums", opacity: grow }}>{pct(value, true)}</span>
+    </div>
+  );
+};
+
+/** Invested part and cash as one bar. */
+export const Split: React.FC<{ value: number; width: number; height: number; ghost?: number }> = ({ value, width, height, ghost }) => (
+  <div style={{ position: "relative", width, height, borderRadius: height / 2, background: C.line, overflow: "hidden" }}>
+    <div style={{ width: `${value * 100}%`, height: "100%", background: C.gold }} />
+    {ghost != null && <div style={{ position: "absolute", left: `calc(${ghost * 100}% - 2px)`, top: 0, width: 4, height, background: C.bg }} />}
+  </div>
+);
