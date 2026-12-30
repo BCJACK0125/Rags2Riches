@@ -16,7 +16,7 @@ import pandas as pd
 from rags2riches.data.universe import load_universe
 from rags2riches.paths import REPORTS, ROOT, load_config
 
-VERSION = 2
+VERSION = 3
 FOCUS = 2   # stocks that get the full debate; the others are on the board
 RATING_ZH = {"buy": "買進", "hold": "持有觀望", "sell": "賣出", "avoid": "避開"}
 AGREE_ZH = {"agree": "一致", "partial": "部分分歧", "conflict": "意見相反"}
@@ -226,12 +226,32 @@ def order_reason(text: str) -> str:
     return re.sub(r"[，、；](?:維持|依)[^，、；]*$", "", clause(re.sub(r"[，；]維持\d[\d.]*%", "", text), 34))
 
 
-def orders(ai: dict) -> list[dict]:
-    out = [{"ticker": x["ticker"], "from": x.get("from") or 0.0, "to": x.get("to") or 0.0, "reason": order_reason(x.get("reason", ""))}
-           for x in ai.get("pending") or []]
-    for x in out:
-        x["side"] = "buy" if x["to"] > x["from"] else "sell"
+def orders(ai: dict, cio: dict | None = None, draft: dict | None = None) -> list[dict]:
+    """Tomorrow's orders. `rule` marks an exit by the fund's own stop/target rule, which overrides the CIO;
+    `wanted` is the weight the CIO had set for it, so the video can say why the two differ."""
+    want = {x["ticker"]: x.get("weight") or 0.0 for x in (cio or {}).get("target_portfolio") or []}
+    first = {x["ticker"]: x.get("reason") or "" for x in (draft or {}).get("target_portfolio") or []}
+    out = []
+    for x in ai.get("pending") or []:
+        t, a, b, why = x["ticker"], x.get("from") or 0.0, x.get("to") or 0.0, x.get("reason") or ""
+        if why.startswith("維持原部位") and abs(b - a) >= 0.005:   # unchanged from the draft, but not from today's holding
+            why = first.get(t) or why
+        o = {"ticker": t, "from": a, "to": b, "reason": order_reason(why), "side": "buy" if b > a else "sell"}
+        rule = "目標價" if why.startswith("達到目標價") else "停損價" if why.startswith("停損觸發") else None
+        if rule:
+            o.update(rule=rule, wanted=want.get(t, 0.0), reason=f"收盤觸及先前設定的{rule}，依規則全數賣出")
+        out.append(o)
     return sorted(out, key=lambda x: -abs(x["to"] - x["from"]))
+
+
+def rule_note(todo: list[dict]) -> str:
+    """Why an order differs from what the CIO and the committee just said; '' when nothing was overridden."""
+    parts = []
+    for rule in ("目標價", "停損價"):
+        ts = [x["ticker"] for x in todo if x.get("rule") == rule and x["wanted"] > 0.0005]
+        if ts:
+            parts.append(f"{'和'.join(ts)}碰到先前設定的{rule}，依規則全數賣出")
+    return "；".join(parts) + "，不執行投資長的配置" if parts else ""
 
 
 def _md(day: str) -> str:
@@ -263,7 +283,8 @@ def build(session: str) -> dict:
     sig = significance(session, llm, funds, market, events)
     scenes = []
     perf = _finite(ai.get("perf") or {})
-    todo = orders(ai)
+    todo = orders(ai, cio, llm.get("cio_draft"))
+    note_rule = rule_note(todo)
     target = {x["ticker"]: x.get("weight") or 0.0 for x in cio.get("target_portfolio") or []}
     now = 1 - (ai["cash_weight"] if ai.get("cash_weight") is not None else 1.0)
     # what the portfolio looks like once tomorrow's orders are filled
@@ -349,7 +370,8 @@ def build(session: str) -> dict:
         so, ord_ = v.get("second_opinion"), next((x for x in todo if x["ticker"] == t), None)
         cat = next((c for c in v.get("catalysts") or [] if str(c.get("date", "")) > session and len(str(c["date"])) == 10), None)
         w0, w1 = weights.get(t, 0.0), ord_["to"] if ord_ else weights.get(t, 0.0)
-        action = (f"部位從{_pct(w0)}調到{_pct(w1)}" if ord_ else f"部位維持{_pct(w0)}" if w0 else "這次沒有買進")
+        ruled = f"投資長原本配置{_pct(ord_['wanted'])}，但{ord_['reason']}" if ord_ and ord_.get("rule") and ord_["wanted"] > 0.0005 else None
+        action = (ruled if ruled else f"部位從{_pct(w0)}調到{_pct(w1)}" if ord_ else f"部位維持{_pct(w0)}" if w0 else "這次沒有買進")
         lines.append({"speaker": "host", "cue": "action",
                       "text": (f"風控上限{_pct(r.get('max_weight'))}，{action}。" if r.get("approved") else f"風控沒有核准，{action}。")})
         scenes.append({
@@ -363,7 +385,7 @@ def build(session: str) -> dict:
                        "horizon_days": v.get("horizon_days"), "thesis": clause(v.get("thesis", ""), 60),
                        "second": {"rating": so.get("rating"), "agreement": v.get("agreement")} if so else None,
                        "risk": {"approved": r.get("approved"), "max_weight": r.get("max_weight")},
-                       "weight": {"from": w0, "to": w1},
+                       "weight": {"from": w0, "to": w1}, "rule_note": ruled,
                        "catalyst": {"date": cat["date"], "event": clause(cat.get("event", ""), 24)} if cat else None},
             "lines": lines})
 
@@ -403,22 +425,24 @@ def build(session: str) -> dict:
             "id": "committee", "type": "committee", "chapter": "風險委員會",
             "headline": f"委員會質疑後，改了 {len(changes)} 處" if changes else "委員會質疑後，維持原案",
             "visual": {"diag": {k: diag.get(k) for k in ("n_positions", "weighted_beta", "cash", "avg_pairwise_corr")},
-                       "voices": [{"key": k, "label": lab} for k, lab in voices], "changes": changes},
+                       "voices": [{"key": k, "label": lab} for k, lab in voices], "changes": changes, "rule_note": note_rule or None},
             "lines": [{"speaker": "host", "cue": "intro", "text": f"投資長的初稿有{diag['n_positions']}檔、現金{_pct(diag['cash'], digits=0)}，"
                                                                    f"先交給風險委員會挑戰。"}]
                      + [{"speaker": "host", "cue": k, "text": f"{lab}：{opinion(rv['reviews'][k])}。"} for k, lab in voices]
                      + [{"speaker": "host", "cue": "change",
-                         "text": f"最後{big['ticker']}從{_pct(big['from'])}改成{_pct(big['to'])}。" if big else "投資長聽完之後，維持原案。"}]})
+                         "text": f"最後{big['ticker']}從{_pct(big['from'])}改成{_pct(big['to'])}。" if big else "投資長聽完之後，維持原案。"}]
+                     + ([{"speaker": "host", "cue": "override", "text": f"不過{note_rule}。"}] if note_rule else [])})
 
     # 6. CIO decision -------------------------------------------------------------------------
     scenes.append({
         "id": "decision", "type": "decision", "chapter": "投資決策", "headline": headline,
-        "visual": {"orders": todo[:6], "n_orders": len(todo), "from": now, "to": after,
+        "visual": {"orders": todo[:6], "n_orders": len(todo), "from": now, "to": after, "rule_note": note_rule or None,
                    "mix": sorted(({"ticker": t, "weight": next((o["to"] for o in todo if o["ticker"] == t), weights.get(t, 0.0))}
                                   for t in held | {o["ticker"] for o in todo}), key=lambda x: -x["weight"])},
         "lines": [{"speaker": "cio", "cue": "orders",
-                   "text": (f"明天開盤調整{len(todo)}筆，" + "，".join(f"{x['ticker']}{'加碼' if x['side'] == 'buy' else '減碼'}到{_pct(x['to'])}"
+                   "text": (f"明天開盤調整{len(todo)}筆，" + "，".join(f"{x['ticker']}{'加碼' if x['side'] == 'buy' else '減碼'}到{_pct(x['to'])}" if x["to"] else f"{x['ticker']}全數賣出"
                                                                      for x in todo[:2]) + "。") if todo else "明天開盤不下單，維持現有部位。"},
+                  *([{"speaker": "cio", "cue": "override", "text": f"{note_rule}。"}] if note_rule else []),
                   {"speaker": "cio", "cue": "mix", "text": f"調整之後，持股大約{_pct(after, digits=0)}，現金{_pct(1 - after, digits=0)}。"}]})
 
     # 7. what would change the plan -------------------------------------------------------------

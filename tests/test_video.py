@@ -22,6 +22,24 @@ class Storyboard(unittest.TestCase):
                                              {"ticker": "MSI", "from": 0.03, "to": 0.015, "reason": ""}]})
         self.assertEqual([(x["ticker"], x["side"]) for x in got], [("SPY", "buy"), ("MSI", "sell")])
 
+    def test_rule_exit_explains_why_it_overrides_the_cio(self):
+        ai = {"pending": [{"ticker": "OKTA", "from": 0.015, "to": 0.0, "reason": "達到目標價（收盤 242.50 ≥ 238.00）"},
+                          {"ticker": "PANW", "from": 0.01, "to": 0.025, "reason": "維持原部位；意見兩極"}]}
+        cio = {"target_portfolio": [{"ticker": "OKTA", "weight": 0.04}, {"ticker": "PANW", "weight": 0.025}]}
+        got = {x["ticker"]: x for x in storyboard.orders(ai, cio, {"target_portfolio": [{"ticker": "PANW", "reason": "資安需求穩定，適度加碼"}]})}
+        self.assertEqual((got["OKTA"]["rule"], got["OKTA"]["wanted"]), ("目標價", 0.04))
+        self.assertNotIn("維持", got["PANW"]["reason"])
+        self.assertIn("OKTA碰到先前設定的目標價", storyboard.rule_note(list(got.values())))
+        self.assertEqual(storyboard.rule_note([got["PANW"]]), "")
+
+    def test_empty_reply_is_tried_again(self):
+        scene = FIXTURE["scenes"][1]
+        good = {"headline": "大盤反彈，利率是壓力", "lines": [{k: ln[k] for k in ("speaker", "cue", "text")} for ln in scene["lines"]]}
+        with mock.patch.object(narrate, "_ask", side_effect=[narrate.LLMUnavailable("empty reply"), good]) as ask, \
+                mock.patch.object(narrate, "validate", return_value=[]):
+            self.assertEqual(narrate.narrate_scene(None, "2026-12-28", scene)[1]["source"], "llm")
+            self.assertEqual(ask.call_count, 2)
+
     def test_hold_shows_the_doubt_not_the_praise(self):
         thesis = "基本面強勁，但股價已逼近高點，風險不對稱"
         self.assertEqual(storyboard.reason(thesis, "hold", 26), "股價已逼近高點，風險不對稱")

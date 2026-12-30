@@ -46,6 +46,7 @@ STYLE = """你是一個每天更新的美股研究影片的編劇，要把「素
 事實規則（程式會逐項檢查，違反就要整段重寫）
 - 只能使用素材裡出現過的事實、數字與英文詞，不得新增、不得推測素材沒說的事。
 - 部位比例、現金比例以「畫面資料」裡的數字為準。
+- 畫面資料有 rule_note 時，那才是實際會執行的動作：必須說清楚投資長原本想怎麼做、為什麼規則改成賣出；標題不得把那檔說成加碼。
 - 不給投資建議：不說「建議買進／賣出」，改說「研究結論是…」。禁用「保證、穩賺、必漲、必跌」。
 - 這是紙上交易實驗，不是真實資金。
 
@@ -60,8 +61,8 @@ SCENE_HINT = {
                "bull：多方 1 到 2 句；bear：空方 1 到 2 句，回應多方；verdict：研究主管宣布評等，說出是哪個論點決定了結果；"
                "action：風控之後，組合實際怎麼做。"),
     "others": "其餘標的。board：整體傾向與共同原因，不逐檔念；有 fired 才說哪幾檔觸發觀察條件，觸發的原因只能照 trigger 欄位說。",
-    "committee": "風險委員會。intro：初稿長什麼樣；aggressive、conservative、neutral：各一句，用該委員的立場轉述最尖銳的批評；change：最後改了什麼、沒採納什麼、為什麼。",
-    "decision": "投資決策。CIO 用第一人稱。orders：明天開盤調整什麼、為什麼；mix：調整後的持股與現金，以及留這麼多現金或曝險的理由。",
+    "committee": "風險委員會。intro：初稿長什麼樣；aggressive、conservative、neutral：各一句，用該委員的立場轉述最尖銳的批評；change：最後改了什麼、沒採納什麼、為什麼；override（有才寫）：哪幾檔其實會因為基金規則賣出，不照這個配置。",
+    "decision": "投資決策。CIO 用第一人稱。orders：明天開盤調整什麼、為什麼；override（有才寫）：哪幾檔是碰到目標價或停損價、依規則賣出；mix：調整後的持股與現金，以及留這麼多現金或曝險的理由。",
     "watch": "什麼會改變計畫。rules：把「如果…就…」說成白話；dates：下一個要留意的日期與原因。",
     "performance": "成績單，誠實面對好壞。nav：AI 基金和 SPY 的比較；record：到期預測的命中率代表什麼。成立不到半年時，要說樣本還少。",
 }
@@ -184,7 +185,7 @@ def narrate_scene(llm: LLMClient, session: str, scene: dict, retries: int = 2) -
             new = _ask(llm, session, scene, feedback)
         except (LLMUnavailable, ValueError, json.JSONDecodeError) as e:
             errs = [f"LLM 失敗：{e}"]
-            if isinstance(e, LLMUnavailable):
+            if isinstance(e, LLMUnavailable) and "empty reply" not in str(e):   # an empty reply is worth another try
                 break
             feedback = "輸出必須是單一 JSON 物件。"
             continue
