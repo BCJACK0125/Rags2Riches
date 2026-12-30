@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "date": "2026-12-29",
  "significant": {
   "flag": true,
@@ -10,13 +10,13 @@
    "13 筆預測到期"
   ]
  },
- "headline": "利率逼近警戒，小幅加碼留足現金",
+ "headline": "加碼至38%，利率逼近5.2%是關鍵",
  "scenes": [
   {
    "id": "open",
    "type": "open",
    "chapter": "今日重點",
-   "headline": "利率逼近警戒，小幅加碼留足現金",
+   "headline": "加碼至38%，利率逼近5.2%是關鍵",
    "visual": {
     "date": "2026-12-29",
     "mood": "中性",
@@ -45,20 +45,20 @@
     {
      "speaker": "host",
      "cue": "hook",
-     "text": "12月29日，研究結論是小幅加碼到38%，現金留62%。",
-     "subtitle": "12月29日，研究結論是小幅加碼到38%，現金留62%。"
+     "text": "12月29日，投資長決定加碼到38%，現金留62%。",
+     "subtitle": "12月29日，投資長決定加碼到38%，現金留62%。"
     },
     {
      "speaker": "host",
      "cue": "numbers",
-     "text": "5筆調整中，VLO從0%拉到4%，看中低波動的能源修復動能。",
-     "subtitle": "5筆調整中，VLO從0%拉到4%，看中低波動的能源修復動能。"
+     "text": "最大一筆是VLO，從0%加到4%，看中低波動能源的反彈動能。",
+     "subtitle": "最大一筆是VLO，從0%加到4%，看中低波動能源的反彈動能。"
     },
     {
      "speaker": "host",
      "cue": "agenda",
-     "text": "等一下帶你看Palo Alto Networks和Okta的多空辯論。",
-     "subtitle": "等一下帶你看Palo Alto Networks和Okta的多空辯論。"
+     "text": "等一下看Palo Alto Networks和Okta的多空交鋒。",
+     "subtitle": "等一下看Palo Alto Networks和Okta的多空交鋒。"
     }
    ]
   },
@@ -66,7 +66,7 @@
    "id": "market",
    "type": "market",
    "chapter": "市場環境",
-   "headline": "大盤多空分歧，殖利率逼近5.2%警戒線",
+   "headline": "大盤走勢分歧，利率逼近警戒成壓力",
    "visual": {
     "spy": [
      772.31,
@@ -291,50 +291,44 @@
     {
      "speaker": "host",
      "cue": "index",
-     "text": "大盤最近五天，SPY小漲0.7%，QQQ下跌0.5%",
-     "subtitle": "大盤最近五天，SPY小漲0.7%，QQQ下跌0.5%"
-    },
-    {
-     "speaker": "host",
-     "cue": "index",
-     "text": "SPY勉強守住200日均線，但QQQ已經跌破",
-     "subtitle": "SPY勉強守住200日均線，但QQQ已經跌破"
+     "text": "SPY近五日漲0.7%，但QQQ跌0.5%，大盤走勢開始分歧。",
+     "subtitle": "SPY近五日漲0.7%，但QQQ跌0.5%，大盤走勢開始分歧。"
     },
     {
      "speaker": "host",
      "cue": "risk",
-     "text": "VIX只有15.6，處在半年低點，市場還沒有認真計價風險",
-     "subtitle": "VIX只有15.6，處在半年低點，市場還沒有認真計價風險"
+     "text": "VIX只有15.6，顯示市場還沒感到恐慌。",
+     "subtitle": "VIX只有15.6，顯示市場還沒感到恐慌。"
     },
     {
      "speaker": "host",
      "cue": "risk",
-     "text": "十年期公債殖利率衝上5.06%，愈來愈逼近5.2%的警戒線",
-     "subtitle": "十年期公債殖利率衝上5.06%，愈來愈逼近5.2%的警戒線"
+     "text": "但十年期公債殖利率衝上5.06%，逼近5.2%的關鍵警戒線。",
+     "subtitle": "但十年期公債殖利率衝上5.06%，逼近5.2%的關鍵警戒線。"
     },
     {
      "speaker": "host",
      "cue": "sectors",
-     "text": "近一個月通訊服務最強，漲了7%",
-     "subtitle": "近一個月通訊服務最強，漲了7%"
+     "text": "近一個月通訊服務領漲，漲了7%。",
+     "subtitle": "近一個月通訊服務領漲，漲了7%。"
     },
     {
      "speaker": "host",
      "cue": "sectors",
-     "text": "金融和原物料最弱，分別跌了5%和5.6%",
-     "subtitle": "金融和原物料最弱，分別跌了5%和5.6%"
+     "text": "金融和原物料最弱，跌幅都超過5%。",
+     "subtitle": "金融和原物料最弱，跌幅都超過5%。"
     },
     {
      "speaker": "host",
      "cue": "read",
-     "text": "總經分析師的結論維持中性，曝險應該偏低",
-     "subtitle": "總經分析師的結論維持中性，曝險應該偏低"
+     "text": "研究結論是中性偏低，因為QQQ已經跌破兩百日均線。",
+     "subtitle": "研究結論是中性偏低，因為QQQ已經跌破兩百日均線。"
     },
     {
      "speaker": "host",
      "cue": "read",
-     "text": "研究結論是轉向防禦型成長，避開利率敏感的高估值科技股",
-     "subtitle": "研究結論是轉向防禦型成長，避開利率敏感的高估值科技股"
+     "text": "如果殖利率突破5.2%，策略會轉趨保守、降低曝險。",
+     "subtitle": "如果殖利率突破5.2%，策略會轉趨保守、降低曝險。"
     }
    ]
   },
@@ -342,7 +336,7 @@
    "id": "debate-PANW",
    "type": "debate",
    "chapter": "Palo Alto Networks",
-   "headline": "資安剛需撐盤，但估值已超買",
+   "headline": "資安動能強但估值極端，小幅加碼觀察",
    "visual": {
     "ticker": "PANW",
     "name": "Palo Alto Networks",
@@ -479,6 +473,7 @@
      "from": 0.010466506294394435,
      "to": 0.025
     },
+    "rule_note": null,
     "catalyst": {
      "date": "2027-01-15",
      "event": "觀察清單到期日，檢視動能是否持續"
@@ -488,68 +483,56 @@
     {
      "speaker": "host",
      "cue": "intro",
-     "text": "Palo Alto Networks是資安領域的龍頭公司。",
-     "subtitle": "Palo Alto Networks是資安領域的龍頭公司。"
+     "text": "Palo Alto Networks是資安公司，收盤507元站上505元門檻。",
+     "subtitle": "Palo Alto Networks是資安公司，收盤507元站上505元門檻。"
     },
     {
      "speaker": "host",
      "cue": "intro",
-     "text": "今天收盤508元，觸發觀察名單的505元門檻。",
-     "subtitle": "今天收盤508元，觸發觀察名單的505元門檻。"
+     "text": "觸發今天觀察名單。",
+     "subtitle": "觸發今天觀察名單。"
     },
     {
      "speaker": "host",
      "cue": "case",
-     "text": "三位分析師看法分歧，技術面和新聞面偏多。",
-     "subtitle": "三位分析師看法分歧，技術面和新聞面偏多。"
-    },
-    {
-     "speaker": "host",
-     "cue": "case",
-     "text": "但基本面分析師偏空，擔心估值已經透支。",
-     "subtitle": "但基本面分析師偏空，擔心估值已經透支。"
+     "text": "三位分析師意見分歧，技術面和新聞面偏多，基本面則因估值過高而偏空。",
+     "subtitle": "三位分析師意見分歧，技術面和新聞面偏多，基本面則因估值過高而偏空。"
     },
     {
      "speaker": "bull",
      "cue": "bull",
-     "text": "資安預算是剛性需求，懷俄明州網攻事件就是證明。",
-     "subtitle": "資安預算是剛性需求，懷俄明州網攻事件就是證明。"
-    },
-    {
-     "speaker": "bull",
-     "cue": "bull",
-     "text": "近一個月它贏過大盤37%，資金持續湧入資安股。",
-     "subtitle": "近一個月它贏過大盤37%，資金持續湧入資安股。"
+     "text": "近一個月相對大盤超額報酬達37%，資安剛性需求強勁，過去基金看空都被軋空。",
+     "subtitle": "近一個月相對大盤超額報酬達37%，資安剛性需求強勁，過去基金看空都被軋空。"
     },
     {
      "speaker": "bear",
      "cue": "bear",
-     "text": "但股價漲、成交量卻縮，動能已經出現背離。",
-     "subtitle": "但股價漲、成交量卻縮，動能已經出現背離。"
+     "text": "但本益比高達103倍，PEG更到16.75，獲利根本跟不上股價，價漲量縮動能已背離。",
+     "subtitle": "但本益比高達103倍，PEG更到16.75，獲利根本跟不上股價，價漲量縮動能已背離。"
     },
     {
      "speaker": "bear",
      "cue": "bear",
-     "text": "本益比高達103倍，隨時可能回檔到500或463支撐。",
-     "subtitle": "本益比高達103倍，隨時可能回檔到500或463支撐。"
+     "text": "隨時可能回檔到500元甚至463元。",
+     "subtitle": "隨時可能回檔到500元甚至463元。"
     },
     {
      "speaker": "manager",
      "cue": "verdict",
-     "text": "研究結論是買進，信心只有2分，偏保守。",
-     "subtitle": "研究結論是買進，信心只有2分，偏保守。"
+     "text": "研究結論是買進，信心只有2分。",
+     "subtitle": "研究結論是買進，信心只有2分。"
     },
     {
      "speaker": "manager",
      "cue": "verdict",
-     "text": "關鍵在於資安預算的剛性需求，過去基金做空都踏空。",
-     "subtitle": "關鍵在於資安預算的剛性需求，過去基金做空都踏空。"
+     "text": "關鍵在於新聞驅動的資安預算需求，過去逆勢做空都吃虧，所以不選擇對抗動能。",
+     "subtitle": "關鍵在於新聞驅動的資安預算需求，過去逆勢做空都吃虧，所以不選擇對抗動能。"
     },
     {
      "speaker": "host",
      "cue": "action",
-     "text": "風控上限設在4%，部位從1%調高到2.5%。",
-     "subtitle": "風控上限設在4%，部位從1%調高到2.5%。"
+     "text": "風控核准，上限4%，部位從1.0%調高到2.5%，停損設在490元嚴格控管風險。",
+     "subtitle": "風控核准，上限4%，部位從1.0%調高到2.5%，停損設在490元嚴格控管風險。"
     }
    ]
   },
@@ -557,7 +540,7 @@
    "id": "debate-OKTA",
    "type": "debate",
    "chapter": "Okta",
-   "headline": "Okta創新高但量縮，研究結論買進信心3",
+   "headline": "Okta觸及目標價，研究雖看多仍依規出場",
    "visual": {
     "ticker": "OKTA",
     "name": "Okta",
@@ -694,6 +677,7 @@
      "from": 0.01499750538166367,
      "to": 0.0
     },
+    "rule_note": "投資長原本配置4.0%，但收盤觸及先前設定的目標價，依規則全數賣出",
     "catalyst": {
      "date": "2027-01-15",
      "event": "後續AI資安攻擊相關新聞或政府資安預算消息"
@@ -703,38 +687,44 @@
     {
      "speaker": "host",
      "cue": "intro",
-     "text": "Okta，現價242元，收盤價突破232元的觀察線，今天被選進焦點名單。",
-     "subtitle": "Okta，現價242元，收盤價突破232元的觀察線，今天被選進焦點名單。"
+     "text": "Okta是做身份安全管理的公司，今天現價242元。",
+     "subtitle": "Okta是做身份安全管理的公司，今天現價242元。"
+    },
+    {
+     "speaker": "host",
+     "cue": "intro",
+     "text": "它觸發觀察名單，因為收盤242元，超過前波高點232元。",
+     "subtitle": "它觸發觀察名單，因為收盤242元，超過前波高點232元。"
     },
     {
      "speaker": "host",
      "cue": "case",
-     "text": "技術面、基本面、新聞面三位分析師都偏多，信心都是4分，方向一致。",
-     "subtitle": "技術面、基本面、新聞面三位分析師都偏多，信心都是4分，方向一致。"
+     "text": "技術面、基本面、新聞面，三位分析師一致看多。",
+     "subtitle": "技術面、基本面、新聞面，三位分析師一致看多。"
     },
     {
      "speaker": "bull",
      "cue": "bull",
-     "text": "AI攻擊事件加上併購傳聞，是公司獨有的催化，不是單純跟著大盤走。",
-     "subtitle": "AI攻擊事件加上併購傳聞，是公司獨有的催化，不是單純跟著大盤走。"
+     "text": "AI攻擊事件加上併購傳聞，是公司獨有的催化，不只是大盤行情。",
+     "subtitle": "AI攻擊事件加上併購傳聞，是公司獨有的催化，不只是大盤行情。"
     },
     {
      "speaker": "bull",
      "cue": "bull",
-     "text": "EPS年增179%，自由現金流破10億美元，獲利轉型支撐這波高位動能。",
-     "subtitle": "EPS年增179%，自由現金流破10億美元，獲利轉型支撐這波高位動能。"
+     "text": "獲利結構轉強，EPS年增179%，自由現金流破10億美元，支撐這波動能。",
+     "subtitle": "獲利結構轉強，EPS年增179%，自由現金流破10億美元，支撐這波動能。"
     },
     {
      "speaker": "bear",
      "cue": "bear",
-     "text": "但如果是假突破，乖離過大會有回補風險，高Beta股在大盤轉弱時跌得更兇。",
-     "subtitle": "但如果是假突破，乖離過大會有回補風險，高Beta股在大盤轉弱時跌得更兇。"
+     "text": "但成交量縮到只剩平常一半，創新高卻沒人追價，像假突破。",
+     "subtitle": "但成交量縮到只剩平常一半，創新高卻沒人追價，像假突破。"
     },
     {
      "speaker": "bear",
      "cue": "bear",
-     "text": "營收成長只有12.4%，跟54倍本益比的估值有落差，而且今天量縮創新高，追價意願不足。",
-     "subtitle": "營收成長只有12.4%，跟54倍本益比的估值有落差，而且今天量縮創新高，追價意願不足。"
+     "text": "營收成長只有12.4%，撐不起54倍本益比，高貝他股一旦轉弱跌得更兇。",
+     "subtitle": "營收成長只有12.4%，撐不起54倍本益比，高貝他股一旦轉弱跌得更兇。"
     },
     {
      "speaker": "manager",
@@ -745,14 +735,20 @@
     {
      "speaker": "manager",
      "cue": "verdict",
-     "text": "關鍵在於AI驅動的身份安全剛性需求，加上獲利結構轉強，足以支撐目前的高位動能。",
-     "subtitle": "關鍵在於AI驅動的身份安全剛性需求，加上獲利結構轉強，足以支撐目前的高位動能。"
+     "text": "決定關鍵是AI驅動的資安需求加上獲利轉強，蓋過量縮的疑慮。",
+     "subtitle": "決定關鍵是AI驅動的資安需求加上獲利轉強，蓋過量縮的疑慮。"
     },
     {
      "speaker": "host",
      "cue": "action",
-     "text": "風控上限設在4%，但這次部位從1.5%調整到0%。",
-     "subtitle": "風控上限設在4%，但這次部位從1.5%調整到0%。"
+     "text": "但風控上限是4%，投資長原本也打算配置到4%。",
+     "subtitle": "但風控上限是4%，投資長原本也打算配置到4%。"
+    },
+    {
+     "speaker": "host",
+     "cue": "action",
+     "text": "只是收盤價觸及先前設定的目標價253元，依規則全數賣出，持股歸零。",
+     "subtitle": "只是收盤價觸及先前設定的目標價253元，依規則全數賣出，持股歸零。"
     }
    ]
   },
@@ -760,7 +756,7 @@
    "id": "others",
    "type": "others",
    "chapter": "其餘標的",
-   "headline": "其餘標的多觀望，估值偏高是共同考量",
+   "headline": "其餘12檔多觀望，三檔觸發重新評估",
    "visual": {
     "total": 12,
     "rows": [
@@ -890,20 +886,20 @@
     {
      "speaker": "host",
      "cue": "board",
-     "text": "其餘12檔以觀望為主，共同原因是估值偏高、動能轉弱。",
-     "subtitle": "其餘12檔以觀望為主，共同原因是估值偏高、動能轉弱。"
+     "text": "其餘12檔裡，9檔觀望、2檔買進、1檔賣出，共同原因多是估值偏高或技術轉弱。",
+     "subtitle": "其餘12檔裡，9檔觀望、2檔買進、1檔賣出，共同原因多是估值偏高或技術轉弱。"
     },
     {
      "speaker": "host",
      "cue": "fired",
-     "text": "Moderna收盤251站上242.8，Micron收盤712跌破713.5。",
-     "subtitle": "Moderna收盤251站上242.8，Micron收盤712跌破713.5。"
+     "text": "Moderna收盤251觸及242.8觀察價，Micron跌破713.5。",
+     "subtitle": "Moderna收盤251觸及242.8觀察價，Micron跌破713.5。"
     },
     {
      "speaker": "host",
      "cue": "fired",
-     "text": "Valero收盤378站上368.63，三檔觸發觀察。",
-     "subtitle": "Valero收盤378站上368.63，三檔觸發觀察。"
+     "text": "Valero站上368.63，三檔都重新研究。",
+     "subtitle": "Valero站上368.63，三檔都重新研究。"
     }
    ]
   },
@@ -911,7 +907,7 @@
    "id": "committee",
    "type": "committee",
    "chapter": "風險委員會",
-   "headline": "OKTA、VLO頂格加碼，現金仍守59%",
+   "headline": "VLO頂格加碼，OKTA因規則出清",
    "visual": {
     "diag": {
      "n_positions": 11,
@@ -952,44 +948,45 @@
       "to": 0.04,
       "reason": "採納中立派/積極派建議，頂格配置至風控上限4%"
      }
-    ]
+    ],
+    "rule_note": "OKTA和MRNA碰到先前設定的目標價，依規則全數賣出，不執行投資長的配置"
    },
    "lines": [
     {
      "speaker": "host",
      "cue": "intro",
-     "text": "投資長初稿有11檔，現金留59%，先交給風險委員會檢驗。",
-     "subtitle": "投資長初稿有11檔，現金留59%，先交給風險委員會檢驗。"
+     "text": "投資長初稿11檔、現金59%，交給風險委員會挑戰。",
+     "subtitle": "投資長初稿11檔、現金59%，交給風險委員會挑戰。"
     },
     {
      "speaker": "host",
      "cue": "aggressive",
-     "text": "積極派批評現金太多、Beta僅0.41太保守，應趁VIX低檔打滿OKTA和VLO。",
-     "subtitle": "積極派批評現金太多、Beta僅0.41太保守，應趁VIX低檔打滿OKTA和VLO。"
+     "text": "積極派說現金太高、Beta太低，應趁VIX低檔加碼高信心股。",
+     "subtitle": "積極派說現金太高、Beta太低，應趁VIX低檔加碼高信心股。"
     },
     {
      "speaker": "host",
      "cue": "conservative",
-     "text": "保守派反駁，QQQ已跌破年線、殖利率衝向5.2%，這時該降風險不是加碼。",
-     "subtitle": "保守派反駁，QQQ已跌破年線、殖利率衝向5.2%，這時該降風險不是加碼。"
+     "text": "保守派說QQQ跌破年線、殖利率逼近5.2%，該砍高Beta部位。",
+     "subtitle": "保守派說QQQ跌破年線、殖利率逼近5.2%，該砍高Beta部位。"
     },
     {
      "speaker": "host",
      "cue": "neutral",
-     "text": "中立派認為方向對，但該把OKTA和VLO都頂格配置到4%上限，其他維持現金水位。",
-     "subtitle": "中立派認為方向對，但該把OKTA和VLO都頂格配置到4%上限，其他維持現金水位。"
+     "text": "中立派說方向對，但VLO、OKTA信心最高，該頂格配到4%。",
+     "subtitle": "中立派說方向對，但VLO、OKTA信心最高，該頂格配到4%。"
     },
     {
      "speaker": "host",
      "cue": "change",
-     "text": "最終VLO與OKTA都頂格到4%，MRNA砍到0.5%。",
-     "subtitle": "最終VLO與OKTA都頂格到4%，MRNA砍到0.5%。"
+     "text": "最終VLO、OKTA都加到4%，MRNA因勝率僅52%、毛利為負降到0.5%。",
+     "subtitle": "最終VLO、OKTA都加到4%，MRNA因勝率僅52%、毛利為負降到0.5%。"
     },
     {
      "speaker": "host",
-     "cue": "change",
-     "text": "積極派加碼HUM、新增LH未被採納，因缺乏佐證。",
-     "subtitle": "積極派加碼HUM、新增LH未被採納，因缺乏佐證。"
+     "cue": "override",
+     "text": "但OKTA、MRNA觸及先前目標價，依規則全數賣出，不照這次配置。",
+     "subtitle": "但OKTA、MRNA觸及先前目標價，依規則全數賣出，不照這次配置。"
     }
    ]
   },
@@ -997,7 +994,7 @@
    "id": "decision",
    "type": "decision",
    "chapter": "投資決策",
-   "headline": "加碼到 38%，現金留 62%",
+   "headline": "VLO頂格加碼，QQQ轉弱減碼",
    "visual": {
     "orders": [
      {
@@ -1011,8 +1008,10 @@
       "ticker": "OKTA",
       "from": 0.01499750538166367,
       "to": 0.0,
-      "reason": "達到目標價",
-      "side": "sell"
+      "reason": "收盤觸及先前設定的目標價，依規則全數賣出",
+      "side": "sell",
+      "rule": "目標價",
+      "wanted": 0.04
      },
      {
       "ticker": "QQQ",
@@ -1025,20 +1024,23 @@
       "ticker": "PANW",
       "from": 0.010466506294394435,
       "to": 0.025,
-      "reason": "維持原部位",
+      "reason": "教訓顯示新聞驅動噴發型動能不宜逆勢做空",
       "side": "buy"
      },
      {
       "ticker": "MRNA",
       "from": 0.012935992614424678,
       "to": 0.0,
-      "reason": "達到目標價",
-      "side": "sell"
+      "reason": "收盤觸及先前設定的目標價，依規則全數賣出",
+      "side": "sell",
+      "rule": "目標價",
+      "wanted": 0.005
      }
     ],
     "n_orders": 5,
     "from": 0.36745441703084736,
     "to": 0.379507221044584,
+    "rule_note": "OKTA和MRNA碰到先前設定的目標價，依規則全數賣出，不執行投資長的配置",
     "mix": [
      {
       "ticker": "SPY",
@@ -1090,14 +1092,38 @@
     {
      "speaker": "cio",
      "cue": "orders",
-     "text": "明天開盤調整5筆，VLO加碼到4.0%，OKTA減碼到0.0%。",
-     "subtitle": "明天開盤調整5筆，VLO加碼到4.0%，OKTA減碼到0.0%。"
+     "text": "明天調整五筆，VLO加碼到風控上限4%。",
+     "subtitle": "明天調整五筆，VLO加碼到風控上限4%。"
+    },
+    {
+     "speaker": "cio",
+     "cue": "orders",
+     "text": "QQQ跌破200日均線，動能轉弱所以減碼。",
+     "subtitle": "QQQ跌破200日均線，動能轉弱所以減碼。"
+    },
+    {
+     "speaker": "cio",
+     "cue": "orders",
+     "text": "PANW加碼到2.5%，因為不宜逆勢做空趨勢股。",
+     "subtitle": "PANW加碼到2.5%，因為不宜逆勢做空趨勢股。"
+    },
+    {
+     "speaker": "cio",
+     "cue": "override",
+     "text": "OKTA和MRNA觸及目標價，依規則全數賣出。",
+     "subtitle": "OKTA和MRNA觸及目標價，依規則全數賣出。"
     },
     {
      "speaker": "cio",
      "cue": "mix",
-     "text": "調整之後，持股大約38%，現金62%。",
-     "subtitle": "調整之後，持股大約38%，現金62%。"
+     "text": "調整後持股約38%，現金約62%。",
+     "subtitle": "調整後持股約38%，現金約62%。"
+    },
+    {
+     "speaker": "cio",
+     "cue": "mix",
+     "text": "殖利率若破5.2%會降曝險，QQQ站回均線會加碼。",
+     "subtitle": "殖利率若破5.2%會降曝險，QQQ站回均線會加碼。"
     }
    ]
   },
@@ -1105,7 +1131,7 @@
    "id": "watch",
    "type": "watch",
    "chapter": "接下來看什麼",
-   "headline": "利率是多空分水嶺，先中性偏低再看訊號",
+   "headline": "留意殖利率5.2%與QQQ動能",
    "visual": {
     "rules": [
      {
@@ -1146,26 +1172,62 @@
     {
      "speaker": "cio",
      "cue": "rules",
-     "text": "如果10年期殖利率衝破5.2%，就把曝險砍到三成以下，先出清高貝他科技股。",
-     "subtitle": "如果10年期殖利率衝破5.2%，就把曝險砍到三成以下，先出清高貝他科技股。"
+     "text": "如果10年期公債殖利率衝上5.2%，",
+     "subtitle": "如果10年期公債殖利率衝上5.2%，"
     },
     {
      "speaker": "cio",
      "cue": "rules",
-     "text": "如果QQQ收復200日均線，且創高股比例回升到35%以上，就把曝險加碼到五成五。",
-     "subtitle": "如果QQQ收復200日均線，且創高股比例回升到35%以上，就把曝險加碼到五成五。"
+     "text": "總曝險就會降到30%以下，",
+     "subtitle": "總曝險就會降到30%以下，"
     },
     {
      "speaker": "cio",
      "cue": "rules",
-     "text": "重新買進科技成長股。",
-     "subtitle": "重新買進科技成長股。"
+     "text": "而且優先出清高Beta的科技持倉。",
+     "subtitle": "而且優先出清高Beta的科技持倉。"
+    },
+    {
+     "speaker": "cio",
+     "cue": "rules",
+     "text": "如果那斯達克100站回200日均線，",
+     "subtitle": "如果那斯達克100站回200日均線，"
+    },
+    {
+     "speaker": "cio",
+     "cue": "rules",
+     "text": "而且價格接近52週高點的標的比例回升到35%以上，",
+     "subtitle": "而且價格接近52週高點的標的比例回升到35%以上，"
+    },
+    {
+     "speaker": "cio",
+     "cue": "rules",
+     "text": "總曝險就會拉高到55%，",
+     "subtitle": "總曝險就會拉高到55%，"
+    },
+    {
+     "speaker": "cio",
+     "cue": "rules",
+     "text": "重新加碼科技成長股。",
+     "subtitle": "重新加碼科技成長股。"
     },
     {
      "speaker": "host",
      "cue": "dates",
-     "text": "下一個要注意的日期是明年1月15日，觀察名單到期，看OKTA和PANW動能是否延續。",
-     "subtitle": "下一個要注意的日期是明年1月15日，觀察名單到期，看OKTA和PANW動能是否延續。"
+     "text": "下一個關鍵日子是1月15號，",
+     "subtitle": "下一個關鍵日子是1月15號，"
+    },
+    {
+     "speaker": "host",
+     "cue": "dates",
+     "text": "CAH、OKTA、PANW的觀察名單都要在那天重新檢視。",
+     "subtitle": "CAH、OKTA、PANW的觀察名單都要在那天重新檢視。"
+    },
+    {
+     "speaker": "host",
+     "cue": "dates",
+     "text": "另外1月27號VLO財報前，也要重新盤點持倉。",
+     "subtitle": "另外1月27號VLO財報前，也要重新盤點持倉。"
     }
    ]
   },
@@ -1173,7 +1235,7 @@
    "id": "performance",
    "type": "performance",
    "chapter": "成績單",
-   "headline": "小幅跑贏大盤，但差距有限",
+   "headline": "小虧但抗跌，AI基金小贏大盤",
    "visual": {
     "funds": [
      {
@@ -1671,26 +1733,26 @@
     {
      "speaker": "host",
      "cue": "nav",
-     "text": "AI 基金成立51個交易日，淨值小跌3.0%。",
-     "subtitle": "AI 基金成立51個交易日，淨值小跌3.0%。"
+     "text": "基金成立51個交易日，AI基金淨值下跌3.0%，大盤SPY跌3.5%。",
+     "subtitle": "基金成立51個交易日，AI基金淨值下跌3.0%，大盤SPY跌3.5%。"
     },
     {
      "speaker": "host",
      "cue": "nav",
-     "text": "同期 SPY 跌3.5%，AI 基金只小贏0.6個百分點。",
-     "subtitle": "同期 SPY 跌3.5%，AI 基金只小贏0.6個百分點。"
+     "text": "兩邊都虧，但AI基金相對抗跌，贏大盤0.6個百分點。",
+     "subtitle": "兩邊都虧，但AI基金相對抗跌，贏大盤0.6個百分點。"
     },
     {
      "speaker": "host",
      "cue": "record",
-     "text": "研究主管到期的預測，累積129筆，命中54筆，命中率42%。",
-     "subtitle": "研究主管到期的預測，累積129筆，命中54筆，命中率42%。"
+     "text": "研究主管過去129筆到期預測，命中54筆，命中率42%。",
+     "subtitle": "研究主管過去129筆到期預測，命中54筆，命中率42%。"
     },
     {
      "speaker": "host",
      "cue": "record",
-     "text": "基金才成立不到半年，樣本還少，這個數字只能參考。",
-     "subtitle": "基金才成立不到半年，樣本還少，這個數字只能參考。"
+     "text": "基金成立還不到半年，樣本數太少，命中率僅供參考。",
+     "subtitle": "基金成立還不到半年，樣本數太少，命中率僅供參考。"
     }
    ]
   },
@@ -1698,7 +1760,7 @@
    "id": "outro",
    "type": "outro",
    "chapter": "結尾",
-   "headline": "利率逼近警戒，小幅加碼留足現金",
+   "headline": "加碼至38%，利率逼近5.2%是關鍵",
    "visual": {
     "disclaimer": "本影片由程式自動產生，旁白為 AI 合成語音。僅供研究與紙上交易，不構成投資建議。",
     "next": "1月15日　CAH 觀察名單設定的檢核日期，評估趨勢是否延續"
@@ -1738,7 +1800,7 @@
    {
     "scene": "others",
     "source": "llm",
-    "attempts": 1
+    "attempts": 2
    },
    {
     "scene": "committee",
@@ -1747,20 +1809,18 @@
    },
    {
     "scene": "decision",
-    "source": "template",
-    "problems": [
-     "LLM 失敗：empty reply"
-    ]
+    "source": "llm",
+    "attempts": 2
    },
    {
     "scene": "watch",
     "source": "llm",
-    "attempts": 3
+    "attempts": 2
    },
    {
     "scene": "performance",
     "source": "llm",
-    "attempts": 3
+    "attempts": 1
    },
    {
     "scene": "outro",
@@ -1768,15 +1828,15 @@
    }
   ],
   "usage": {
-   "spent_usd": 0.447,
+   "spent_usd": 0.5205,
    "budget_usd": 1.0,
-   "calls": 18,
+   "calls": 20,
    "by_provider": {
     "kaggle": {
-     "calls": 18,
-     "input_tokens": 52078,
-     "output_tokens": 36937,
-     "cost_usd": 0.4471
+     "calls": 20,
+     "input_tokens": 62794,
+     "output_tokens": 42408,
+     "cost_usd": 0.5206
     }
    }
   }
