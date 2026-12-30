@@ -1157,3 +1157,9 @@
   task: 檢視10年期公債殖利率是否突破5.2%或VIX是否升破20，若觸發則將總曝險降至20-25%並優先減碼CRWD/OKTA/MSI等高估值科技倉位，SPY部位同步收斂
   status: open
   source: CIO
+- id: t-3a38f2
+  created: '2026-12-29'
+  due: '2027-01-27'
+  task: VLO 1/28財報前重新檢視持倉與煉油利差變化，決定是否續抱或獲利了結
+  status: open
+  source: CIO
