@@ -240,6 +240,7 @@ def build(out: Path) -> dict:
                       "n_tickers": len(rec["tickers"]), "ai_nav": ai.get("nav"), "ai_ret": ai.get("ret_1d")})
     _write(data / "index.json", {"days": index, "nav": {"ai": _nav("ai"), "quant": _nav("quant")}, "scored": scored})
     _write(data / "prices.json", _prices(days, shown))
+    (out / "privacy.html").write_text((WEB / "privacy.html").read_text(encoding="utf-8"), encoding="utf-8")
     page = (WEB / "index.html").read_text(encoding="utf-8")
     # web/index.html is a page fragment (the artifact preview adds its own skeleton); Pages needs a full document.
     (out / "index.html").write_text("<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n"

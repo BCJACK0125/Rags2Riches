@@ -40,7 +40,7 @@ def cmd_daily(args: argparse.Namespace) -> int:
 
 def cmd_video(args: argparse.Namespace) -> int:
     """Daily video; never fails the workflow (the report and funds are already committed)."""
-    from rags2riches.video.run import run
+    from rags2riches.video.run import run, upload_existing
 
     if args.date:
         session = date.fromisoformat(args.date)
@@ -52,7 +52,8 @@ def cmd_video(args: argparse.Namespace) -> int:
         _set_output("status", "no-research")
         return 0
     try:
-        res = run(session.isoformat(), force=args.force, speech=not args.no_speech,
+        res = upload_existing(session.isoformat(), args.reupload) if args.upload_only else run(
+                  session.isoformat(), force=args.force, speech=not args.no_speech,
                   use_narration=not args.no_narration, send_email=not args.no_email,
                   renarrate=args.renarrate, reupload=args.reupload)
     except Exception:
@@ -124,6 +125,7 @@ def main() -> int:
     p.add_argument("--force", action="store_true", help="make it even on a quiet day or when it exists")
     p.add_argument("--no-speech", action="store_true", help="silent video, no GPU")
     p.add_argument("--reupload", action="store_true", help="upload to YouTube again although this day is already there")
+    p.add_argument("--upload-only", action="store_true", help="put the released video of this day on YouTube; makes nothing new")
     p.add_argument("--no-narration", action="store_true", help="template narration, no editor agent")
     p.add_argument("--renarrate", action="store_true", help="ask the editor agent again even if a narrated storyboard exists")
     p.add_argument("--no-email", action="store_true")

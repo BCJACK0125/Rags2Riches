@@ -142,6 +142,30 @@ class YouTube(unittest.TestCase):
             self.assertEqual(up.call_count, 1)
             self.assertFalse((Path(d) / "2026-12-28/video/youtube.json").exists())
 
+    def test_upload_only_uses_the_released_video(self):
+        info = {"id": "a", "url": "https://youtu.be/a", "privacy": "unlisted", "thumbnail": True}
+
+        def gh(*args):
+            (Path(args[args.index("--dir") + 1]) / "daily.mp4").write_bytes(b"x")
+            return mock.Mock(returncode=0, stderr="")
+
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(run, "REPORTS", Path(t)), mock.patch.object(run, "CACHE", Path(t) / "c"), \
+                mock.patch.dict(os.environ, SECRETS), mock.patch.object(run, "_gh", side_effect=gh) as cmd, \
+                mock.patch.object(run, "thumbnail") as thumb, mock.patch.object(youtube, "upload", return_value=info) as up:
+            day = Path(t) / "2026-12-28/video"
+            day.mkdir(parents=True)
+            (day / "storyboard.json").write_text(json.dumps(FIXTURE), encoding="utf-8")
+            (day / "index.md").write_text('- YouTube：—（x）\n- 語音檢查：{"speech_ok": true}\n', encoding="utf-8")
+            self.assertEqual(run.upload_existing("2026-12-28")["status"], "done")
+            self.assertIn("- YouTube：https://youtu.be/a\n", (day / "index.md").read_text(encoding="utf-8"))
+            self.assertEqual((up.call_count, thumb.call_count), (1, 1))
+            (day / "youtube.json").unlink()
+            (day / "index.md").write_text('- YouTube：—\n- 語音檢查：無語音\n', encoding="utf-8")
+            self.assertEqual(run.upload_existing("2026-12-28")["status"], "failed")     # silent video
+            cmd.side_effect = lambda *a: mock.Mock(returncode=1, stderr="release not found")
+            self.assertEqual(run.upload_existing("2026-12-28")["status"], "failed")
+            self.assertEqual(up.call_count, 1)
+
     def test_nothing_happens_without_secrets(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(run, "REPORTS", Path(d)), \
                 mock.patch.dict(os.environ, {k: "" for k in youtube.ENV}), mock.patch.object(youtube, "upload") as up:

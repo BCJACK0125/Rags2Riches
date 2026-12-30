@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill } from "remotion";
 import { Split } from "../components/charts";
 import { fit, Label, ramp, Rise, Subtitles, useBeats, type SceneProps } from "../components/ui";
 import type { Storyboard } from "../schema";
@@ -82,23 +82,63 @@ export const OutroScene: React.FC<SceneProps> = ({ t }) => {
   );
 };
 
-/** YouTube thumbnail: readable at the size of a phone list. */
-export const Thumbnail: React.FC<{ storyboard: Storyboard }> = ({ storyboard }) => {
-  useCurrentFrame();
-  const v = storyboard.scenes.find((s) => s.type === "open")?.visual ?? {};
-  const focus = v.focus ?? [];
+type Tile = { ticker: string; series: number[]; word: string; color: string };
+
+/** What the fund does with the stock; only when it does nothing, the research rating. A stock that is sold never reads "買進". */
+const verdict = (v: { rating: string; weight?: { from: number; to: number } }): { word: string; color: string } => {
+  const from = v.weight?.from ?? 0, to = v.weight?.to ?? 0;
+  if (to < 0.0005 && from >= 0.0005) return { word: "全數賣出", color: C.down };
+  if (to - from >= 0.005) return { word: from < 0.0005 ? "新買進" : "加碼", color: C.up };
+  if (from - to >= 0.005) return { word: "減碼", color: C.down };
+  const r = RATING[v.rating];
+  return { word: r ? `評等 ${r.label}` : "", color: r?.color ?? C.gold };
+};
+
+const Spark: React.FC<{ values: number[]; color: string; width: number; height: number; id: string }> = ({ values, color, width, height, id }) => {
+  if (values.length < 2) return null;
+  const lo = Math.min(...values), span = Math.max(...values) - lo || 1, pad = 14;
+  const pts = values.map((v, i) => [(i / (values.length - 1)) * (width - pad), pad + (1 - (v - lo) / span) * (height - pad * 2)]);
+  const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+  const [ex, ey] = pts[pts.length - 1];
   return (
-    <AbsoluteFill style={{ background: `linear-gradient(150deg, ${C.bg2}, ${C.bg})`, color: C.text, fontFamily: SANS, padding: "70px 100px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 54, fontWeight: 700, color: C.gold }}>
-        <span>AI 美股研究</span><span>{md(storyboard.date)}</span>
+    <svg width={width} height={height}>
+      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity={0.38} /><stop offset="1" stopColor={color} stopOpacity={0} /></linearGradient></defs>
+      <path d={`${d}L${ex} ${height}L0 ${height}Z`} fill={`url(#${id})`} />
+      <path d={d} fill="none" stroke={color} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={ex} cy={ey} r={13} fill={color} />
+    </svg>
+  );
+};
+
+/** YouTube thumbnail: the headline and the stocks of the day, readable at the size of a phone list.
+ *  YouTube puts the video length over the bottom right corner, so only the end of a chart is there. */
+export const Thumbnail: React.FC<{ storyboard: Storyboard }> = ({ storyboard }) => {
+  const of = (type: string) => storyboard.scenes.filter((s) => s.type === type).map((s) => s.visual);
+  const open = of("open")[0] ?? {};
+  const tiles: Tile[] = of("debate").slice(0, 2).map((v) => ({ ticker: v.ticker, series: v.series ?? [], ...verdict(v) }));
+  if (!tiles.length) tiles.push({ ticker: "SPY", series: of("market")[0]?.spy ?? [], word: `持股 ${pct(open.to ?? 0, false, 0)}`, color: C.gold });
+  const rows = twoLines(storyboard.headline).map((r) => r.replace(/[，：]$/, ""));
+  const size = Math.min(...rows.map((r) => fit(r, 216, 1740)));
+  const gap = 40, width = (1740 - gap * (tiles.length - 1)) / tiles.length;
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(circle at 85% 0%, #22365C, ${C.bg2} 45%, ${C.bg})`, color: C.text, fontFamily: SANS }}>
+      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 22, background: C.gold }} />
+      <div style={{ position: "absolute", left: 90, right: 90, top: 56, display: "flex", justifyContent: "space-between", alignItems: "center", fontWeight: 700 }}>
+        <span style={{ fontSize: 50, background: C.gold, color: C.bg, borderRadius: 14, padding: "6px 28px" }}>AI 美股研究日報</span>
+        <span style={{ fontSize: 84, lineHeight: 1 }}>{md(storyboard.date)}</span>
       </div>
-      <div style={{ marginTop: 60, height: 520, display: "flex", alignItems: "center" }}><Big text={storyboard.headline} size={230} since={99} width={1720} /></div>
-      <div style={{ position: "absolute", left: 100, bottom: 80, display: "flex", gap: 50, fontSize: 72, fontWeight: 700 }}>
-        {focus.map((f: { ticker: string; rating: string }) => (
-          <span key={f.ticker}>{f.ticker} <span style={{ color: RATING[f.rating]?.color }}>{RATING[f.rating]?.label}</span></span>
+      <div style={{ position: "absolute", left: 90, top: 170, height: 520, display: "flex", flexDirection: "column", justifyContent: "center", fontWeight: 900, fontSize: size, lineHeight: 1.18, whiteSpace: "nowrap" }}>
+        {rows.map((r, i) => <div key={r} style={{ color: i === rows.length - 1 && i > 0 ? C.gold : C.text }}>{r}</div>)}
+      </div>
+      <div style={{ position: "absolute", left: 90, bottom: 56, display: "flex", gap }}>
+        {tiles.map((x) => (
+          <div key={x.ticker} style={{ position: "relative", width, height: 300, borderRadius: 26, background: "rgba(255,255,255,0.06)", border: `3px solid ${C.line}`, overflow: "hidden", boxSizing: "border-box" }}>
+            <div style={{ position: "absolute", right: 0, bottom: 0 }}><Spark id={`g-${x.ticker}`} values={x.series} color={C.flat} width={width - 440} height={250} /></div>
+            <div style={{ position: "absolute", left: 40, top: 26, fontSize: 116, fontWeight: 900, lineHeight: 1.15 }}>{x.ticker}</div>
+            {x.word && <div style={{ position: "absolute", left: 40, bottom: 32, fontSize: 62, fontWeight: 900, lineHeight: 1.2, color: C.bg, background: x.color, borderRadius: 14, padding: "6px 26px", whiteSpace: "nowrap" }}>{x.word}</div>}
+          </div>
         ))}
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0 }}><Split value={v.to ?? 0} width={1920} height={24} /></div>
     </AbsoluteFill>
   );
 };

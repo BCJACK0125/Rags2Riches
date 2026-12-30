@@ -30,6 +30,30 @@ def _run(video: Path, *cmd: str, minutes: float) -> None:
         raise RuntimeError(f"{' '.join(cmd[:3])} failed: {(r.stdout + r.stderr)[-1500:]}")
 
 
+def _prepare(sb: dict, audio: dict | None, dest: Path, video: Path) -> Path:
+    """Install Remotion when needed and write the input file."""
+    props = dest / "props.json"
+    # strict JSON: a NaN fails here with a clear message instead of inside Remotion
+    props.write_text(json.dumps({"storyboard": sb, "audio": audio}, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    if not (video / "node_modules").exists():
+        _run(video, "npm", "ci", "--no-audit", "--no-fund", minutes=15)
+    _run(video, "npx", "remotion", "browser", "ensure", minutes=10)
+    return props
+
+
+def _still(video: Path, dest: Path, props: Path) -> None:
+    try:   # YouTube accepts thumbnails up to 2 MB; the video is fine without one
+        _run(video, "npx", "remotion", "still", "Thumbnail", str(dest / "thumbnail.jpg"), f"--props={props}",
+             "--image-format=jpeg", "--jpeg-quality=88", "--scale=0.6667", minutes=5)
+    except RuntimeError as e:
+        log.warning("no thumbnail: %s", e)
+
+
+def thumbnail(sb: dict, dest: Path, video: Path) -> None:
+    """Only thumbnail.jpg, for a video that already exists."""
+    _still(video, dest, _prepare(sb, None, dest, video))
+
+
 def render(sb: dict, voice: Path | None, dest: Path, video: Path, minutes: float) -> dict:
     """Write daily.mp4 and thumbnail.jpg to `dest`. `voice` holds audio.json and audio/*.wav; None = silent."""
     dest.mkdir(parents=True, exist_ok=True)
@@ -39,20 +63,10 @@ def render(sb: dict, voice: Path | None, dest: Path, video: Path, minutes: float
     if voice is not None:
         index = json.loads((voice / "audio.json").read_text(encoding="utf-8"))
         shutil.copytree(voice / "audio", clips)
-    props = dest / "props.json"
-    # strict JSON: a NaN fails here with a clear message instead of inside Remotion
-    props.write_text(json.dumps({"storyboard": sb, "audio": index}, ensure_ascii=False, allow_nan=False), encoding="utf-8")
-
-    if not (video / "node_modules").exists():
-        _run(video, "npm", "ci", "--no-audit", "--no-fund", minutes=15)
-    _run(video, "npx", "remotion", "browser", "ensure", minutes=10)
+    props = _prepare(sb, index, dest, video)
     t = time.time()
     _run(video, "npx", "remotion", "render", "Daily", str(dest / "daily.mp4"), f"--props={props}",
          f"--concurrency={os.cpu_count()}", "--log=info", minutes=minutes)
     seconds = round(time.time() - t)
-    try:   # YouTube accepts thumbnails up to 2 MB; the video is fine without one
-        _run(video, "npx", "remotion", "still", "Thumbnail", str(dest / "thumbnail.jpg"), f"--props={props}",
-             "--image-format=jpeg", "--jpeg-quality=88", "--scale=0.6667", minutes=5)
-    except RuntimeError as e:
-        log.warning("no thumbnail: %s", e)
+    _still(video, dest, props)
     return {"render_s": seconds}

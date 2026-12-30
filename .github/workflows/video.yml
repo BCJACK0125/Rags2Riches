@@ -27,6 +27,10 @@ on:
         description: "Upload to YouTube again although this day is already there (the old video stays)"
         type: boolean
         default: false
+      upload_only:
+        description: "Only put the existing video of this date on YouTube (a few minutes; makes nothing new)"
+        type: boolean
+        default: false
       email:
         description: "Send the video email"
         type: boolean
@@ -87,6 +91,7 @@ jobs:
           [ "${{ inputs.speech }}" = "false" ] && args+=(--no-speech)
           [ "${{ inputs.narration }}" = "false" ] && args+=(--no-narration)
           [ "${{ inputs.reupload }}" = "true" ] && args+=(--reupload)
+          [ "${{ inputs.upload_only }}" = "true" ] && args+=(--upload-only)
           [ "${{ inputs.email }}" = "false" ] && args+=(--no-email)
           python -m rags2riches video "${args[@]}"
 

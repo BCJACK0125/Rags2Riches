@@ -124,9 +124,11 @@ def upload(mp4: Path, meta: dict, thumbnail: Path | None = None) -> dict:
             try:
                 t = s.post(THUMB_URL, params={"videoId": out["id"], "uploadType": "media"}, data=thumbnail.read_bytes(),
                            headers={"Content-Type": "image/jpeg"}, timeout=60)
+                out["thumbnail"] = t.ok
                 if not t.ok:
                     log.warning("thumbnail not set: %s", _reason(t))
             except requests.RequestException as e:
+                out["thumbnail"] = False
                 log.warning("thumbnail not set: %s", e)
     return out
 

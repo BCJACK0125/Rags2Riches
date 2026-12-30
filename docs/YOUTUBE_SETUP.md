@@ -17,7 +17,11 @@
 
 1. 打開 [Google Auth Platform](https://console.cloud.google.com/auth/overview) →「開始」。
 2. 應用程式名稱填 `Rags2Riches`，支援電子郵件和聯絡資訊填你自己的信箱；目標對象選「外部」。
-3. 完成後到左側「目標對象」，按「**發布應用程式**」，讓狀態變成「**實際運作中**」（In production）。
+3. 到左側「品牌」，填完後按「儲存」（不要上傳標誌，否則需要送審）：
+   - 應用程式首頁：`https://bcjack0125.github.io/Rags2Riches/`
+   - 隱私權政策連結：`https://bcjack0125.github.io/Rags2Riches/privacy.html`
+   - 授權網域：`bcjack0125.github.io`
+4. 完成後到左側「目標對象」，按「**發布應用程式**」，讓狀態變成「**實際運作中**」（In production）。
 
 > 這一步很重要：停在「測試中」（Testing）的話，授權 7 天後就會失效，影片會停止上傳。只有你自己使用，不需要送 Google 審核。
 
@@ -44,7 +48,7 @@ python -m rags2riches.video.youtube_auth "$HOME\Downloads\client_secret_你的�
 
 ## 6. 測試
 
-GitHub → **Actions → video → Run workflow**，填一個日期並勾選 `force`。完成後會收到附 YouTube 連結的 Email。
+GitHub → **Actions → video → Run workflow**，填一個已經有影片的日期，勾選 `upload_only`。幾分鐘後影片就會出現在 [YouTube 工作室](https://studio.youtube.com/)；這個模式不會重做影片，也不會寄信。
 
 ## 設定（`config/video.yaml` 的 `youtube:`）
 
@@ -61,7 +65,7 @@ GitHub → **Actions → video → Run workflow**，填一個日期並勾選 `fo
 - 同一天只上傳一次。影片連結記在 `reports/<日期>/video/youtube.json`；YouTube 不能替換影片內容，所以重跑時沿用舊影片。真的要再傳一次，執行時勾選 `reupload`，舊影片要自己到 YouTube 刪除。
 - 上傳失敗不影響報告、GitHub Release 和 Email，原因會寫在 Email 裡。
 - 這個授權只能上傳，不能讀取、修改或刪除你頻道上的其他影片。
-- 自訂縮圖需要頻道先[驗證電話號碼](https://www.youtube.com/verify)；沒有驗證時，影片照常上傳，縮圖由 YouTube 自動挑選。
+- 縮圖每天自動產生：當天標題、焦點股票的走勢，以及基金實際的動作。自訂縮圖需要頻道先[驗證電話號碼](https://www.youtube.com/verify)；沒有驗證時，影片照常上傳，縮圖由 YouTube 自動挑選。
 
 ## 疑難排解
 

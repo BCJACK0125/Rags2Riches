@@ -10,6 +10,7 @@ import io
 import json
 import logging
 import os
+import re
 import shutil
 import subprocess
 import zipfile
@@ -20,7 +21,7 @@ from rags2riches import kaggle_kernels
 from rags2riches.paths import CACHE, REPORTS, ROOT, load_config
 from rags2riches.video import storyboard as sbmod
 from rags2riches.video import youtube
-from rags2riches.video.render import render
+from rags2riches.video.render import render, thumbnail
 from rags2riches.video.timeline import chapters
 from rags2riches.video.tts_text import speak
 
@@ -85,7 +86,8 @@ def publish_release(session: str, mp4: Path, notes: str, keep_days: int) -> str 
         return None
     tag = f"video-{session}"
     _gh("release", "delete", tag, "--yes", "--cleanup-tag")
-    r = _gh("release", "create", tag, str(mp4), "--title", f"每日影片 {session}", "--notes", notes)
+    marks = mp4.with_name("audio.json")       # clip lengths, for the chapters of a later upload
+    r = _gh("release", "create", tag, str(mp4), *([str(marks)] if marks.exists() else []), "--title", f"每日影片 {session}", "--notes", notes)
     if r.returncode:
         log.warning("release failed: %s", r.stderr[-300:])
         return None
@@ -134,6 +136,29 @@ def write_index(session: str, sb: dict, report: dict, url: str | None, narration
              f"- 語音檢查：{json.dumps(report, ensure_ascii=False) if 'speech_ok' in report else '無語音'}",
              "", "旁白為 AI 合成語音；僅供研究與紙上交易，不構成投資建議。"]
     (d / "index.md").write_text("\n".join(parts) + "\n", encoding="utf-8")
+
+
+def upload_existing(session: str, reupload: bool = False) -> dict:
+    """Put the released video of a day on YouTube with a new thumbnail; no narration, voice-over or render."""
+    cfg, day, folder = load_config("video"), REPORTS / session / "video", CACHE / "video_out" / f"{session}-upload"
+    result = {"session": session, "status": "failed"}
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    r = _gh("release", "download", f"video-{session}", "--dir", str(folder), "--pattern", "daily.mp4", "--pattern", "audio.json")
+    if r.returncode or not (folder / "daily.mp4").exists():
+        log.error("no released video for %s: %s", session, r.stderr[-300:])
+        return result
+    sb = json.loads((day / "storyboard.json").read_text(encoding="utf-8"))
+    index = (day / "index.md").read_text(encoding="utf-8")
+    thumbnail(sb, folder, ROOT / "video")
+    yt = publish_youtube(session, sb, folder, '"speech_ok": true' in index, cfg, reupload)
+    result["youtube"] = yt
+    if not yt.get("url"):
+        log.error("not uploaded: %s", yt.get("note"))
+        return result
+    (day / "index.md").write_text(re.sub(r"(?m)^- YouTube：.*$", lambda _: f"- YouTube：{yt['url']}", index), encoding="utf-8")
+    result["status"] = "done"
+    return result
 
 
 def run(session: str, force: bool = False, speech: bool = True, use_narration: bool = True,
