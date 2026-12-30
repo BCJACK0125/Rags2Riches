@@ -69,7 +69,7 @@ export const DebateScene: React.FC<SceneProps> = ({ t }) => {
             </div>
           </Rise>
           <Rise since={judge} delay={12} style={{ flex: 1, paddingTop: 24 }}>
-            {v.price != null && <Ladder stop={v.stop} price={v.price} target={v.target} width={CW - 500} grow={ramp(judge, 20, 30)} />}
+            {v.price != null && <Ladder stop={v.stop} price={v.price} target={v.target} renewed={Boolean(v.rule_note)} width={CW - 500} grow={ramp(judge, 20, 30)} />}
             <div style={{ display: "flex", gap: 50, marginTop: 34, paddingLeft: 60 }}>
               {v.upside != null && <Label>到目標 <b style={{ color: C.up }}>{pct(v.upside, true)}</b></Label>}
               {v.downside != null && <Label>到停損 <b style={{ color: C.down }}>{pct(v.downside, true)}</b></Label>}

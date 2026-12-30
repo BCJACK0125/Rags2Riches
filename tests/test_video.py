@@ -28,9 +28,22 @@ class Storyboard(unittest.TestCase):
         cio = {"target_portfolio": [{"ticker": "OKTA", "weight": 0.04}, {"ticker": "PANW", "weight": 0.025}]}
         got = {x["ticker"]: x for x in storyboard.orders(ai, cio, {"target_portfolio": [{"ticker": "PANW", "reason": "資安需求穩定，適度加碼"}]})}
         self.assertEqual((got["OKTA"]["rule"], got["OKTA"]["wanted"]), ("目標價", 0.04))
+        self.assertEqual(got["OKTA"]["reason"], "收盤 242.5 觸及先前設定的目標價 238，依規則全數賣出")
         self.assertNotIn("維持", got["PANW"]["reason"])
         self.assertIn("OKTA碰到先前設定的目標價", storyboard.rule_note(list(got.values())))
         self.assertEqual(storyboard.rule_note([got["PANW"]]), "")
+
+    def test_the_new_target_is_not_the_level_that_was_hit(self):
+        scene = {"type": "debate", "visual": {"target": 253.0, "stop": 222.0, "rule_note": "收盤 242.5 觸及先前設定的目標價 238，依規則全數賣出"},
+                 "lines": [{"speaker": "host", "cue": "action", "text": ""}]}
+        source = json.dumps(scene["visual"], ensure_ascii=False)
+
+        def errs(text):
+            return narrate.validate(scene, {"headline": "依規則出場", "lines": [{"speaker": "host", "cue": "action", "text": text}]}, source, 100)
+
+        self.assertTrue(errs("收盤價觸及先前設定的目標價253元，依規則賣出。"))
+        self.assertEqual(errs("收盤價觸及先前設定的目標價238元，依規則賣出。"), [])
+        self.assertEqual(errs("研究主管把新目標訂在253元。"), [])
 
     def test_empty_reply_is_tried_again(self):
         scene = FIXTURE["scenes"][1]

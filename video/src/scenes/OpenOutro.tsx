@@ -118,7 +118,7 @@ export const Thumbnail: React.FC<{ storyboard: Storyboard }> = ({ storyboard }) 
   const tiles: Tile[] = of("debate").slice(0, 2).map((v) => ({ ticker: v.ticker, series: v.series ?? [], ...verdict(v) }));
   if (!tiles.length) tiles.push({ ticker: "SPY", series: of("market")[0]?.spy ?? [], word: `持股 ${pct(open.to ?? 0, false, 0)}`, color: C.gold });
   const rows = twoLines(storyboard.headline).map((r) => r.replace(/[，：]$/, ""));
-  const size = Math.min(...rows.map((r) => fit(r, 216, 1740)));
+  const size = Math.min(...rows.map((r) => fit(r, 216, 1660)));
   const gap = 40, width = (1740 - gap * (tiles.length - 1)) / tiles.length;
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 85% 0%, #22365C, ${C.bg2} 45%, ${C.bg})`, color: C.text, fontFamily: SANS }}>

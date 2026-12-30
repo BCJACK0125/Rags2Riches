@@ -63,7 +63,7 @@ export const Price: React.FC<{ values: number[]; width: number; height: number; 
 };
 
 /** Stop – price – target on one line: how much can be lost and won from here. */
-export const Ladder: React.FC<{ stop: number | null; price: number; target: number | null; width: number; grow: number }> = ({ stop, price, target, width, grow }) => {
+export const Ladder: React.FC<{ stop: number | null; price: number; target: number | null; width: number; grow: number; renewed?: boolean }> = ({ stop, price, target, width, grow, renewed }) => {
   const pts = [stop, price, target].filter((v): v is number => v != null);
   const lo = Math.min(...pts), hi = Math.max(...pts), span = hi - lo || 1;
   const inset = 90;
@@ -83,8 +83,8 @@ export const Ladder: React.FC<{ stop: number | null; price: number; target: numb
     <svg width={width} height={160} style={{ overflow: "visible" }}>
       {stop != null && seg(px, raw(stop), C.down)}
       {target != null && seg(px, raw(target), C.up)}
-      {stop != null && mark(raw(stop), stop, "停損", C.down)}
-      {target != null && mark(raw(target), target, "目標", C.up)}
+      {stop != null && mark(raw(stop), stop, renewed ? "新停損" : "停損", C.down)}
+      {target != null && mark(raw(target), target, renewed ? "新目標" : "目標", C.up)}
       {mark(px, price, "現價", C.text)}
     </svg>
   );

@@ -46,7 +46,7 @@ STYLE = """你是一個每天更新的美股研究影片的編劇，要把「素
 事實規則（程式會逐項檢查，違反就要整段重寫）
 - 只能使用素材裡出現過的事實、數字與英文詞，不得新增、不得推測素材沒說的事。
 - 部位比例、現金比例以「畫面資料」裡的數字為準。
-- 畫面資料有 rule_note 時，那才是實際會執行的動作：必須說清楚投資長原本想怎麼做、為什麼規則改成賣出；標題不得把那檔說成加碼。
+- 畫面資料有 rule_note 時，那才是實際會執行的動作：必須說清楚投資長原本想怎麼做、為什麼規則改成賣出；標題不得把那檔說成加碼。觸發賣出的是 rule_note 裡「先前設定」的價位；target、stop 是今天新訂的，不可以說成先前的價位。
 - 不給投資建議：不說「建議買進／賣出」，改說「研究結論是…」。禁用「保證、穩賺、必漲、必跌」。
 - 這是紙上交易實驗，不是真實資金。
 
@@ -145,6 +145,9 @@ def validate(scene: dict, new: dict, source: str, budget: int) -> list[str]:
     allowed = numbers(source)
     allowed += [x * 100 for x in allowed if abs(x) < 5] + [x / 100 for x in allowed]
     low = source.lower()
+    v = scene.get("visual") or {}
+    note = numbers(v.get("rule_note") or "")      # the level that was hit; today's target and stop are other numbers
+    fresh = [x for x in (v.get("target"), v.get("stop")) if note and x and not any(_close(x, n) for n in note)]
     for text in [head, *(ln["text"] for ln in lines)]:
         for bad in FORBIDDEN:
             if bad in text:
@@ -152,6 +155,8 @@ def validate(scene: dict, new: dict, source: str, budget: int) -> list[str]:
         for claim in CLAIMS:
             if claim in text and claim not in source:
                 errs.append(f"素材沒有說「{claim}」：{text}")
+        if re.search(r"先前|原先|之前|觸及|達到|碰到", text) and any(_close(n, x) for n in numbers(text) for x in fresh):
+            errs.append(f"觸發賣出的是先前設定的價位（見 rule_note），不是今天新訂的目標或停損：{text}")
         for n in numbers(text):
             if n <= 10 and float(n).is_integer():
                 continue   # counts and ratings such as 3 檔、信心 2

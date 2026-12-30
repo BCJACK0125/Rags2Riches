@@ -239,7 +239,11 @@ def orders(ai: dict, cio: dict | None = None, draft: dict | None = None) -> list
         o = {"ticker": t, "from": a, "to": b, "reason": order_reason(why), "side": "buy" if b > a else "sell"}
         rule = "目標價" if why.startswith("達到目標價") else "停損價" if why.startswith("停損觸發") else None
         if rule:
-            o.update(rule=rule, wanted=want.get(t, 0.0), reason=f"收盤觸及先前設定的{rule}，依規則全數賣出")
+            # the level that was hit is the old one; the verdict of today may already carry a new target
+            hit = re.search(r"收盤 ([\d.]+) [≤≥] ([\d.]+)", why)
+            px, level = (f" {float(x):g}" for x in hit.groups()) if hit else ("", "")
+            o.update(rule=rule, wanted=want.get(t, 0.0), reason=f"收盤{px} 觸及先前設定的{rule}{level}，依規則全數賣出" if hit
+                     else f"收盤觸及先前設定的{rule}，依規則全數賣出")
         out.append(o)
     return sorted(out, key=lambda x: -abs(x["to"] - x["from"]))
 
