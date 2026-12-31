@@ -1,7 +1,7 @@
 # 每日影片 2026-12-29
 
 - 標題：加碼至38%，利率逼近5.2%是關鍵
-- YouTube：—（上傳失敗：無法開始上傳：HTTP 401 youtubeSignupRequired Unauthorized）
+- YouTube：https://youtu.be/yD-xOumGp8c
 - 影片檔：https://github.com/BCJACK0125/Rags2Riches/releases/tag/video-2026-12-29
 - 值得做的原因：AI 基金有交易、觀察名單觸發：VLO、MU、OKTA、PANW、MRNA、風險委員會調整了權重、13 筆預測到期
 - 旁白：open=llm、market=llm、debate-PANW=llm、debate-OKTA=llm、others=llm、committee=llm、decision=llm、watch=llm、performance=llm、outro=fixed
