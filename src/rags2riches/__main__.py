@@ -69,9 +69,11 @@ def cmd_ml_push(args: argparse.Namespace) -> int:
     from rags2riches import ml
     from rags2riches.data.calendar import last_closed_session
     from rags2riches.data.universe import load_universe
+    from rags2riches.paths import load_config
 
     session = date.fromisoformat(args.date) if args.date else last_closed_session()
-    logging.info("pushed %s (data as of %s)", ml.push(list(load_universe()["ticker"]), session), session)
+    res = ml.refresh(list(load_universe()["ticker"]), session, load_config("strategy")["ml"]["queue_minutes"], args.force)
+    logging.info("ML training, data as of %s: %s", session, res)
     return 0
 
 
@@ -133,6 +135,7 @@ def main() -> int:
 
     p = sub.add_parser("ml-push", help="push the weekly ML kernel to Kaggle")
     p.add_argument("--date", help="data as-of session (default: last closed session)")
+    p.add_argument("--force", action="store_true", help="train again even if this week is done or running")
     p.set_defaults(func=cmd_ml_push)
 
     p = sub.add_parser("factor-mine", help="weekly LLM factor mining")

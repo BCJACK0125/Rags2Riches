@@ -18,7 +18,7 @@ repo → **Settings → Secrets and variables → Actions → New repository sec
 | Workflow | 時間（UTC） | 台灣時間 | 內容 |
 |---|---|---|---|
 | `daily` | 週一至週五 22:30（另有隔日 00:30、02:30、04:30 重試） | 週二至週六早上 06:30 | 分析剛收盤的美股交易日（台灣時間的前一天），更新基金、記憶、報告，寄 Email |
-| `weekly` | 週六 06:00（另有 09:00、12:00 重試） | 下午 14:00 | 推送 Kaggle ML kernel（LightGBM + Kronos）、LLM 因子挖掘 |
+| `weekly` | 週六 06:00（另有 09:00、12:00 重試） | 下午 14:00 | 推送 Kaggle ML kernel（LightGBM + Kronos；GPU 排隊超過 45 分鐘就改用 CPU）、LLM 因子挖掘 |
 
 **重試機制**：GitHub 的排程偶爾會延遲或漏掉，所以每個 workflow 都排了多次：`daily` 在 22:30、00:30、02:30、04:30 UTC（台灣 06:30、08:30、10:30、12:30），`weekly` 在 06:00、09:00、12:00 UTC。每次嘗試開頭都會檢查是否已完成，已完成就立刻結束，不跑也不寄信，只花不到一分鐘的 Actions 時間。
 

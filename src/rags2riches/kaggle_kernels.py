@@ -60,15 +60,17 @@ def status(kid: str) -> str:
     return "unknown"
 
 
-def wait(kid: str, timeout_minutes: float, queue_minutes: float | None = None, poll_seconds: int = 60) -> str:
-    """Poll until a terminal status. Returns 'queue-timeout' if it never left the queue in time."""
+def wait(kid: str, timeout_minutes: float, queue_minutes: float | None = None, poll_seconds: int = 60,
+         until_started: bool = False) -> str:
+    """Poll until a terminal status, or until it runs with `until_started`. Returns 'queue-timeout' if it
+    never left the queue in time."""
     start = time.time()
     deadline = start + timeout_minutes * 60
     st = "unknown"
     while time.time() < deadline:
         st = status(kid)
         log.info("%s: %s", kid, st)
-        if st in ("complete", "error", "cancelled"):
+        if st in ("complete", "error", "cancelled") or (until_started and st == "running"):
             return st
         if st == "queued" and queue_minutes and time.time() - start > queue_minutes * 60:
             return "queue-timeout"

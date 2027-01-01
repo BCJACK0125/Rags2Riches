@@ -21,12 +21,45 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: repo-writer
-  cancel-in-progress: false
-
 jobs:
+  # Writes nothing to the repo, so it may wait for a GPU without blocking the jobs that do. It checks by
+  # itself whether this week's training is done; the two retries repair a training that failed.
+  ml:
+    if: github.event_name == 'schedule' || inputs.ml
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    concurrency:
+      group: ml-push
+      cancel-in-progress: false
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      MAIL_TO: ${{ secrets.MAIL_TO }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Start ML training on Kaggle
+        run: python -m rags2riches ml-push
+
+      - name: Email failure notice
+        if: failure() && (github.event_name != 'schedule' || github.event.schedule == '0 12 * * 6')
+        run: python -m rags2riches notify-failure --what "每週 ML 訓練" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
   weekly:
+    concurrency:
+      group: repo-writer
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -52,13 +85,9 @@ jobs:
         id: status
         run: python -m rags2riches weekly-status
 
-      - name: Push ML kernel to Kaggle
-        # inputs are empty on a schedule, and in Actions null != false is false: test the event instead
-        if: (github.event_name == 'schedule' || inputs.ml) && steps.status.outputs.done != 'true'
-        run: python -m rags2riches ml-push
-
       - name: Factor mining
         id: mine
+        # inputs are empty on a schedule, and in Actions null != false is false: test the event instead
         if: (github.event_name == 'schedule' || inputs.mining) && steps.status.outputs.done != 'true'
         run: python -m rags2riches factor-mine
 

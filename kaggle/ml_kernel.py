@@ -1,4 +1,4 @@
-# Rags2Riches weekly ML kernel (runs on Kaggle, GPU T4).
+# Rags2Riches weekly ML kernel (runs on Kaggle, GPU T4; on CPU when the GPU queue does not move).
 # Generated from kaggle/ml_kernel.py by `python -m rags2riches ml-push`; the
 # placeholders __TICKERS__ and __AS_OF__ are filled in at push time.
 #
@@ -119,6 +119,7 @@ scores["lgbm_score"] = scores["lgbm_score"].rank(pct=True)
 metrics["lgbm_importance"] = dict(sorted(zip(F, model.feature_importances_.tolist()), key=lambda kv: -kv[1]))
 
 # ------------------------------------------------------------------ Kronos
+scores["kronos_ret_5d"] = np.nan
 try:
     import torch
     if not os.path.exists("/tmp/Kronos"):
@@ -153,6 +154,8 @@ try:
             names.append(t)
         out = {}
         for i in range(0, len(dfs), 64):
+            if time.time() - T0 > 6 * 3600:   # a slow CPU must not cost the LightGBM scores (12 h limit)
+                raise TimeoutError("Kronos is too slow on this machine")
             preds = predictor.predict_batch(df_list=dfs[i:i + 64], x_timestamp_list=xs[i:i + 64],
                                             y_timestamp_list=ys[i:i + 64], pred_len=PRED, T=1.0, top_p=0.9,
                                             sample_count=3, verbose=False)

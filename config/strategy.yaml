@@ -21,6 +21,7 @@ factors:
 ml:
   enabled: true
   max_age_days: 10
+  queue_minutes: 45        # wait this long for a Kaggle GPU, then train on a CPU kernel instead
   weights:
     ml_lgbm: 0.15          # LightGBM predicted 21-day forward-return percentile
     ml_kronos: 0.05        # Kronos-small 5-day return forecast

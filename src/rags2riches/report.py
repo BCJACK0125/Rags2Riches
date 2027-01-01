@@ -90,13 +90,18 @@ def quality_section(ctx: dict) -> str:
             + _ml_line(ctx.get("ml_info")))
 
 
+_ML_STATES = {"queued": "訓練還在 Kaggle 排隊", "running": "訓練進行中", "error": "訓練失敗", "cancelled": "訓練被取消"}
+
+
 def _ml_line(info: dict | None) -> str:
     if not info:
         return ""
     if info.get("error"):
-        return f"\n- ML 分數：無法取得（{str(info['error'])[:200]}）"
+        states = info.get("states", {}).values()
+        why = next((text for s, text in _ML_STATES.items() if s in states), "Kaggle 沒有可用的訓練結果")
+        return f"\n- ML 分數：本期未使用（{why}）；選股只用基本因子"
     status = "已過期，未使用" if info.get("stale") else "已納入"
-    return (f"\n- ML 分數（Kaggle GPU，資料至 {info.get('as_of')}）：{status}；"
+    return (f"\n- ML 分數（Kaggle，資料至 {info.get('as_of')}）：{status}；"
             f"LightGBM 驗證 IC {info.get('lgbm_valid_ic_mean')}，Kronos 上週 IC {info.get('kronos_last_week_ic')}")
 
 
