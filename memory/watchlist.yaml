@@ -5612,8 +5612,10 @@
   - type: date
     value: '2026-12-31'
   expires: null
-  status: active
+  status: triggered
   source: 研究主管
+  triggered: '2026-12-31'
+  trigger_note: 到達日期 2026-12-31
 - id: w-2fc73c
   ticker: CBOE
   added: '2026-12-15'
@@ -5936,7 +5938,7 @@
   - type: date
     value: '2027-02-10'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-cb5207
   ticker: CAH
@@ -6420,7 +6422,7 @@
   - type: price_above
     value: 472.0
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-4f8507
   ticker: MSI
@@ -6434,7 +6436,7 @@
   - type: date
     value: '2027-02-09'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-da6c6f
   ticker: SN
@@ -6448,7 +6450,7 @@
   - type: date
     value: '2027-02-10'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-fcd3a0
   ticker: MRNA
@@ -6460,7 +6462,7 @@
   - type: price_above
     value: 269.0
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-92bf6d
   ticker: OKTA
@@ -6474,7 +6476,7 @@
   - type: date
     value: '2027-02-20'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-395f39
   ticker: CAH
@@ -6502,7 +6504,7 @@
   - type: date
     value: '2027-01-15'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-4ec4bf
   ticker: DRI
@@ -6526,7 +6528,7 @@
   - type: price_above
     value: 386.4
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-b0663a
   ticker: CRL
@@ -6540,7 +6542,7 @@
   - type: date
     value: '2027-02-17'
   expires: null
-  status: active
+  status: replaced
   source: 研究主管
 - id: w-228630
   ticker: VTRS
@@ -6551,6 +6553,154 @@
     value: 18.65
   - type: price_above
     value: 21.5
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-8c4a00
+  ticker: HUM
+  added: '2026-12-31'
+  reason: 若帶量突破52週高點460.3，確認趨勢延續可轉buy；若跌破SMA20 428.7（尤其422.6以下）則防禦論點動搖應轉avoid
+  triggers:
+  - type: price_below
+    value: 422.6
+  - type: price_above
+    value: 460.3
+  - type: date
+    value: '2027-02-10'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-4cd799
+  ticker: CPAY
+  added: '2026-12-31'
+  reason: 若放量突破472並站穩三日，顯示動能恢復可重新評估買進；若跌破450.1則確認趨勢轉弱應出場觀望
+  triggers:
+  - type: price_below
+    value: 450.1
+  - type: price_above
+    value: 472.0
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-fe9122
+  ticker: MSI
+  added: '2026-12-31'
+  reason: 若回測554-556支撐不破且量能回升，或財報前獲利預期明顯上修，可重新評估加碼；若放量突破580壓力，動能轉強亦可追蹤
+  triggers:
+  - type: price_below
+    value: 556
+  - type: price_above
+    value: 580
+  - type: date
+    value: '2027-02-09'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-3c691a
+  ticker: VLO
+  added: '2026-12-31'
+  reason: 若回落至SMA50支撐且政策利空未實質兌現，或财报顯示毛利韌性優於預期，可重新評估加碼
+  triggers:
+  - type: price_below
+    value: 362.0
+  - type: price_above
+    value: 404.8
+  - type: date
+    value: '2027-01-28'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-2a0198
+  ticker: SN
+  added: '2026-12-31'
+  reason: 若FDA調查排除重大安全疑慮，且股價帶量站穩250以上確認動能恢復，應重新評估轉多；若跌破235.7則確認補跌風險加劇
+  triggers:
+  - type: price_below
+    value: 235.7
+  - type: price_above
+    value: 250.0
+  - type: date
+    value: '2027-02-10'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-96f761
+  ticker: MRNA
+  added: '2026-12-31'
+  reason: 若帶量突破269元且站穩，轉為偏多；若跌破233元支撐且基本面未見改善，轉為偏空
+  triggers:
+  - type: price_below
+    value: 233.0
+  - type: price_above
+    value: 269.0
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-45f0a8
+  ticker: OKTA
+  added: '2026-12-31'
+  reason: 若回落至支撐231附近且量能回穩，顯示回檔已消化過熱乖離，可重新評估加碼；或放量突破265創新高且相對強弱持續領先，可追蹤动能延續
+  triggers:
+  - type: price_below
+    value: 231.0
+  - type: price_above
+    value: 265.0
+  - type: date
+    value: '2027-02-20'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-e6b466
+  ticker: GEN
+  added: '2026-12-31'
+  reason: 若回測至支撐32.20-32.60不破且量能回升，或放量突破34.86新高確立動能延續，可重新評估轉多
+  triggers:
+  - type: price_below
+    value: 32.2
+  - type: price_above
+    value: 34.86
+  - type: date
+    value: '2027-02-04'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-f99714
+  ticker: CRL
+  added: '2026-12-31'
+  reason: 若股價帶量站穩376元新高且成交量回升，顯示追價動能確立；或財報提前驗證獲利率改善，可轉為積極買入；若跌破340則轉為空方觀察
+  triggers:
+  - type: price_below
+    value: 340
+  - type: price_above
+    value: 376
+  - type: date
+    value: '2027-02-17'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-57a685
+  ticker: TGT
+  added: '2026-12-31'
+  reason: 若股價帶量站穩163元顯示空頭動能減弱，或跌破153元後企穩出現反轉訊號，風險報酬比將更明確
+  triggers:
+  - type: price_below
+    value: 153.0
+  - type: price_above
+    value: 163.0
+  - type: date
+    value: '2027-01-15'
+  expires: null
+  status: active
+  source: 研究主管
+- id: w-07a881
+  ticker: LH
+  added: '2026-12-31'
+  reason: 若放量突破386.4且5日/1月相對強弱同步轉強，動能恢復可升評為buy；若跌破373(SMA20/ATR支撐)則轉為avoid
+  triggers:
+  - type: price_below
+    value: 373.0
+  - type: price_above
+    value: 386.4
   expires: null
   status: active
   source: 研究主管

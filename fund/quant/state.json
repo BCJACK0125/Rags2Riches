@@ -1,6 +1,51 @@
 {
   "cash": 427.0064,
   "inception": "2026-10-16",
-  "last_rebalance": "2026-12-23",
-  "pending": null
+  "last_rebalance": "2026-12-31",
+  "pending": {
+    "decided": "2026-12-31",
+    "targets": {
+      "SN": {
+        "weight": 0.1,
+        "reason": "量化排名 #1"
+      },
+      "MRNA": {
+        "weight": 0.1,
+        "reason": "量化排名 #2"
+      },
+      "OKTA": {
+        "weight": 0.1,
+        "reason": "量化排名 #4"
+      },
+      "CRL": {
+        "weight": 0.1,
+        "reason": "量化排名 #6"
+      },
+      "TGT": {
+        "weight": 0.1,
+        "reason": "量化排名 #8"
+      },
+      "MSI": {
+        "weight": 0.1,
+        "reason": "量化排名 #13"
+      },
+      "MPC": {
+        "weight": 0.1,
+        "reason": "量化排名 #17"
+      },
+      "VTRS": {
+        "weight": 0.1,
+        "reason": "量化排名 #25"
+      },
+      "SWK": {
+        "weight": 0.1,
+        "reason": "量化排名 #30"
+      },
+      "PANW": {
+        "weight": 0.1,
+        "reason": "量化排名 #3"
+      }
+    },
+    "ref": "reports/2026-12-31/summary.md"
+  }
 }
