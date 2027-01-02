@@ -38,12 +38,14 @@ metrics = {"as_of": AS_OF, "n_tickers": len(TICKERS)}
 
 # ------------------------------------------------------------------ data
 end = pd.Timestamp(AS_OF) + pd.Timedelta(days=1)
+YEARS = 10   # training window; the slowest features need 3 more years of prices
 parts = []
-for i in range(0, len(TICKERS), 100):
-    chunk = TICKERS[i:i + 100]
+symbols = TICKERS + [t for t in ["SPY"] if t not in TICKERS]
+for i in range(0, len(symbols), 100):
+    chunk = symbols[i:i + 100]
     for attempt in range(3):
         try:
-            d = yf.download(chunk, start=end - pd.Timedelta(days=1250), end=end, auto_adjust=True,
+            d = yf.download(chunk, start=end - pd.DateOffset(years=YEARS + 3, months=2), end=end, auto_adjust=True,
                             group_by="column", threads=True, progress=False)
             if not d.empty:
                 parts.append(d[["Open", "High", "Low", "Close", "Volume"]])
@@ -54,7 +56,8 @@ for i in range(0, len(TICKERS), 100):
 wide = pd.concat(parts, axis=1)
 wide.index = pd.to_datetime(wide.index).tz_localize(None)
 O, H, L, C, V = (wide[f] for f in ["Open", "High", "Low", "Close", "Volume"])
-C = C.loc[:, C.notna().sum() > 300]
+SPY = C["SPY"]
+C = C.loc[:, (C.notna().sum() > 300) & (C.columns != "SPY")]
 O, H, L, V = (x[C.columns] for x in (O, H, L, V))
 log(f"data: {C.shape[1]} tickers x {C.shape[0]} days, last {C.index[-1].date()}")
 metrics["last_bar"] = str(C.index[-1].date())
@@ -63,58 +66,113 @@ metrics["last_bar"] = str(C.index[-1].date())
 import lightgbm as lgb  # noqa: E402
 
 
+def index_members():
+    """S&P 500 sector and join date per ticker. Training on a stock before it joined would teach the
+    model that future winners win, so those dates are left out."""
+    import io
+    import requests
+    html = requests.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", timeout=30,
+                        headers={"User-Agent": "Mozilla/5.0 (research script)"}).text
+    df = next(d for d in pd.read_html(io.StringIO(html)) if {"Symbol", "GICS Sector", "Date added"} <= set(d.columns))
+    df.index = df["Symbol"].str.replace(".", "-", regex=False)
+    return df["GICS Sector"], pd.to_datetime(df["Date added"], errors="coerce").fillna(pd.Timestamp("1990-01-01"))
+
+
+member = pd.DataFrame(True, C.index, C.columns)
+sector = pd.Series("NA", C.columns)
+try:
+    sec, added = index_members()
+    sector = sec.reindex(C.columns).fillna("NA")
+    joined = added.reindex(C.columns).fillna(pd.Timestamp("2100-01-01"))
+    member = pd.DataFrame({c: C.index >= joined[c] for c in C.columns}, index=C.index)
+    metrics["n_members"] = int(member.iloc[-1].sum())
+except Exception as e:
+    log(f"index membership unavailable, training on every date: {e!r}")
+    metrics["members_error"] = repr(e)[:200]
+
+
+def vs_sector(x):
+    return x - x.T.groupby(sector).transform("mean").T
+
+
 def features():
-    r = C.pct_change()
-    delta = C.diff()
-    gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
-    loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
-    f = {
-        "ret_5": C / C.shift(5) - 1, "ret_21": C / C.shift(21) - 1, "ret_63": C / C.shift(63) - 1,
-        "ret_126": C / C.shift(126) - 1, "ret_252_21": C.shift(21) / C.shift(252) - 1,
-        "vol_20": r.rolling(20).std(), "vol_60": r.rolling(60).std(),
-        "sma50_gap": C / C.rolling(50).mean() - 1, "sma200_gap": C / C.rolling(200).mean() - 1,
-        "rsi14": 100 - 100 / (1 + gain / loss.replace(0, np.nan)),
-        "vol_ratio": V.rolling(5).mean() / V.rolling(60).mean(),
-        "high_252_gap": C / C.rolling(252).max() - 1,
-        "range_20": ((H - L) / C).rolling(20).mean(),
-        "gap_overnight_20": (O / C.shift() - 1).rolling(20).mean(),
+    r, mr, dv = C.pct_change(), SPY.pct_change(), C * V
+    overnight, intraday = O / C.shift() - 1, C / O - 1
+    beta = r.rolling(252).cov(mr).div(mr.rolling(252).var(), axis=0)
+    resid = r.sub(beta.shift().mul(mr, axis=0))
+    m1, m12 = C / C.shift(21) - 1, C.shift(21) / C.shift(252) - 1
+    m6 = C / C.shift(126) - 1
+    return {
+        "mom_12_1": m12, "mom_3m": C / C.shift(63) - 1, "ret_1m": m1, "ret_1w": C / C.shift(5) - 1,
+        "vol_60": r.rolling(60).std(), "trend": C / C.rolling(200).mean() - 1,
+        "volume_surge": V.rolling(5).mean() / V.rolling(60).mean(),
+        "resid_mom_12_1": resid.shift(21).rolling(231).sum() / resid.shift(21).rolling(231).std(),
+        "sector_neutral_mom": vs_sector(m12), "industry_mom_6m": m6 - vs_sector(m6),
+        "sector_neutral_ret_1m": vs_sector(m1), "resid_ret_1m": resid.rolling(21).sum(),
+        "max_ret_1m": r.rolling(21).max(), "beta": beta, "idio_vol": resid.rolling(63).std(),
+        "high_52w": C / H.rolling(252).max(), "seasonality_1y": C.shift(231) / C.shift(252) - 1,
+        "seasonality_3y": sum(C.shift(252 * k - 21) / C.shift(252 * k) - 1 for k in (1, 2, 3)),
+        "longterm_ret": C.shift(252) / C.shift(756) - 1,
+        "overnight_3m": overnight.rolling(63).sum(), "intraday_3m": intraday.rolling(63).sum(),
+        "illiquidity": (r.abs() / dv).rolling(63).mean(),
+        "turnover_shock": dv.rolling(21).mean() / dv.rolling(252).mean(), "skew_3m": r.rolling(63).skew(),
+        "mom_smooth": np.sign(m12) * ((r > 0).rolling(252).mean() - (r < 0).rolling(252).mean()),
+        "gap_drift": overnight.where(V > 2 * V.rolling(63).mean()).fillna(0).rolling(42).sum(),
     }
-    # Cross-sectional percentile so the model learns relative, not absolute, levels.
-    return {k: v.rank(axis=1, pct=True) for k, v in f.items()}
 
 
-F = features()
-fwd = (C.shift(-21) / C - 1).rank(axis=1, pct=True)
-dates = C.index[260::5]   # weekly samples after warm-up
+raw = features()
+# Cross-sectional percentile so the model learns relative, not absolute, levels.
+F = {k: v.where(member).rank(axis=1, pct=True) for k, v in raw.items()}
+fwd = (C.shift(-21) / C - 1).where(member).rank(axis=1, pct=True)
+dates = C.index[780::5]   # weekly samples after warm-up
 
 
-def panel(ds, with_label=True):
+def panel(ds):
     rows = []
     for d in ds:
         x = pd.DataFrame({k: v.loc[d] for k, v in F.items()})
-        if with_label:
-            x["y"] = fwd.loc[d]
-        x["date"] = d
-        rows.append(x)
-    return pd.concat(rows).dropna(subset=list(F))
+        rows.append(x.assign(y=fwd.loc[d], date=d))
+    return pd.concat(rows).dropna()
 
 
-labelled = [d for d in dates if d <= C.index[-22]]
-split = len(labelled) - 26   # last ~6 months held out for validation
-params = dict(n_estimators=400, learning_rate=0.03, num_leaves=31, min_child_samples=200,
-              subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1)
-train, valid = panel(labelled[:split]).dropna(), panel(labelled[split:]).dropna()
-model = lgb.LGBMRegressor(**params).fit(train[list(F)], train["y"])
-valid["pred"] = model.predict(valid[list(F)])
-ics = valid.groupby("date").apply(lambda g: g["pred"].corr(g["y"], method="spearman"))
-metrics["lgbm_valid_ic_mean"] = round(float(ics.mean()), 4)
-metrics["lgbm_valid_ic_t"] = round(float(ics.mean() / ics.std() * np.sqrt(len(ics) * 5 / 21)), 2)
+def fit(df):
+    params = dict(n_estimators=400, learning_rate=0.03, num_leaves=31, min_child_samples=200,
+                  subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=0)
+    return lgb.LGBMRegressor(**params).fit(df[list(F)], df["y"])
+
+
+def rank_ic(model, df):
+    df = df.assign(pred=model.predict(df[list(F)]))
+    return pd.Series({d: g["pred"].corr(g["y"], method="spearman") for d, g in df.groupby("date")})
+
+
+def t_stat(ics):   # weekly samples of 21-day returns overlap
+    return round(float(ics.mean() / ics.std() * np.sqrt(len(ics) * 5 / 21)), 2)
+
+
+full = panel([d for d in dates if d <= C.index[-22]])
+days = np.sort(full["date"].unique())
+metrics["train_from"], metrics["train_samples"] = str(pd.Timestamp(days[0]).date()), len(full)
+
+# Last ~6 months held out. Labels look 21 days ahead, so the 5 samples before the test are dropped.
+ics = rank_ic(fit(full[full["date"] < days[-31]]), full[full["date"] >= days[-26]])
+metrics["lgbm_valid_ic_mean"], metrics["lgbm_valid_ic_t"] = round(float(ics.mean()), 4), t_stat(ics)
 log(f"LightGBM validation rank IC {ics.mean():.4f} over {len(ics)} weeks")
 
-full = panel(labelled).dropna()
-model = lgb.LGBMRegressor(**params).fit(full[list(F)], full["y"])
-last = panel([C.index[-1]], with_label=False)
-scores = pd.DataFrame({"lgbm_score": model.predict(last[list(F)])}, index=last.index)
+# Longer view: the same, year by year over the last 5 years. Reported only.
+walk = pd.concat([rank_ic(fit(full[full["date"] < days[-52 * k - 5]]),
+                          full[(full["date"] >= days[-52 * k]) & (full["date"] < (days[-52 * (k - 1)] if k > 1 else C.index[-1]))])
+                  for k in range(5, 0, -1) if len(days) > 52 * k + 104])
+if len(walk):
+    metrics["lgbm_walk_ic_mean"], metrics["lgbm_walk_ic_t"] = round(float(walk.mean()), 4), t_stat(walk)
+    log(f"LightGBM walk-forward rank IC {walk.mean():.4f} over {len(walk)} weeks")
+
+model = fit(full)
+# Every ticker with a year of prices gets a score; features a young stock lacks count as average.
+today = pd.DataFrame({k: v.iloc[-1].rank(pct=True) for k, v in raw.items()})
+today = today[today["mom_12_1"].notna()].fillna(0.5)
+scores = pd.DataFrame({"lgbm_score": model.predict(today[list(F)])}, index=today.index)
 scores["lgbm_score"] = scores["lgbm_score"].rank(pct=True)
 metrics["lgbm_importance"] = dict(sorted(zip(F, model.feature_importances_.tolist()), key=lambda kv: -kv[1]))
 

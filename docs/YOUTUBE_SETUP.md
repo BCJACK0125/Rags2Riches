@@ -55,7 +55,7 @@ GitHub → **Actions → video → Run workflow**，填一個已經有影片的�
 | 項目 | 預設 | 說明 |
 |---|---|---|
 | `enabled` | `true` | 設成 `false` 就停止上傳 |
-| `privacy` | `unlisted` | `private` 只有你能看；`unlisted` 有連結的人能看；`public` 公開 |
+| `privacy` | `public` | `private` 只有你能看；`unlisted` 有連結的人能看；`public` 公開 |
 | `category_id` | `27` | 27 是教育，25 是新聞與政治 |
 | `synthetic_label` | `true` | 向 YouTube 申報內含 AI 合成內容 |
 | `upload_without_speech` | `false` | 旁白不完整的影片不上傳 |

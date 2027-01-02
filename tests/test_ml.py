@@ -97,7 +97,7 @@ class Ml(unittest.TestCase):
             for day, ic in (("2026-12-31", 0.1), ("2026-12-24", 0.2), ("2026-12-31", 0.3)):
                 ml.record({"as_of": day, "kronos_last_week_ic": ic, "runtime_s": 5})
             rows = (Path(t) / "m.csv").read_text().splitlines()
-            self.assertEqual(rows[1:], ["2026-12-24,,,0.2", "2026-12-31,,,0.3"])
+            self.assertEqual(rows[1:], ["2026-12-24,,,,,0.2", "2026-12-31,,,,,0.3"])
 
 
 if __name__ == "__main__":

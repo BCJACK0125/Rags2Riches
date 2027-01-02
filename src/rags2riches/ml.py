@@ -14,7 +14,7 @@ log = logging.getLogger(__name__)
 SLUGS = {"gpu": "rags2riches-ml", "cpu": "rags2riches-ml-cpu"}
 TEMPLATE = ROOT / "kaggle" / "ml_kernel.py"
 METRICS_LOG = DATA / "ml_metrics.csv"
-LOGGED = ["as_of", "lgbm_valid_ic_mean", "lgbm_valid_ic_t", "kronos_last_week_ic"]
+LOGGED = ["as_of", "lgbm_valid_ic_mean", "lgbm_valid_ic_t", "lgbm_walk_ic_mean", "lgbm_walk_ic_t", "kronos_last_week_ic"]
 
 
 def _push(kind: str, tickers: list[str], as_of: date) -> str:

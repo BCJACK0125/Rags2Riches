@@ -28,7 +28,7 @@ narration:
 
 youtube:                   # setup: docs/YOUTUBE_SETUP.md
   enabled: true            # does nothing until the three YOUTUBE_* secrets exist
-  privacy: unlisted        # private | unlisted (anyone with the link) | public
+  privacy: public          # private | unlisted (anyone with the link) | public
   category_id: 27          # 27 education, 25 news and politics
   synthetic_label: true    # declare the AI voice to YouTube
   upload_without_speech: false
