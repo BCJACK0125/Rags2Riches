@@ -34,7 +34,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import yfinance as yf  # noqa: E402
 
-metrics = {"as_of": AS_OF, "n_tickers": len(TICKERS)}
+metrics = {"as_of": AS_OF, "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "n_tickers": len(TICKERS)}
 
 # ------------------------------------------------------------------ data
 end = pd.Timestamp(AS_OF) + pd.Timedelta(days=1)
@@ -67,7 +67,7 @@ import lightgbm as lgb  # noqa: E402
 
 
 def index_members():
-    """S&P 500 sector and join date per ticker. Training on a stock before it joined would teach the
+    """S&P 500 sector, join date and SEC number (CIK) per ticker. Training on a stock before it joined would teach the
     model that future winners win, so those dates are left out."""
     import io
     import requests
@@ -75,13 +75,14 @@ def index_members():
                         headers={"User-Agent": "Mozilla/5.0 (research script)"}).text
     df = next(d for d in pd.read_html(io.StringIO(html)) if {"Symbol", "GICS Sector", "Date added"} <= set(d.columns))
     df.index = df["Symbol"].str.replace(".", "-", regex=False)
-    return df["GICS Sector"], pd.to_datetime(df["Date added"], errors="coerce").fillna(pd.Timestamp("1990-01-01"))
+    return df["GICS Sector"], pd.to_datetime(df["Date added"], errors="coerce").fillna(pd.Timestamp("1990-01-01")), df["CIK"]
 
 
 member = pd.DataFrame(True, C.index, C.columns)
 sector = pd.Series("NA", C.columns)
+cik = pd.Series(dtype=int)
 try:
-    sec, added = index_members()
+    sec, added, cik = index_members()
     sector = sec.reindex(C.columns).fillna("NA")
     joined = added.reindex(C.columns).fillna(pd.Timestamp("2100-01-01"))
     member = pd.DataFrame({c: C.index >= joined[c] for c in C.columns}, index=C.index)
@@ -175,6 +176,52 @@ today = today[today["mom_12_1"].notna()].fillna(0.5)
 scores = pd.DataFrame({"lgbm_score": model.predict(today[list(F)])}, index=today.index)
 scores["lgbm_score"] = scores["lgbm_score"].rank(pct=True)
 metrics["lgbm_importance"] = dict(sorted(zip(F, model.feature_importances_.tolist()), key=lambda kv: -kv[1]))
+
+# ------------------------------------------------------------------ quality (recorded, never used)
+def quality(day):
+    """Rank sum of gross profit, operating cash flow and low accruals, each over assets, from SEC filings.
+    A figure counts from 90 days after its period ends, when the filing is surely public."""
+    import requests
+    http = requests.Session()
+    http.headers["User-Agent"] = "research-script/1.0"
+    known = day - pd.Timedelta(days=90)
+
+    def latest(tag, periods):
+        found = {}
+        for p in periods:
+            r = http.get(f"https://data.sec.gov/api/xbrl/frames/us-gaap/{tag}/USD/{p}.json", timeout=30)
+            time.sleep(0.2)
+            if r.status_code == 404:   # nobody has reported this period yet
+                continue
+            r.raise_for_status()
+            for x in r.json()["data"]:
+                end = pd.Timestamp(x["end"])
+                if known - pd.Timedelta(days=460) < end <= known and end >= found.get(x["cik"], (end,))[0]:
+                    found[x["cik"]] = (end, x["val"])
+        return cik.map({k: v for k, (_, v) in found.items()}).astype(float)
+
+    years = [f"CY{y}" for y in range(day.year - 3, day.year + 1)]
+    quarters = [f"CY{y}Q{q}I" for y in range(day.year - 2, day.year + 1) for q in range(1, 5)]
+    revenue = latest("RevenueFromContractWithCustomerExcludingAssessedTax", years).fillna(latest("Revenues", years))
+    cost = latest("CostOfRevenue", years).fillna(latest("CostOfGoodsAndServicesSold", years))
+    gross = latest("GrossProfit", years).fillna(revenue - cost)
+    cash, income = latest("NetCashProvidedByUsedInOperatingActivities", years), latest("NetIncomeLoss", years)
+    assets = latest("Assets", quarters)
+    return sum((x / assets).rank(pct=True) for x in (gross, cash, cash - income)).dropna()
+
+
+try:
+    # Scored 21 sessions ago, compared with what happened since.
+    q = quality(C.index[-22])
+    q = q[q.index.isin(C.columns[member.iloc[-22]])]
+    metrics["quality_coverage"] = len(q)
+    if len(q) < 100:
+        raise ValueError(f"only {len(q)} stocks have the figures")
+    metrics["quality_ic_21d"] = round(float(q.corr((C.iloc[-1] / C.iloc[-22] - 1).reindex(q.index), method="spearman")), 4)
+    log(f"quality 21-day rank IC {metrics['quality_ic_21d']} over {len(q)} stocks")
+except Exception as e:
+    log(f"quality failed: {e!r}")
+    metrics["quality_error"] = repr(e)[:200]
 
 # ------------------------------------------------------------------ Kronos
 scores["kronos_ret_5d"] = np.nan

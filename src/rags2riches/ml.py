@@ -14,7 +14,8 @@ log = logging.getLogger(__name__)
 SLUGS = {"gpu": "rags2riches-ml", "cpu": "rags2riches-ml-cpu"}
 TEMPLATE = ROOT / "kaggle" / "ml_kernel.py"
 METRICS_LOG = DATA / "ml_metrics.csv"
-LOGGED = ["as_of", "lgbm_valid_ic_mean", "lgbm_valid_ic_t", "lgbm_walk_ic_mean", "lgbm_walk_ic_t", "kronos_last_week_ic"]
+LOGGED = ["as_of", "lgbm_valid_ic_mean", "lgbm_valid_ic_t", "lgbm_walk_ic_mean", "lgbm_walk_ic_t", "kronos_last_week_ic",
+          "quality_ic_21d", "quality_coverage"]
 
 
 def _push(kind: str, tickers: list[str], as_of: date) -> str:
@@ -70,7 +71,8 @@ def load_scores(session: date, max_age_days: int) -> tuple[pd.DataFrame | None, 
         except Exception as e:
             log.warning("no ML scores from %s: %s", slug, e)
             states[kind] = kaggle_kernels.status(f"{kaggle_kernels.username()}/{slug}")
-    found = sorted((f for f in found if date.fromisoformat(f[1]["as_of"]) <= session), key=lambda f: f[1]["as_of"])
+    found = sorted((f for f in found if date.fromisoformat(f[1]["as_of"]) <= session),
+                   key=lambda f: (f[1]["as_of"], f[1].get("ran_at", "")))
     if not found:
         return None, {"error": "no output", "states": states}
     scores, metrics = found[-1]

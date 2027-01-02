@@ -91,13 +91,15 @@ class Ml(unittest.TestCase):
             self.assertEqual(ml.gate({"lgbm_valid_ic_mean": ic, "kronos_last_week_ic": 0.3}, self.CFG), used)
         line = _ml_line({"as_of": "2026-12-31", "lgbm_valid_ic_mean": -0.04, "kronos_last_week_ic": -0.17, "used": []})
         self.assertIn("未採用", line)
+        self.assertNotIn("獲利品質", line)
+        self.assertIn("獲利品質近 21 日 IC 0.02（只記錄）", _ml_line({"as_of": "2026-12-31", "used": [], "quality_ic_21d": 0.02}))
 
     def test_each_training_is_recorded_once(self):
         with tempfile.TemporaryDirectory() as t, mock.patch.object(ml, "METRICS_LOG", Path(t) / "m.csv"):
             for day, ic in (("2026-12-31", 0.1), ("2026-12-24", 0.2), ("2026-12-31", 0.3)):
                 ml.record({"as_of": day, "kronos_last_week_ic": ic, "runtime_s": 5})
             rows = (Path(t) / "m.csv").read_text().splitlines()
-            self.assertEqual(rows[1:], ["2026-12-24,,,,,0.2", "2026-12-31,,,,,0.3"])
+            self.assertEqual(rows[1:], ["2026-12-24,,,,,0.2,,", "2026-12-31,,,,,0.3,,"])
 
 
 if __name__ == "__main__":

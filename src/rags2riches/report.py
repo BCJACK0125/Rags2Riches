@@ -111,7 +111,8 @@ def _ml_line(info: dict | None) -> str:
         if "ml_kronos" not in info.get("used", []):
             status += "；Kronos 只記錄"
     return (f"\n- ML 分數（Kaggle，資料至 {info.get('as_of')}）：{status}；"
-            f"LightGBM 驗證 IC {info.get('lgbm_valid_ic_mean')}，Kronos 上週 IC {info.get('kronos_last_week_ic')}")
+            f"LightGBM 驗證 IC {info.get('lgbm_valid_ic_mean')}，Kronos 上週 IC {info.get('kronos_last_week_ic')}"
+            + (f"；獲利品質近 21 日 IC {info['quality_ic_21d']}（只記錄）" if "quality_ic_21d" in info else ""))
 
 
 # ---------------------------------------------------------------- writer
