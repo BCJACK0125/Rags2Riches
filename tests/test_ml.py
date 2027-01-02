@@ -84,6 +84,21 @@ class Ml(unittest.TestCase):
         self.assertIn("還在 Kaggle 排隊", line)
         self.assertNotIn("Errno", line)
 
+    CFG = {"weights": {"ml_lgbm": 0.15, "ml_kronos": 0.05}, "min_lgbm_ic": 0.0, "record_only": ["ml_kronos"]}
+
+    def test_gate_needs_a_positive_validation_ic(self):
+        for ic, used in ((0.03, {"ml_lgbm": 0.15}), (0.0, {}), (-0.04, {}), (float("nan"), {}), (None, {})):
+            self.assertEqual(ml.gate({"lgbm_valid_ic_mean": ic, "kronos_last_week_ic": 0.3}, self.CFG), used)
+        line = _ml_line({"as_of": "2026-12-31", "lgbm_valid_ic_mean": -0.04, "kronos_last_week_ic": -0.17, "used": []})
+        self.assertIn("未採用", line)
+
+    def test_each_training_is_recorded_once(self):
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(ml, "METRICS_LOG", Path(t) / "m.csv"):
+            for day, ic in (("2026-12-31", 0.1), ("2026-12-24", 0.2), ("2026-12-31", 0.3)):
+                ml.record({"as_of": day, "kronos_last_week_ic": ic, "runtime_s": 5})
+            rows = (Path(t) / "m.csv").read_text().splitlines()
+            self.assertEqual(rows[1:], ["2026-12-24,,,0.2", "2026-12-31,,,0.3"])
+
 
 if __name__ == "__main__":
     unittest.main()

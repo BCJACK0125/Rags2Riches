@@ -153,7 +153,10 @@ def run_daily(session: date, send_email: bool = True, use_llm: bool = True) -> d
         ml_scores, ml_info = ml.load_scores(session, strategy["ml"]["max_age_days"])
         if ml_scores is not None:
             extra.append(ml_scores.rename(columns={"lgbm_score": "ml_lgbm", "kronos_ret_5d": "ml_kronos"}))
-            extra_w |= strategy["ml"]["weights"]
+            ml.record(ml_info)
+            used = ml.gate(ml_info, strategy["ml"])
+            ml_info["used"] = list(used)
+            extra_w |= used
     pool_df, pool_w = pool_scores(prices, strategy["pool"])
     if pool_df is not None:
         extra.append(pool_df)

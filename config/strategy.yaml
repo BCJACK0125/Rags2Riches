@@ -25,6 +25,8 @@ ml:
   weights:
     ml_lgbm: 0.15          # LightGBM predicted 21-day forward-return percentile
     ml_kronos: 0.05        # Kronos-small 5-day return forecast
+  min_lgbm_ic: 0.0         # use LightGBM only when its validation rank IC is above this
+  record_only: [ml_kronos] # never used for ranking; weekly IC goes to data/ml_metrics.csv until there is enough to judge
 
 # Factors discovered by the weekly LLM factor-mining loop (config/factor_pool.yaml).
 pool:

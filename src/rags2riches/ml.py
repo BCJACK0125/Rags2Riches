@@ -7,12 +7,14 @@ from datetime import date, timedelta
 import pandas as pd
 
 from rags2riches import kaggle_kernels
-from rags2riches.paths import CACHE, ROOT
+from rags2riches.paths import CACHE, DATA, ROOT
 
 log = logging.getLogger(__name__)
 
 SLUGS = {"gpu": "rags2riches-ml", "cpu": "rags2riches-ml-cpu"}
 TEMPLATE = ROOT / "kaggle" / "ml_kernel.py"
+METRICS_LOG = DATA / "ml_metrics.csv"
+LOGGED = ["as_of", "lgbm_valid_ic_mean", "lgbm_valid_ic_t", "kronos_last_week_ic"]
 
 
 def _push(kind: str, tickers: list[str], as_of: date) -> str:
@@ -76,3 +78,22 @@ def load_scores(session: date, max_age_days: int) -> tuple[pd.DataFrame | None, 
         log.warning("ML scores as of %s are stale for %s", metrics["as_of"], session)
         return None, metrics | {"stale": True}
     return scores, metrics
+
+
+def gate(metrics: dict, cfg: dict) -> dict[str, float]:
+    """Weights of the scores good enough to rank stocks with: fresh is not enough, they must have predicted."""
+    weights = {k: w for k, w in cfg["weights"].items() if k not in cfg.get("record_only", [])}
+    ic = metrics.get("lgbm_valid_ic_mean")
+    if ic is None or not ic > cfg["min_lgbm_ic"]:   # also refuses NaN
+        weights.pop("ml_lgbm", None)
+    return weights
+
+
+def record(metrics: dict) -> None:
+    """One row per training in data/ml_metrics.csv."""
+    row = pd.DataFrame([metrics]).reindex(columns=LOGGED)
+    if METRICS_LOG.exists():
+        old = pd.read_csv(METRICS_LOG)
+        row = pd.concat([old[old["as_of"] != metrics["as_of"]], row]).sort_values("as_of")
+    METRICS_LOG.parent.mkdir(exist_ok=True)
+    row.to_csv(METRICS_LOG, index=False, lineterminator="\n")

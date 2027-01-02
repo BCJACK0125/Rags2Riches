@@ -100,7 +100,16 @@ def _ml_line(info: dict | None) -> str:
         states = info.get("states", {}).values()
         why = next((text for s, text in _ML_STATES.items() if s in states), "Kaggle 沒有可用的訓練結果")
         return f"\n- ML 分數：本期未使用（{why}）；選股只用基本因子"
-    status = "已過期，未使用" if info.get("stale") else "已納入"
+    if info.get("stale"):
+        status = "已過期，未使用"
+    else:
+        names = {"ml_lgbm": "LightGBM", "ml_kronos": "Kronos"}
+        used = [names.get(u, u) for u in info.get("used", [])]
+        status = f"採用 {'、'.join(used)}" if used else "未採用，選股不使用 ML 分數"
+        if "ml_lgbm" not in info.get("used", []):
+            status += "（LightGBM 驗證 IC 未達門檻）"
+        if "ml_kronos" not in info.get("used", []):
+            status += "；Kronos 只記錄"
     return (f"\n- ML 分數（Kaggle，資料至 {info.get('as_of')}）：{status}；"
             f"LightGBM 驗證 IC {info.get('lgbm_valid_ic_mean')}，Kronos 上週 IC {info.get('kronos_last_week_ic')}")
 
